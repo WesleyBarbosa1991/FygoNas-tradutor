@@ -1,0 +1,147 @@
+{
+  "archive": {
+    "button": {
+      "cancel": "Cancelar",
+      "confirm": "Confirmar",
+      "save": "Guardar"
+    },
+    "condition": {
+      "description": "Os registos serão arquivados automaticamente quando qualquer condição selecionada for cumprida.",
+      "logSizeGreaterThan": "Os dados do registo excedem",
+      "logTimeBefore": "Registos anteriores a",
+      "selectSize": "Selecionar tamanho",
+      "selectTime": "Selecionar período",
+      "title": "Condições de arquivo"
+    },
+    "error": {
+      "archiveFolderNotAvailable": "O diretório de arquivo não está disponível; falha ao guardar as definições de arquivo",
+      "archiveFolderNotExisting": "O diretório de arquivo não existe",
+      "archiveFolderNotWritable": "O diretório de arquivo não permite escrita",
+      "exportFileOpenFailed": "Falha ao abrir o ficheiro ao exportar os registos",
+      "failed": "Falha ao guardar as definições de arquivo de registos",
+      "noSpace": "Volume insuficiente",
+      "noStoragePool": "O conjunto de armazenamento não existe",
+      "pathNotExist": "O diretório de arquivo não existe",
+      "pathRequired": "Introduza o caminho para guardar o ficheiro!",
+      "serviceError": "Erro de serviço",
+      "success": "Definições de arquivo de registos guardadas"
+    },
+    "loading": {
+      "loading": "A carregar",
+      "submitting": "A submeter"
+    },
+    "saveLocation": {
+      "placeholder": "Selecione a localização para guardar",
+      "title": "Localização para guardar"
+    },
+    "time": {
+      "oneMonthAgo": "Há 1 mês",
+      "oneYearAgo": "Há 1 ano",
+      "sixMonthsAgo": "Há 6 meses",
+      "threeMonthsAgo": "Há 3 meses"
+    },
+    "title": "Arquivo automático de registos"
+  },
+  "error": {
+    "clearFailed": "Falha ao limpar os registos",
+    "clearSuccess": "Registos limpos com sucesso",
+    "exportFailed": "Falha ao exportar os registos",
+    "fetchFailed": "Falha ao obter os registos"
+  },
+  "exportAssistanceForm": {
+    "outputDirField": {
+      "label": "Exportar para",
+      "placeholder": "Selecione a localização de exportação",
+      "required": "Selecione a localização de exportação"
+    },
+    "srvType": {
+      "app": "Aplicação integrada",
+      "service": "Serviço integrado",
+      "system": "Sistema"
+    },
+    "srvTypeField": {
+      "label": "Tipo de registo",
+      "placeholder": "Selecione o tipo de registo",
+      "required": "Selecione o tipo de registo"
+    }
+  },
+  "exportAssistanceTask": {
+    "doing": {
+      "cancelText": "Cancelar exportação",
+      "content": "A exportar {fileNumTotal} ficheiros",
+      "okText": "A exportar",
+      "title": "A exportar"
+    },
+    "failed": {
+      "cancelText": "Cancelar",
+      "content": "Motivo da falha: {errorMsg}",
+      "okText": "Compreendido",
+      "title": "Falha na exportação"
+    },
+    "start": {
+      "cancelText": "Cancelar exportação",
+      "content": "A calcular...",
+      "okText": "A exportar",
+      "title": "A exportar"
+    },
+    "success": {
+      "cancelText": "Cancelar",
+      "content": "{fileNumDone} ficheiros exportados com sucesso",
+      "okText": "Abrir pasta",
+      "title": "Exportação concluída com sucesso"
+    }
+  },
+  "level": {
+    "all": "Todos",
+    "error": "Erro",
+    "normal": "Normal",
+    "warn": "Aviso"
+  },
+  "menu": {
+    "autoArchive": "Arquivo automático",
+    "clear": "Limpar",
+    "export": "Exportar",
+    "exportAssistance": "Exportar registo de diagnóstico do sistema",
+    "more": "Mais"
+  },
+  "modal": {
+    "archive": {
+      "title": "Definições"
+    },
+    "clearLog": {
+      "confirm": "Limpar",
+      "content": "Limpar todos os registos da lista atual?",
+      "title": "Limpar registos"
+    },
+    "exportAssistance": {
+      "confirm": "Confirmar",
+      "content": "Será transferido para o seu computador local um ficheiro CSV contendo todos os registos atuais. Confirmar exportação?",
+      "title": "Exportar registo de diagnóstico do sistema"
+    },
+    "exportLog": {
+      "confirm": "Confirmar",
+      "content": "Será transferido para o seu computador local um ficheiro CSV contendo todos os registos atuais. Confirmar exportação?",
+      "title": "Exportar registos"
+    }
+  },
+  "module": {
+    "all": "Todos",
+    "fileTransfer": "Transferência de ficheiros",
+    "hardDiskStorage": "Armazenamento e unidades",
+    "login": "Iniciar sessão",
+    "system": "Sistema"
+  },
+  "pagination": {
+    "total": "Total de {total} itens"
+  },
+  "pickFolder": {
+    "title": "Selecionar pasta"
+  },
+  "table": {
+    "event": "Evento",
+    "level": "Nível",
+    "module": "Módulo",
+    "time": "Hora",
+    "user": "Utilizador"
+  }
+}

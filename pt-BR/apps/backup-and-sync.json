@@ -1,0 +1,602 @@
+{
+  "actions": {
+    "createBackupTask": "Criar tarefa de cópia de segurança"
+  },
+  "auth": {
+    "authFailed": "A autorização de terceiros expirou",
+    "authFeedBackFailed": "O início de sessão autorizado falhou",
+    "authFeedBackSuccess": "Início de sessão autorizado com sucesso",
+    "authReAuth": "Voltar a autorizar",
+    "authUpdating": "A atualizar autorização...",
+    "errors": {
+      "failed": "A autorização falhou",
+      "reAuthFailed": "A nova autorização falhou"
+    }
+  },
+  "backupIconLabel": {
+    "aliPan": "Aliyun Drive",
+    "anotherNas": "Outro {brandNAS}",
+    "baiduPan": "Baidu Netdisk",
+    "dropbox": "Dropbox",
+    "external": "Disco rígido externo / unidade USB",
+    "ftp": "FTP",
+    "googleDrive": "Google Drive",
+    "myNas": "Outras localizações neste dispositivo",
+    "oneDrive": "OneDrive",
+    "sftp": "SFTP",
+    "smb": "SMB",
+    "webdav": "WebDAV"
+  },
+  "backupLogDialog": {
+    "actionType": {
+      "cleanup": "Limpeza",
+      "download": "Transferência",
+      "upload": "Carregamento"
+    },
+    "errorCode": {
+      "fileCancelled": "Cancelado",
+      "fileCloudError": "O armazenamento na nuvem devolveu um erro",
+      "fileCreateDirFailed": "Falha ao criar o diretório de destino",
+      "fileDecryptFailed": "Falha ao desencriptar o ficheiro",
+      "fileDuplicatedEntry": "Ficheiros ou pastas duplicados na lista de ficheiros",
+      "fileEncryptFailed": "Falha ao encriptar o ficheiro",
+      "fileIgnored": "Ignorado pelas regras",
+      "fileInsufficientSpace": "Espaço insuficiente no volume",
+      "fileInvalidPath": "Caminho inválido",
+      "fileListFailed": "Falha ao obter o conteúdo da pasta",
+      "fileNoDirectory": "A localização da cache não existe",
+      "fileNoSpace": "Espaço de armazenamento insuficiente para o ficheiro temporário encriptado",
+      "fileOpenFailed": "Falha ao abrir o ficheiro de origem",
+      "fileOpenTargetFailed": "Falha ao abrir o ficheiro de destino",
+      "filePasswordError": "Palavra-passe incorreta",
+      "fileReadFailed": "Falha ao ler o ficheiro",
+      "fileRemoteDisconnected": "Ligação remota desligada",
+      "fileRemoveSourceFailed": "Falha ao eliminar o ficheiro",
+      "fileSizeExceed": "Ficheiro demasiado grande",
+      "fileVerifyingError": "Falha na verificação do ficheiro",
+      "fileWriteTargetFailed": "Falha ao escrever no destino",
+      "unknownError": "Erro desconhecido"
+    },
+    "table": {
+      "actionType": "Tipo de ação",
+      "errorMessage": "Mensagem de erro",
+      "file": "Ficheiro",
+      "startTime": "Hora de início"
+    },
+    "title": "Registo de erros de {taskName}"
+  },
+  "backupOperationsDialog": {
+    "table": {
+      "endTime": "Hora de fim",
+      "excludedFiles": "Ficheiros excluídos",
+      "startTime": "Hora de início",
+      "status": "Estado",
+      "totalFiles": "Total de ficheiros",
+      "transferredFiles": "Ficheiros transferidos",
+      "transferredSize": "Tamanho transferido"
+    },
+    "title": "Registos de execução de {taskName}",
+    "viewDetails": "Detalhes"
+  },
+  "backupSourceDialog": {
+    "noPermission": "Sem permissão para efetuar cópia de segurança desta pasta",
+    "table": {
+      "actions": "Ações",
+      "index": "N.º",
+      "source": "Origem"
+    },
+    "title": "Origem de {taskName}",
+    "viewInStorage": "Ver na localização de armazenamento"
+  },
+  "backupSourcePathFormatter": {
+    "myFiles": "Os meus ficheiros"
+  },
+  "backupTaskPlan": {
+    "frequencyOptions": {
+      "0": "Não repetir",
+      "10800": "3 horas",
+      "180": "3 minutos",
+      "1800": "30 minutos",
+      "21600": "6 horas",
+      "3600": "1 hora",
+      "43200": "12 horas",
+      "600": "10 minutos"
+    },
+    "manual": "Não efetuar cópia de segurança automaticamente",
+    "monthOptionsLastDay": "Último dia",
+    "monthOptionsSuffix": "{value}",
+    "optionsPlaceholder": "Selecione uma data",
+    "periodOptions": {
+      "0": "Diariamente",
+      "1": "Semanalmente",
+      "2": "Mensalmente"
+    },
+    "periodPrefix": "Cada",
+    "planLabels": {
+      "backupEndTime": "Hora de fim da cópia de segurança do dia",
+      "executeDay": "Dia de execução",
+      "executeTime": "Hora de execução",
+      "firstBackupTime": "Hora da primeira cópia de segurança do dia",
+      "periodError": "Selecione o dia de execução ({period})",
+      "repeatFrequency": "Frequência de repetição",
+      "timeError": "A hora de fim é inválida; a tarefa não pode ser executada"
+    },
+    "planType": {
+      "manual": "Cópia de segurança manual",
+      "regular": "Cópia de segurança automática agendada"
+    },
+    "regular": "Cópia de segurança automática agendada",
+    "repeatHoursOnly": "{hours, plural, one {A cada {hours} hora} other {A cada {hours} horas}}",
+    "repeatMinutes": "{minutes, plural, one {A cada {minutes} minuto} other {A cada {minutes} minutos}}",
+    "weekOptions": {
+      "1": "Segunda-feira",
+      "2": "Terça-feira",
+      "3": "Quarta-feira",
+      "4": "Quinta-feira",
+      "5": "Sexta-feira",
+      "6": "Sábado",
+      "7": "Domingo"
+    }
+  },
+  "common": {
+    "cancel": "Cancelar",
+    "checkDetail": "Ver detalhes",
+    "comingSoon": "Brevemente",
+    "confirm": "Confirmar",
+    "decrypt": "Desencriptar",
+    "disabled": "Desativada",
+    "enabled": "Ativada",
+    "encrypt": "Encriptar",
+    "loading": "A carregar",
+    "more": "Mais",
+    "refresh": "Atualizar"
+  },
+  "compConnectedDeviceCard": {
+    "deleteStorageLocationBtnTitle": "Eliminar localização de armazenamento"
+  },
+  "compDeviceIcon": {
+    "addOther": "Adicionar outro"
+  },
+  "compExtensionsSettings": {
+    "add": "Adicionar",
+    "errors": {
+      "duplicateExtension": "Esta extensão já existe",
+      "emptyExtension": "Todas as extensões estão vazias",
+      "emptyExtensionList": "Nenhuma extensão foi adicionada",
+      "invalidExtension": "Apenas letras, números e símbolos são permitidos"
+    },
+    "form": {
+      "addBtnTitle": "Adicionar",
+      "extension": {
+        "placeholder": "Introduza as extensões de ficheiro a filtrar; separe várias com vírgulas (,), por exemplo, jpg,dmg"
+      }
+    },
+    "list": {
+      "custom": "Personalizado",
+      "temp": "Ficheiros temporários"
+    },
+    "remove": "Remover",
+    "removeBtnTitle": "Remover esta extensão"
+  },
+  "compFormWidgets": {
+    "sizeRangeInput": {
+      "maxPrefix": "Excluir ficheiros maiores que",
+      "minPrefix": "Excluir ficheiros menores que",
+      "placeholder": "Introduza o valor",
+      "suffix": " arquivos"
+    }
+  },
+  "compMiniDeviceCard": {
+    "itemsSuffix": " e mais {count}",
+    "localSuffix": " (Local)"
+  },
+  "cryptDialog": {
+    "decrypt": {
+      "label": "Desencriptação de dados",
+      "title": "Definições de desencriptação de dados",
+      "tooltip": "Quando ativada, os dados serão desencriptados antes da cópia de segurança para o destino; os ficheiros no armazenamento remoto permanecerão encriptados"
+    },
+    "encrypt": {
+      "label": "Encriptação de dados",
+      "title": "Definições de encriptação de dados",
+      "tooltip": "Quando ativada, os seus dados serão encriptados antes de serem copiados para o destino; os ficheiros no NAS permanecerão desencriptados"
+    },
+    "encryptionTips": {
+      "0": "Os dados serão encriptados antes da cópia de segurança para o destino; os ficheiros no NAS permanecerão desencriptados;",
+      "1": "Após a criação da tarefa, as definições de encriptação não podem ser desativadas e a palavra-passe não pode ser modificada;",
+      "2": "Os dados encriptados só podem ser desencriptados através da aplicação [Cópia de segurança]; guarde a palavra-passe em segurança;",
+      "3": "Os ficheiros encriptados adicionarão automaticamente a extensão .fot."
+    },
+    "encryptionTipsTitle": "Instruções de encriptação",
+    "error": {
+      "fieldErrors": {
+        "passwordError": "Erro de configuração da palavra-passe; confirme",
+        "passwordNotMatch": "As palavras-passe não coincidem; confirme"
+      },
+      "toast": {
+        "passwordError": "Erro de configuração da palavra-passe; confirme"
+      }
+    },
+    "form": {
+      "common": {
+        "enterPassword": "Introduza a palavra-passe",
+        "passwordLengthError": "A palavra-passe não pode exceder 30 caracteres",
+        "specialCharacters": "Caracteres especiais suportados apenas: ! @ # % & * ~ "
+      },
+      "confirmPassword": {
+        "label": "Confirmar palavra-passe",
+        "placeholder": "Introduza a palavra-passe novamente"
+      },
+      "password": {
+        "label": "Introduzir palavra-passe",
+        "placeholder": "Introduza letras inglesas (sensível a maiúsculas/minúsculas), números e símbolos especiais"
+      }
+    }
+  },
+  "deviceCardDescription": {
+    "local": "Local",
+    "storageSize": "{available} disponível, total {total}"
+  },
+  "deviceDefaultName": {
+    "aliPan": "Aliyun Drive",
+    "anotherNas": "Outro NAS",
+    "baiduPan": "Baidu Netdisk",
+    "dropbox": "Dropbox",
+    "external": "Dispositivo de armazenamento externo",
+    "ftp": "FTP",
+    "googleDrive": "Google Drive",
+    "myNas": "Local",
+    "oneDrive": "OneDrive",
+    "sftp": "SFTP",
+    "smb": "SMB",
+    "webdav": "WebDAV"
+  },
+  "fileProtocolConnecterDialog": {
+    "connectFailedMsg": "Falha na ligação",
+    "connectSuccessMsg": "Ligação estabelecida com sucesso",
+    "emptyCancelTips": "Selecionar outro método de ligação",
+    "title": {
+      "disabled": "Verifique os campos do formulário",
+      "submitting": "A ligar, aguarde"
+    }
+  },
+  "hooks": {
+    "actionHooks": {
+      "delete": "Eliminar",
+      "deleteBackupStorage": {
+        "content": "Tem a certeza de que pretende eliminar este {label}?",
+        "failedMsg": "Falha ao eliminar {label}; tente novamente",
+        "runningTaskMsg": "Existem tarefas a utilizar este {label}; não é possível eliminar",
+        "successMsg": "{label} eliminado",
+        "title": "Eliminar {label}"
+      },
+      "deleteBackupTask": {
+        "content": "Tem a certeza de que pretende eliminar a tarefa selecionada? A eliminação da tarefa não eliminará os ficheiros.",
+        "deleteSuccess": "Tarefa eliminada",
+        "deleting": "A eliminar",
+        "title": "Eliminar tarefa"
+      },
+      "disable": "Desativar",
+      "disableBackupTask": {
+        "content": "Tem a certeza de que pretende desativar a tarefa selecionada? Após a desativação, não será executada automaticamente de acordo com o agendamento, podendo ser reativada posteriormente.",
+        "disableSuccess": "Tarefa desativada com sucesso",
+        "disabling": "A desativar",
+        "title": "Desativar tarefa"
+      },
+      "enable": "Ativar",
+      "enableBackupTask": {
+        "enableSuccess": "Tarefa ativada com sucesso"
+      },
+      "run": "Executar",
+      "stop": "Parar",
+      "stopBackupTask": {
+        "content": "Tem a certeza de que pretende parar esta execução? Esta operação afeta apenas esta execução. Se o agendamento automático estiver definido, continuará a ser executada normalmente.",
+        "stopSuccess": "Tarefa parada com sucesso",
+        "stopping": "A parar",
+        "title": "Parar execução"
+      }
+    }
+  },
+  "ignoreDotPrefixSettings": {
+    "label": "Excluir ficheiros e pastas ocultos com o prefixo '.' (como .DS_Store)"
+  },
+  "ignoreExtensionsSettings": {
+    "dialogTitle": "Filtragem de ficheiros",
+    "editBtnDisabledLabel": "Ative esta opção",
+    "editBtnLabel": "Clique para modificar a configuração de extensões",
+    "label": "Excluir ficheiros com as seguintes extensões"
+  },
+  "keepFilesSettings": {
+    "label": "Quando os ficheiros forem eliminados da origem, manter os ficheiros da cópia de segurança no destino"
+  },
+  "menus": {
+    "backupDeleteTask": "Eliminar",
+    "backupDisableTask": "Desativar",
+    "backupEnableTask": "Ativar",
+    "backupLocalData": "Cópia de segurança de {brandName}",
+    "backupRemoteData": "Cópia de segurança de armazenamento remoto",
+    "backupTaskRecords": "Histórico de execução",
+    "backupTaskSettings": "Definições",
+    "description": {
+      "backupLocalData": "Pode efetuar cópia de segurança para um servidor remoto, dispositivo externo ou outro diretório no seu {brandName}",
+      "backupRemoteData": "O destino é {brandName}"
+    }
+  },
+  "nasConnecterDialog": {
+    "backToListTips": "Voltar à lista de dispositivos",
+    "button": {
+      "label": "Ligar por IP",
+      "title": "Clique para aceder à interface de configuração de informações do novo dispositivo"
+    },
+    "connectNasWithWebdav": "Ligar a outro {brandNAS} (através de WebDAV)",
+    "guidePanel": {
+      "emptyTitle": "Nenhum dispositivo encontrado; pode tentar a ligação por IP",
+      "title": "{brandName} na rede local"
+    },
+    "loginForm": {
+      "cancelTips": "Selecionar outro método de ligação",
+      "confirmTips": "Clique para iniciar sessão e ligar ao dispositivo",
+      "connectFailedMsg": "Falha na ligação",
+      "connectSuccessMsg": "Ligação estabelecida com sucesso",
+      "emptyHostName": "Outro {brandName}",
+      "passwordEmpty": "A palavra-passe não pode estar vazia",
+      "passwordLabel": "Palavra-passe",
+      "portLabel": "Porta",
+      "portalEmpty": "A porta não pode estar vazia",
+      "portalInvalid": "Fora do intervalo válido",
+      "switchDevice": "Mudar de dispositivo",
+      "userNameEmpty": "O nome de utilizador é obrigatório",
+      "usernameLabel": "Nome de utilizador"
+    },
+    "nasList": {
+      "clickToConnect": "Clique para ligar ao dispositivo",
+      "clickToSelect": "Clique para selecionar o dispositivo",
+      "emptyHostName": "Dispositivo desconhecido"
+    }
+  },
+  "offline": {
+    "apiError": {
+      "btnLabel": "Tentar novamente",
+      "tipsLabel": "O servidor está temporariamente indisponível; tente novamente mais tarde"
+    },
+    "networkError": {
+      "btnLabel": "Atualizar",
+      "tipsLabel": "Erro de rede; verifique e tente novamente"
+    }
+  },
+  "tagStatusLabel": {
+    "disabled": "Desativada",
+    "error": "Erro",
+    "errorLabel": {
+      "reason": "Motivo do erro",
+      "title": "A cópia de segurança falhou"
+    },
+    "matchedFilesLabel": {
+      "title": "Sem alterações; {matchedFiles} itens ignorados"
+    },
+    "notStarted": "Não iniciada",
+    "partialFailure": "Parcialmente bem-sucedida ({failedFiles} ficheiros falharam)",
+    "partialFailureLabel": {
+      "decryptInfo": "Desencriptação concluída: {decryptFiles} itens",
+      "failInfo": "Transferência concluída: {actualFiles} itens; falharam: {failedFiles} itens",
+      "title": "Parcialmente bem-sucedida"
+    },
+    "running": "Em execução",
+    "runningPhaseLabel": {
+      "actualFiles": "Transferência concluída: {actualFiles} itens ({actualSize})",
+      "backingUp": "A efetuar cópia de segurança: {percent}%",
+      "connecting": "A ligar",
+      "copying": "A efetuar cópia de segurança: {fileName} ({fileSize})",
+      "scanning": "A analisar ficheiros",
+      "totalFiles": "Total: {totalFiles} itens ({totalSize})"
+    },
+    "stopped": "Parada manualmente",
+    "stoppedLabel": {
+      "actualFiles": "Transferência concluída: {actualFiles} itens; restantes: {totalFiles} itens",
+      "title": "Cópia de segurança parada manualmente"
+    },
+    "successful": "Bem-sucedida",
+    "successfulLabel": {
+      "actualFiles": "Transferidos {actualFiles} itens ({actualSize})",
+      "title": "Cópia de segurança concluída com sucesso"
+    }
+  },
+  "taskActionTips": {
+    "failMsg": "Falha ao {action} a tarefa {taskName}; tente novamente"
+  },
+  "taskCard": {
+    "controlButton": {
+      "connecting": "A ligar",
+      "disabled": "Operação não disponível no estado atual",
+      "run": "Efetuar cópia de segurança agora",
+      "running": "A iniciar",
+      "stop": "Parar esta cópia de segurança",
+      "stopping": "A parar"
+    },
+    "header": {
+      "createBackupTask": "Criar nova tarefa",
+      "localData": "Cópia de segurança de {brandName}",
+      "remoteData": "Cópia de segurança de armazenamento remoto",
+      "title": "Tarefa: {title}",
+      "updatedCreateBackupTask": "Nova tarefa - {suffix}"
+    },
+    "timeInfo": {
+      "next": "Próxima",
+      "plan": " ({plan})",
+      "prev": "Última"
+    }
+  },
+  "taskCreatorDialog": {
+    "assistHook": {
+      "deviceAssist": {
+        "title": "Selecione primeiro o destino da cópia de segurança"
+      },
+      "ignoreExtensionsAssist": {
+        "extLabel": {
+          "disabled": "Ative primeiro esta configuração",
+          "empty": "Não existem extensões definidas de momento; clique no botão à direita para modificar a configuração"
+        },
+        "title": "Extensões atualmente definidas: {extLabel}"
+      },
+      "planAssist": {
+        "title": "Conclua o agendamento da tarefa"
+      },
+      "sourceAssist": {
+        "notSelected": "Adicione primeiro a origem da cópia de segurança",
+        "title": "Conclua primeiro a origem da cópia de segurança",
+        "tooManySelected": "É possível selecionar no máximo {count} itens"
+      },
+      "targetAssist": {
+        "title": "Selecione primeiro o destino da cópia de segurança"
+      }
+    },
+    "connectFileProtocol": "Ligar {type}",
+    "connectNas": "Ligar a outro NAS",
+    "deviceSelector": {
+      "connectedDeviceCard": {
+        "title": {
+          "selected": "Clique para desmarcar",
+          "unselected": "Clique para selecionar"
+        }
+      },
+      "title": {
+        "localData": "Tipo de destino da cópia de segurança",
+        "remoteData": "Tipo de origem de dados"
+      }
+    },
+    "pickSource": "Selecionar origem de dados",
+    "pickTarget": "Selecionar destino da cópia de segurança",
+    "sourceManager": {
+      "listTitle": "Localização de origem",
+      "sourceTotalSize": "Total: {countNum} ficheiros {size}",
+      "stepTitle": {
+        "localData": "Origem da cópia de segurança",
+        "remoteData": "Origem de dados"
+      }
+    },
+    "step4": {
+      "nextStepDisabledTitle": "Conclua primeiro as regras de cópia de segurança",
+      "title": "Regras de cópia de segurança"
+    },
+    "step5": {
+      "title": "Agendamento de execução da tarefa"
+    },
+    "step6": {
+      "confirmBtnTitle": "Criar",
+      "createFailedMsg": "Falha ao criar a tarefa",
+      "createSuccessMsg": "Criada",
+      "creatingTips": "A criar, aguarde",
+      "encryptionPreviewTitle": "{type} de dados:",
+      "inputPlaceholder": "Introduza o nome da tarefa de cópia de segurança",
+      "planPreviewTitle": "Agendamento de execução da tarefa:",
+      "settingsPreviewTitle": "Verificação de definições",
+      "stepTitle": "Confirmar informações",
+      "taskNameExists": "O nome da tarefa já existe",
+      "title": "Nome da tarefa de cópia de segurança"
+    },
+    "targetCard": {
+      "additional": {
+        "addIconLabel": "Adicionar {label}",
+        "clickToAdd": "Clique para adicionar {label}",
+        "destination": {
+          "localData": "Destino",
+          "remoteData": "Origem"
+        },
+        "selectDestination": "Selecionar {label} da cópia de segurança"
+      },
+      "normal": {
+        "title": {
+          "default": "Clique para iniciar o processo de ligação",
+          "selected": "Clique para desmarcar",
+          "unselected": "Clique para selecionar este tipo de destino"
+        }
+      }
+    },
+    "targetGroupConfig": {
+      "fileProtocol": "Ligar a dispositivo remoto através de protocolo",
+      "thirdParty": "Ligar a serviço na nuvem através de API de terceiros"
+    },
+    "targetManager": {
+      "listTitle": "Localização para guardar",
+      "pathTitle": "Clique para selecionar novamente o caminho; selecionado atualmente: {path}",
+      "stepTitle": "Localização de destino da cópia de segurança"
+    },
+    "taskRuleForm": {
+      "advancedSettings": "Definições avançadas"
+    },
+    "taskSettingsPreview": {
+      "moreSourceTitle": "Origem de {taskName}",
+      "showAll": "Ver tudo",
+      "sourceTotalCount": "Total: {count} itens, "
+    },
+    "validatorHook": {
+      "errorTips": {
+        "allEmpty": "Introduza os valores mínimo e máximo",
+        "maxEmpty": "Introduza o valor máximo",
+        "maxEmptyAndMinTooSmall": "Introduza o valor máximo; para o valor mínimo, introduza {min}-{max}",
+        "maxExceedWithLimitTips": "Valor máximo",
+        "minAndMaxExceedWithLimitTips": "Ambos os valores mínimo e máximo",
+        "minBiggerThanMax": "O valor mínimo é superior ao valor máximo; verifique",
+        "minEmpty": "Introduza o valor mínimo",
+        "minEmptyAndMaxTooSmall": "Introduza o valor mínimo; para o valor máximo, introduza {min}-{max}",
+        "minExceedWithLimitTips": "Valor mínimo"
+      },
+      "limitTips": {
+        "exceed": "{label} é demasiado grande; ajuste o valor para não exceder ${size} ${unit}",
+        "exceedEmpty": "{label} é demasiado grande; reduza o valor",
+        "exceedUnits": "{label} é demasiado grande; ajuste para uma unidade maior e reduza o valor, ou ajuste para {units}",
+        "inputRange": "Introduza {min}-{max}"
+      }
+    }
+  },
+  "taskEditorDialog": {
+    "confirmTips": "A atualizar, aguarde",
+    "contentTabItems": {
+      "location": "Localização dos ficheiros da cópia de segurança",
+      "plan": "Agendamento de execução",
+      "rule": "Regras de cópia de segurança"
+    },
+    "editFailedMsg": "Falha ao atualizar a tarefa",
+    "editSuccessMsg": "Tarefa atualizada com sucesso",
+    "errorTips": {
+      "selectCacheStor": "Selecione a localização de armazenamento temporário para ficheiros encriptados",
+      "selectCacheStorUnavailable": "A localização de armazenamento temporário selecionada para ficheiros encriptados não está disponível; altere-a"
+    },
+    "title": "Editar tarefa"
+  },
+  "taskStatusTag": {
+    "disabledLabel": "Desativada",
+    "errorLabel": {
+      "label": "A cópia de segurança falhou; motivo do erro: {reason}"
+    },
+    "runningLabel": {
+      "label": "{completedFiles} / {totalFiles} total {totalSize}"
+    },
+    "stoppedLabel": "Parada"
+  },
+  "tempFileSettings": {
+    "label": "Localização de armazenamento temporário para ficheiros encriptados",
+    "noAvailableStorage": "Sem armazenamento disponível",
+    "tooltip": "Especifique a localização de armazenamento para ficheiros temporários gerados pela encriptação do Baidu Netdisk. O desempenho do disco rígido da localização selecionada afetará o desempenho da encriptação."
+  },
+  "utils": {
+    "externalDeviceName": {
+      "default": "Dispositivo de armazenamento externo",
+      "hdd": "HDD externo",
+      "ssd": "SSD externo",
+      "usb": "Unidade USB externa"
+    },
+    "inlineErrors": {
+      "84934666": "O nome da tarefa já existe"
+    },
+    "taskNameValidator": {
+      "forbiddenSymbols": "O nome da tarefa não pode conter os seguintes caracteres: {symbols}",
+      "invalidChars": "O nome da tarefa só pode conter números, letras, caracteres chineses, hífen (-) e sublinhado (_)",
+      "required": "Introduza um nome para a tarefa",
+      "startsWithDot": "O nome da tarefa não pode começar por um ponto",
+      "tooLong": "O nome da tarefa não pode exceder 32 caracteres"
+    },
+    "tooManySelectedTips": "Pode adicionar até {maxCount} pastas (atualmente {count})",
+    "userRootDirName": "Ficheiros de {name}"
+  }
+}

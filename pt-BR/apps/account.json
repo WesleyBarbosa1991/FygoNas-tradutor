@@ -1,0 +1,232 @@
+{
+  "account": {
+    "changePassword": "Alterar palavra-passe",
+    "disable": "Desativar",
+    "edit": "Editar",
+    "enableNow": "Configurar",
+    "modify": "Editar",
+    "modifyEmail": "Alterar e-mail",
+    "password": "Palavra-passe",
+    "secureEmail": "E-mail de segurança",
+    "secureEmailDescription": "O e-mail de segurança permite-lhe redefinir a sua palavra-passe e receber códigos de verificação de emergência.",
+    "setupNow": "Configurar",
+    "trustDeviceManagement": "Gestão de dispositivos fidedignos",
+    "twoFactorAuth": "Autenticação de dois fatores",
+    "twoFactorAuthActiveTime": "Hora de ativação: {time}",
+    "twoFactorAuthDescription": "Proteja a sua conta exigindo uma palavra-passe única (OTP) como segundo passo no início de sessão.",
+    "updateTime": "Hora de atualização: {time}",
+    "userDescription": "Introduza a descrição do utilizador..."
+  },
+  "authorizedDevices": {
+    "authorizedAt": "Autorizado em {time}",
+    "authorizedAtLabel": "Autorizado em",
+    "close": "Fechar",
+    "deviceTypes": {
+      "agent": "Agente de IA",
+      "browser": "Navegador",
+      "mobile": "Cliente móvel",
+      "pc": "Cliente de computador"
+    },
+    "edit": "Editar permissões de acesso",
+    "editFailure": "Falha ao atualizar as permissões de acesso",
+    "editSuccess": "Permissões de acesso atualizadas",
+    "editTitle": "Editar permissões de acesso",
+    "empty": "Sem registos",
+    "howToAuthorize": "Como posso autorizar um dispositivo?",
+    "moreActions": "Mais ações",
+    "revoke": "Revogar autorização",
+    "revokeConfirm": {
+      "content": "Após a revogação, este cliente perderá imediatamente o acesso.",
+      "title": "Confirmar revogação?"
+    },
+    "revokeFailure": "Falha ao revogar a autorização",
+    "revokeSuccess": "Autorização revogada",
+    "scope": "Permissões de acesso",
+    "scopeLabel": "Permitir que este cliente aceda a",
+    "scopeLabels": {
+      "eventSubscribe": "Subscrever eventos",
+      "fileRead": "Ler ficheiros",
+      "fileWrite": "Escrever ficheiros",
+      "photoRead": "Ler fotografias",
+      "trimAppCenterAll": "Central de Aplicações",
+      "trimBaiduNetdiskAll": "Baidu Netdisk",
+      "trimBasic": "Informações básicas do sistema",
+      "trimDockerAll": "Docker",
+      "trimDownloadAll": "Transferências",
+      "trimFilePath": "Converter caminhos de ficheiros",
+      "trimFileRead": "Ler ficheiros",
+      "trimFileSharedAccess": "Gerir acesso a ficheiros partilhados",
+      "trimFileUserAccess": "Gerir acesso a ficheiros de utilizador",
+      "trimFileUserAcl": "Verificar permissões de ficheiros de utilizador",
+      "trimFileWrite": "Escrever ficheiros",
+      "trimLogAll": "Registos",
+      "trimPhotoAll": "Fotografias",
+      "trimStorageAll": "Armazenamento",
+      "trimSystemAll": "Gestão do sistema",
+      "trimSystemPlatformConfig": "Ler configuração da plataforma do sistema",
+      "trimUserAll": "Gestão de utilizadores"
+    },
+    "scopeSummaryMore": "{scopes}, {count} permissões no total",
+    "scopeTooltip": "Algumas funcionalidades requerem que a aplicação correspondente esteja instalada primeiro.",
+    "scopeUnknown": "Não fornecido",
+    "title": "Gestão de autorizações",
+    "type": "Tipo"
+  },
+  "equipmentManagement": {
+    "connectedDevices": "Dispositivos ligados",
+    "currentDevice": "Dispositivo atual",
+    "loggedInDevices": "Dispositivos com sessão iniciada",
+    "loginAt": "Sessão iniciada em {time}",
+    "logout": "Terminar sessão",
+    "logoutConfirm": {
+      "content": "Confirmar o término de sessão neste dispositivo?",
+      "title": "Terminar sessão"
+    },
+    "logoutFailure": "Falha ao terminar sessão",
+    "logoutSuccess": "Sessão terminada com sucesso",
+    "title": "{count} dispositivos com sessão iniciada",
+    "unknownDevice": "Dispositivo desconhecido"
+  },
+  "languageAndTime": {
+    "dateFormat": "Formato de data",
+    "personalInterfaceLanguage": "Idioma pessoal",
+    "timeFormat": "Formato de hora",
+    "twelveHourFormat": "Formato de 12 horas",
+    "twentyFourHourFormat": "Formato de 24 horas"
+  },
+  "messages": {
+    "bindSuccess": "Associado com sucesso",
+    "copySuccess": "Copiado",
+    "modifySuccess": "Guardado",
+    "tfaDisabled": "Autenticação de dois fatores desativada",
+    "trustDeviceFailed": "Falha ao confiar no dispositivo: Motivo desconhecido",
+    "trustDeviceSuccess": "Dispositivo adicionado à lista de confiança",
+    "untrustFailed": "Falha ao revogar a confiança: Motivo desconhecido",
+    "untrustSuccess": "Confiança revogada"
+  },
+  "modals": {
+    "changeMoment": {
+      "characterCount": "{current}/{max}",
+      "characterLimitError": "Limite de caracteres excedido",
+      "placeholder": "Introduza aqui",
+      "title": "Editar descrição do utilizador"
+    },
+    "secureEmail": {
+      "modifySubTitle": "Verificação necessária",
+      "modifyTitle": "Alterar e-mail de segurança",
+      "setupSubTitle": "Verificação necessária",
+      "setupTitle": "Configurar e-mail de segurança"
+    },
+    "twoFactorAuth": {
+      "enableSubTitle": "Verificação necessária",
+      "enableTitle": "Autenticação de dois fatores",
+      "modifySubTitle": "Verificação necessária",
+      "modifyTitle": "Modificar autenticação de dois fatores"
+    }
+  },
+  "preference": {
+    "arrangement": "Disposição",
+    "backgroundColor": "Cor de fundo",
+    "fillModes": {
+      "adaptive": "Adaptar ao ecrã",
+      "fill": "Preencher o ecrã",
+      "stretch": "Esticar para preencher o ecrã"
+    },
+    "liveWallpaper": {
+      "description": "Segue o modo claro/escuro do tema; o papel de parede alterna automaticamente entre escuro e claro",
+      "title": "Dinâmico"
+    },
+    "staticWallpaper": {
+      "addComputerImage": "Carregar imagem local",
+      "addImage": "Adicionar imagem",
+      "addNasImage": "Carregar imagem do NAS",
+      "deleteFailed": "Falha ao eliminar",
+      "errorMessages": {
+        "createDirectoryFailed": "O módulo de papel de parede falhou ao criar o diretório de armazenamento do utilizador",
+        "formatError": "Erro de formato de ficheiro",
+        "insufficientSpace": "Espaço insuficiente na partição do sistema (menos de 4 GB), não é possível adicionar o papel de parede. Liberte espaço e tente novamente",
+        "paramError": "Erro de parâmetro",
+        "saveFailed": "Falha ao guardar o ficheiro",
+        "sizeLimit": "Limite de tamanho da imagem",
+        "thumbnailFailed": "Falha ao gerar miniatura do papel de parede"
+      },
+      "fileSizeError": "Tamanho da imagem até 30 MB",
+      "formatHint": "Formato JPG / PNG / WEBP, até 30 MB",
+      "maxWallpapersError": "São permitidos no máximo 10 papéis de parede personalizados. Elimine os papéis de parede desnecessários e tente novamente",
+      "selectImage": "Selecionar imagem",
+      "title": "Estático",
+      "uploadSuccess": "Carregado"
+    },
+    "theme": "Tema",
+    "themeModes": {
+      "dark": "Modo escuro",
+      "light": "Modo claro",
+      "system": "Seguir o sistema"
+    },
+    "wallpaper": "Papel de parede",
+    "wallpaperTypes": {
+      "dynamic": "Dinâmico",
+      "solidColor": "Cor",
+      "static": "Estático",
+      "type": "Tipo"
+    }
+  },
+  "tabs": {
+    "account": "Conta",
+    "authorizedDevices": "Gestão de autorizações",
+    "equipmentManagement": "Dispositivos",
+    "languageAndTime": "Idioma e hora",
+    "preference": "Tema e papel de parede"
+  },
+  "tfaDisable": {
+    "description": "Verificação necessária",
+    "failureMessage": "Falha ao desativar a autenticação de dois fatores por um motivo desconhecido",
+    "title": "Desativar autenticação de dois fatores"
+  },
+  "totp": {
+    "account": "Conta",
+    "manualAddTitle": "Adicionar manualmente à aplicação de autenticação",
+    "secretKey": "Chave secreta",
+    "setupSecureEmailDescription": "Se perder o telemóvel ou a chave de segurança, pode utilizar o seu e-mail de segurança para pedir um código de início de sessão de emergência.",
+    "setupSecureEmailTitle": "Configurar e-mail de segurança",
+    "skipSecureEmailTitle": "Ignorar configuração de e-mail de segurança",
+    "skipSecureEmailWarning": "Atualmente não está configurado nenhum e-mail de segurança. Poderá não conseguir iniciar sessão se perder o seu dispositivo ou chave.",
+    "step1Description": "Por exemplo",
+    "step1Subtitle": "Ler código QR",
+    "step1Title": "Utilize uma aplicação de autenticação TOTP para",
+    "step2Title": "Introduza o código de verificação da aplicação de autenticação",
+    "token": "Token"
+  },
+  "trustDevice": {
+    "description": "Ignorar o passo OTP em dispositivos fidedignos.",
+    "title": "Gestão de dispositivos fidedignos",
+    "verifyDescription": "Verificação necessária",
+    "verifyTitle": "Gestão de dispositivos fidedignos"
+  },
+  "ui": {
+    "cancel": "Cancelar",
+    "cannotScanQR": "Não consegue ler o código QR?",
+    "confirm": "Confirmar",
+    "currentDevice": "Dispositivo atual",
+    "emailAddress": "Endereço de e-mail",
+    "getVerificationCode": "Obter código",
+    "iKnow": "OK",
+    "loginAt": "Sessão iniciada em {time}",
+    "resendCode": "Reenviar",
+    "resendInSeconds": "Reenviar em {seconds}s",
+    "save": "Guardar",
+    "skip": "Ignorar",
+    "trustDevice": "Confiar neste dispositivo",
+    "untrustDevice": "Revogar confiança",
+    "verificationCode": "Código de verificação"
+  },
+  "validation": {
+    "emailFormatError": "E-mail inválido",
+    "passwordVerificationError": "Falha na verificação da palavra-passe",
+    "pleaseEnterEmail": "Introduza um endereço de e-mail",
+    "pleaseEnterPassword": "Introduza a palavra-passe",
+    "pleaseEnterSixDigitCode": "Introduza primeiro o código de verificação de 6 dígitos",
+    "pleaseEnterVerificationCode": "Introduza o código de verificação de 6 dígitos",
+    "verificationCodeFormatError": "Formato de código de verificação inválido"
+  }
+}

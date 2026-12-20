@@ -1,0 +1,1436 @@
+{
+  "account": {
+    "logoutSuccess": "Sessão encerrada com sucesso"
+  },
+  "app": {
+    "account": "Conta",
+    "ai": "Serviço de IA",
+    "allFileManager": "Arquivos",
+    "appStore": "Central de Apps",
+    "assistance": "Assistência Remota",
+    "backupAndSync": "Backup",
+    "docker": "Docker",
+    "downloadCenter": "Downloads",
+    "downloadCenterManager": "Central de Downloads",
+    "fileManager": "Arquivos",
+    "fileManagerSetting": "Configurações de Arquivos",
+    "logCenter": "Logs",
+    "mediaCenter": "Central de Mídia",
+    "photos": "Fotos",
+    "recycleBin": "Lixeira",
+    "resourceManager": "Gerenciador de Recursos",
+    "setting": "Configurações do Sistema",
+    "snapshots": "Snapshots",
+    "system": "Sistema",
+    "vm": "Máquina Virtual"
+  },
+  "appApiErrors": {
+    "AuthFailed": "Falha na autenticação",
+    "ErrCodeAPIRootCANotFound": "Certificado CA raiz não encontrado",
+    "ErrCodeAPISignatureVerifyFailed": "Falha na verificação da assinatura da API",
+    "ErrCodeAPITokenGenerateFailed": "Falha ao gerar o token da API",
+    "ErrCodeAppAuthException": "Exceção de autenticação do aplicativo",
+    "ErrCodeAppCloudAppApplyException": "Exceção ao baixar aplicativo em nuvem",
+    "ErrCodeAppCloudAppCheckException": "Exceção ao verificar atualização de aplicativo em nuvem",
+    "ErrCodeAppCloudAppDetailException": "Exceção nos detalhes do aplicativo em nuvem",
+    "ErrCodeAppCloudAppDetailNotFoundException": "Exceção: detalhes do aplicativo em nuvem não encontrados",
+    "ErrCodeAppCloudAppListException": "Exceção na lista de aplicativos em nuvem",
+    "ErrCodeAppCloudNotFound": "Este aplicativo não foi lançado ou foi desinstalado",
+    "ErrCodeAppCloudTagException": "Exceção de tag do aplicativo em nuvem",
+    "ErrCodeAppConflict": "Aplicativo conflitante já instalado",
+    "ErrCodeAppDependencyExists": "Existem aplicativos dependentes",
+    "ErrCodeApplicationNotAllowedToStop": "Não é permitido parar o aplicativo durante a instalação",
+    "ErrCodeApplicationNotAllowedToStopDuringUninstall": "Não é permitido parar o aplicativo durante a desinstalação",
+    "ErrCodeApplicationNotAllowedToStopDuringUpdate": "Não é permitido parar o aplicativo durante a atualização",
+    "ErrCodeCannotStopTemporarily": "O aplicativo está executando outras operações e não pode ser parado temporariamente",
+    "ErrCodeConfigCallbackException": "Falha ao executar o script de callback de configuração",
+    "ErrCodeConfigInitException": "Falha ao executar o script de inicialização de configuração",
+    "ErrCodeConstraintException": "Falha na verificação de restrições do aplicativo",
+    "ErrCodeDataShareVolumeIDException": "Erro de ID do pool de armazenamento na instalação do data-share",
+    "ErrCodeDependencyCanInstall": "O aplicativo de dependência não instalado pode ser instalado",
+    "ErrCodeDependencyMissingOrVersionIncorrect": "A dependência do aplicativo não existe ou há erro de versão",
+    "ErrCodeDependencyNotEnabled": "Aplicativo de dependência não habilitado",
+    "ErrCodeDependencyNotInstalled": "Aplicativo de dependência não instalado",
+    "ErrCodeDependencyNotStopped": "Aplicativo dependente não foi parado",
+    "ErrCodeDockerDefaultNetwork": "Docker indisponível",
+    "ErrCodeDockerInfoFetchError": "Docker indisponível",
+    "ErrCodeDockerNotAvailable": "Docker não inicializado",
+    "ErrCodeDownloadCannelException": "Falha ao cancelar o download",
+    "ErrCodeDownloadException": "Falha no download",
+    "ErrCodeDownloadExtractTpkException": "Falha ao extrair o arquivo tpk",
+    "ErrCodeDownloadGetCloundInfoException": "Falha ao obter informações de download na nuvem",
+    "ErrCodeDownloadParameterException": "Erro nos parâmetros da solicitação de download",
+    "ErrCodeDownloadSysException": "Falha no processamento do sistema de download",
+    "ErrCodeDownloadTaskNotFound": "Tarefa de download não encontrada",
+    "ErrCodeDownloadTaskStatusFail": "Exceção no status da tarefa de download",
+    "ErrCodeDownloadTpkException": "Falha ao baixar o arquivo tpk",
+    "ErrCodeException": "Exceção de serviço",
+    "ErrCodeExecInitException": "Exceção na configuração de pré-execução",
+    "ErrCodeExecInitTmpLogException": "Falha ao verificar e inicializar o arquivo de log temporário",
+    "ErrCodeFileNotFound": "O arquivo pode ter sido movido ou excluído",
+    "ErrCodeFindDataException": "Falha ao consultar dados",
+    "ErrCodeGetVolumesError": "Falha ao obter a lista de pools de armazenamento",
+    "ErrCodeGlobalTimeoutLockFailedError": "Falha no bloqueio de tempo limite global",
+    "ErrCodeInstallCallbackException": "Falha ao executar o script de callback de instalação",
+    "ErrCodeInstallDataVolumeUnavailable": "Espaço de armazenamento de dados alocado para o aplicativo indisponível",
+    "ErrCodeInstallDirAuthException": "Falha ao definir permissões do diretório",
+    "ErrCodeInstallExecuteDataShare": "Instalar - executar data-share",
+    "ErrCodeInstallFilesException": "Falha ao instalar arquivos no diretório do aplicativo",
+    "ErrCodeInstallInitAppDirException": "Falha ao inicializar a estrutura de diretórios do aplicativo",
+    "ErrCodeInstallInitAppSymlinkDirException": "Falha ao inicializar o link simbólico do aplicativo",
+    "ErrCodeInstallInitDataSharePermException": "Falha na permissão de usuário ou grupo de administradores ao inicializar o diretório data-share durante a instalação",
+    "ErrCodeInstallInitDirException": "Falha ao inicializar a estrutura de diretórios",
+    "ErrCodeInstallInitDockerProjectException": "Falha ao inicializar o docker-project durante a instalação",
+    "ErrCodeInstallInitException": "Falha ao executar o script de inicialização da instalação",
+    "ErrCodeInstallInitPermException": "Falha na configuração de permissões de pré-execução",
+    "ErrCodeInstallVolumeUnavailable": "Espaço de armazenamento de instalação do aplicativo indisponível",
+    "ErrCodeInstalledException": "Aplicativo já instalado",
+    "ErrCodeInstalledVersionNotMatch": "A versão instalada do aplicativo de dependência não atende aos requisitos",
+    "ErrCodeInstallingException": "O aplicativo está sendo instalado",
+    "ErrCodeLicenseUnavailable": "O aplicativo requer uma licença",
+    "ErrCodeLocalAppAlreadyRunning": "Aplicativo local já está em execução",
+    "ErrCodeLocalAppAlreadyStopped": "Aplicativo local já está parado",
+    "ErrCodeLocalAppAlreadyUpdateException": "O aplicativo local está sendo atualizado",
+    "ErrCodeLocalAppNotAllowUpdate": "Não é permitido atualizar o aplicativo local",
+    "ErrCodeLocalAppNotFound": "Aplicativo local não encontrado",
+    "ErrCodeLocalAppNotStart": "Não é permitido iniciar o aplicativo local",
+    "ErrCodeLocalAppNotStop": "Não é permitido parar o aplicativo local",
+    "ErrCodeLocalAppNotUninstall": "Não é permitido desinstalar o aplicativo local",
+    "ErrCodeLocalAppNotUpdate": "O aplicativo local não possui atualizações",
+    "ErrCodeLocalAppRunException": "Falha ao iniciar o aplicativo local",
+    "ErrCodeLocalAppStopException": "Falha ao parar o aplicativo local",
+    "ErrCodeLocalAppUninstallException": "Não é possível desinstalar o aplicativo local",
+    "ErrCodeLocalAppUpdateException": "Não é possível atualizar o aplicativo local",
+    "ErrCodeLoginException": "Não conectado ou falha na autenticação",
+    "ErrCodeMachineNotMatch": "O dispositivo atual não pode instalar este aplicativo",
+    "ErrCodeNotLockedOrAlreadyReleased": "Erro de bloqueio: não bloqueado ou já liberado",
+    "ErrCodeOpenAPIAppAuthException": "Exceção de autenticação do aplicativo",
+    "ErrCodeOpenAPIAppNotFound": "Aplicativo não encontrado",
+    "ErrCodeOpenAPIException": "Exceção de serviço",
+    "ErrCodeOpenAPILoginException": "Não conectado ou falha na autenticação",
+    "ErrCodeOpenAPIParameterException": "Erro nos parâmetros da solicitação",
+    "ErrCodeOpenAPIPathNotFound": "Caminho não encontrado",
+    "ErrCodeOpenAPIPermissionDenied": "Operação de administrador restrita ou permissão negada",
+    "ErrCodePackageException": "O pacote do aplicativo não atende aos requisitos do sistema",
+    "ErrCodePackageExtractAppTgzException": "Falha ao extrair app.tgz",
+    "ErrCodePackageLicenseException": "Falha ao obter o arquivo de licença",
+    "ErrCodePackageNotFound": "Pacote de instalação/atualização não encontrado ou com exceção",
+    "ErrCodePackageWizardException": "Falha ao obter o arquivo do assistente",
+    "ErrCodeParameterException": "Erro nos parâmetros da solicitação",
+    "ErrCodePathError": "Erro de caminho",
+    "ErrCodePathNotFound": "Caminho não encontrado",
+    "ErrCodePermissionDenied": "Operação de administrador restrita",
+    "ErrCodePkgAppNameFormatException": "Erro no formato do nome do pacote",
+    "ErrCodePkgIconNotFound": "Ícone do pacote extraído não encontrado",
+    "ErrCodePkgParseMainInfoException": "Manifesto do pacote extraído não encontrado",
+    "ErrCodePkgParseOpenServiceException": "Falha ao analisar a entrada aberta",
+    "ErrCodePkgParsePrivilegeException": "Privilégio do pacote extraído não encontrado",
+    "ErrCodePkgParseResourceException": "Recurso do pacote extraído não encontrado",
+    "ErrCodePkgParseUIException": "Falha ao analisar a entrada do serviço de UI",
+    "ErrCodePortUsage": "A porta está em uso",
+    "ErrCodePosterDownloadException": "Falha ao baixar o pôster",
+    "ErrCodeRelationException": "Falha na verificação de relacionamento de dependência",
+    "ErrCodeRelationGetDBException": "Falha ao obter registro de dependência no banco de dados",
+    "ErrCodeResourceExecResouceException": "Falha ao executar recurso",
+    "ErrCodeResourceExecResouceExceptionUnknown": "Falha ao executar o script de registro de recurso de dependência por motivo desconhecido",
+    "ErrCodeSaveDataException": "Falha ao salvar dados",
+    "ErrCodeStartDockerComposeException": "Docker indisponível",
+    "ErrCodeStartExecuteDataShare": "Iniciar - executar data-share",
+    "ErrCodeStartExecuteUSRLocalLinker": "Iniciar - executar usr-local-linker",
+    "ErrCodeStatusOperationNotSupported": "Operação de status não suportada; retornando status atual do aplicativo e status comercial",
+    "ErrCodeStopApplicationFailed": "Falha ao parar o aplicativo",
+    "ErrCodeStopDockerComposeException": "Docker indisponível",
+    "ErrCodeStopExecuteUSRLocalLinker": "Parar - executar usr-local-linker",
+    "ErrCodeSystemVersionNotMatch": "A versão atual do sistema não é compatível com o aplicativo e não pode ser usada",
+    "ErrCodeUninstallCallbackException": "Falha ao executar o script de callback de desinstalação",
+    "ErrCodeUninstallDockerProjectException": "Falha na desinstalação",
+    "ErrCodeUninstallException": "Falha na desinstalação",
+    "ErrCodeUninstallInitException": "Falha ao executar o script de inicialização de desinstalação",
+    "ErrCodeUpgradeCallbackException": "Falha ao executar o script de callback de atualização",
+    "ErrCodeUpgradeInitException": "Falha ao executar o script de inicialização de atualização",
+    "ErrCodeUpgradeInitPermException": "Falha na configuração de permissões de pré-execução",
+    "ErrCodeUserCheckException": "Falha ao verificar usuário ou grupo de usuários",
+    "ErrCodeUserGetGroupException": "Falha ao obter o grupo de usuários em execução",
+    "ErrCodeUserGetUserException": "Falha ao obter o usuário em execução",
+    "ErrCodeUserGroupExists": "O grupo de usuários local já existe",
+    "ErrCodeUserGroupNameFormatException": "Erro no formato do nome do grupo de usuários",
+    "ErrCodeUserJoinGroupsException": "Falha ao entrar no grupo de usuários",
+    "ErrCodeUserNameFormatException": "Erro no formato do nome de usuário",
+    "ErrCodeUserUserExists": "O usuário local já existe",
+    "ErrCodeVolumeIDException": "Erro no ID do pool de armazenamento",
+    "ErrCodeVolumeInsufficientSpace": "Espaço de armazenamento insuficiente",
+    "ErrCodeVolumeNotAvailable": "Espaço de armazenamento indisponível",
+    "ErrCodeVolumeUnavailable": "Espaço de armazenamento indisponível",
+    "ErrCodeWizardRequiredFieldsNotFilled": "Campos obrigatórios do assistente não preenchidos",
+    "InvalidParam": "Parâmetro inválido",
+    "LoginExpired": "Sessão expirada, faça login novamente",
+    "Unknown": "Erro desconhecido",
+    "UnknownNetworkError": "Erro de rede desconhecido"
+  },
+  "authorizeFile": {
+    "errors": {
+      "folderPathRequired": "Selecione uma pasta.",
+      "pathInvalid": "Caminho inválido.",
+      "pathRequired": "O caminho é obrigatório."
+    }
+  },
+  "beginnerGuide": {
+    "completeTips": "Parabéns por concluir a Configuração Rápida do FygoOS",
+    "dynamicInstallation": {
+      "downloadFailedTips": "Falha ao baixar o app: verifique sua conexão de rede",
+      "install": "Instalar",
+      "installFailedTips": "Falha ao instalar o app: tente novamente na Central de Apps",
+      "installSuccessTips": "App instalado com sucesso",
+      "installed": "Instalado",
+      "insufficientCapacityTips": "O espaço disponível está baixo",
+      "noStorageTips": "Selecione",
+      "placeholder": "Selecione um volume",
+      "selectStorageTips": "Selecione o volume para a instalação"
+    },
+    "itemConfig": {
+      "account": {
+        "buttonProps": {
+          "doneLabel": "Vinculada",
+          "label": "Entrar"
+        },
+        "description": "Gerencie dispositivos Fygo e registros de compras",
+        "title": "Vincular Conta Fygo",
+        "trimMachineDescription": "Gerencie dispositivos Fygo e registros de compras"
+      },
+      "email": {
+        "buttonProps": {
+          "doneLabel": "Configurado",
+          "label": "Configurar"
+        },
+        "description": "Receba um link de redefinição de senha caso você esqueça a sua.",
+        "title": "Configurar E-mail de Segurança"
+      },
+      "fnConnect": {
+        "buttonProps": {
+          "doneLabel": "Habilitado",
+          "label": "Ativar",
+          "trimMachineLabel": "Habilitar"
+        },
+        "description": "Grátis para sempre · Acesse o Fygo NAS a qualquer hora, em qualquer lugar",
+        "title": "Habilitar FygoConnect",
+        "trimMachineDescription": "Acesse o Fygo NAS a qualquer hora, em qualquer lugar"
+      },
+      "media": {
+        "buttonProps": {
+          "doneLabel": "Instalado"
+        },
+        "description": "Monte seu cinema em casa definitivo com murais de pôsteres perfeitos",
+        "title": "Instalar Fygo TV"
+      },
+      "photos": {
+        "buttonProps": {
+          "doneLabel": "Instalado"
+        },
+        "description": "Conheça o Álbum de Fotos com IA de Próxima Geração",
+        "title": "Instalar {brandName} Fotos"
+      },
+      "storage": {
+        "buttonProps": {
+          "doneLabel": "Criado",
+          "label": "Criar"
+        },
+        "description": "Para armazenamento de arquivos e instalação de apps",
+        "title": "Criar Volume"
+      }
+    },
+    "querying": "Consultando",
+    "skipGuide": {
+      "label": "Não mostrar novamente",
+      "leaveTips": "Saindo da Configuração Rápida"
+    },
+    "storage": {
+      "sizeLabel": "{size} disponível",
+      "state": {
+        "broken": "Danificado",
+        "readOnly": "Somente Leitura",
+        "removed": "Removido",
+        "unready": "Não Pronto"
+      },
+      "unknown": "Desconhecido"
+    },
+    "title": "Bem-vindo ao FygoOS"
+  },
+  "common": {
+    "admin": "Admin",
+    "adminOnlyOperation": "Apenas administradores podem realizar esta operação.",
+    "cancel": "Cancelar",
+    "comingSoon": "Em breve",
+    "confirm": "Confirmar",
+    "confirmPhrase": "Texto de Confirmação",
+    "disabled": "Desabilitado",
+    "loading": "Carregando",
+    "more": "Mais",
+    "noData": "Sem dados",
+    "owner": "Proprietário",
+    "password": "Senha",
+    "pleaseEnterPhrase": "Digite \"{phrase}\"",
+    "setting": "Configurações",
+    "update": "Atualizar"
+  },
+  "components": {
+    "appErrorRender": {
+      "networkError": "Erro de Rede",
+      "networkErrorRetry": "Erro de rede, verifique e tente novamente",
+      "reload": "Recarregar"
+    },
+    "appLoading": {
+      "updating": "Atualizando..."
+    },
+    "appPlaceHolder": {
+      "developing": "Recurso em desenvolvimento..."
+    },
+    "dataContainer": {
+      "empty": "Nada por aqui",
+      "loadFailed": "Falha ao carregar",
+      "refresh": "Atualizar"
+    },
+    "detailsWidgets": {
+      "copyOriginalPath": "Copiar Caminho Original",
+      "copyOriginalPathSuccess": "Caminho original copiado com sucesso"
+    },
+    "errorBoundary": {
+      "errorMessage": "Erro",
+      "retry": "Tentar novamente"
+    },
+    "fileSharingProtocol": {
+      "needModifyRegistry": "Modificação do registro necessária"
+    },
+    "i18n": {
+      "itemCountLabel": {
+        "label": "{count, plural, =1 {<p1>{name}</p1> <p2></p2>} other {<p1>{name}</p1> <p2>e mais {rest} itens</p2>}}",
+        "title": "{count, plural, =1 {{name}} other {{name} e mais {rest} itens}}"
+      }
+    },
+    "imagePlayer": {
+      "cannotAccess": "Não é possível acessar",
+      "loadFailed": "Falha ao carregar",
+      "retry": "Tentar novamente"
+    },
+    "pageStatus": {
+      "empty": "Nenhum resultado relacionado",
+      "loadFailed": "Falha ao carregar, <Retry>Tentar novamente</Retry>"
+    },
+    "pdfPlayer": {
+      "protectedPasswordLabel": "O documento \"{fileName}\" está protegido. Digite a senha para abri-lo.",
+      "title": "Proteção de documento",
+      "wrongPassword": "Senha incorreta"
+    },
+    "search": {
+      "placeholder": "Pesquisar"
+    },
+    "selectUser": {
+      "searchMember": "Pesquisar membros"
+    },
+    "settingsEntryCard": {
+      "settings": "Configurações"
+    },
+    "textClipboard": {
+      "copy": "Copiar"
+    },
+    "toastMessage": {
+      "copySuccess": "Copiado"
+    }
+  },
+  "date": {
+    "format": {
+      "daysHours": "{days, plural, other {# d {hours, plural, one {# h} other {# h}}} }",
+      "hoursMinutes": "{hours, plural, other {# h {minutes, plural, one {# m} other {# m}}} }",
+      "minutes": "{minutes, plural, other {# m} }",
+      "seconds": "{seconds, plural, other {# s} }"
+    }
+  },
+  "desktop": {
+    "addFailed": "Falha ao adicionar à área de trabalho",
+    "addSuccess": "Adicionado",
+    "addToGroupFailed": "Falha ao adicionar ao grupo",
+    "appEntryNotFound": "Entrada do app não encontrada",
+    "changeThemeWallpaper": "Alterar Tema e Papel de Parede",
+    "createFolderFailed": "Falha ao criar pasta",
+    "createGroupFailed": "Falha ao criar grupo",
+    "hideAppIcon": "Remover da área de trabalho",
+    "licenseWatermark": {
+      "activate": "Ativar Fygo",
+      "path": "Vá para Configurações do Sistema - Licença para ativar"
+    },
+    "manageApp": "Gerenciar app",
+    "moveIconFailed": "Falha ao mover ícone",
+    "newFolder": "Nova pasta",
+    "newGroup": "Novo Grupo",
+    "removeFailed": "Falha ao remover",
+    "removeFromDesktopFailed": "Falha ao remover da área de trabalho",
+    "removeFromGroupFailed": "Falha ao remover do grupo",
+    "removeSuccess": "Removido",
+    "rename": "Renomear",
+    "renameFailed": "Falha ao renomear",
+    "renameModal": {
+      "nameRequired": "O nome não pode ficar em branco",
+      "placeholder": "Digite um nome"
+    },
+    "renameSuccess": "Renomeado",
+    "showAppIcon": "Adicionar à área de trabalho",
+    "sortFailed": "Falha ao ordenar",
+    "sortGroupFailed": "Falha ao ordenar grupo"
+  },
+  "device": {
+    "added": "Novo dispositivo conectado",
+    "pcSync": "Fygo Sync",
+    "removed": "Dispositivo desconectado",
+    "unknown": "Desconhecido",
+    "unknownDevice": "Dispositivo Desconhecido"
+  },
+  "disconnectModal": {
+    "disconnected": "Conexão perdida",
+    "refresh": "Atualizar"
+  },
+  "domains": {
+    "acl": {
+      "actions": {
+        "add": "Adicionar",
+        "addPermission": "Adicionar Permissão",
+        "delete": "Excluir",
+        "edit": "Editar",
+        "editPermission": "Editar Permissão",
+        "remove": "Remover",
+        "view": "Visualizar",
+        "viewPermission": "Visualizar Permissão"
+      },
+      "advanced": {
+        "advanced": "Avançado",
+        "convertInheritToExplicit": "Converter permissões herdadas em permissões explícitas",
+        "disableParentInherit": "Desabilitar herança de permissões pai",
+        "enableParentInherit": "Habilitar herança de permissões pai",
+        "removeAllInherit": "Remover todas as permissões herdadas",
+        "resetSubPermission": "Redefinir permissões de subnível",
+        "resetSubPermissionDesc": "Esta operação remove as permissões personalizadas de todos os arquivos e pastas filhos, forçando-os a herdar as configurações de permissão desta pasta.",
+        "resetSubPermissionEditedNote": "Nota: Há alterações de permissão não salvas. Confirmar irá salvá-las juntas e incluí-las na herança."
+      },
+      "common": {
+        "allow": "Permitir",
+        "cancel": "Cancelar",
+        "confirm": "Confirmar",
+        "custom": "Personalizado",
+        "deny": "Negar",
+        "denyAccess": "Sem Acesso",
+        "fullControl": "Controle Total",
+        "gotIt": "Entendi",
+        "inheritFrom": "Algumas permissões herdadas de",
+        "noPermission": "Sem Permissão",
+        "none": "Nenhum",
+        "owner": "Proprietário",
+        "pleaseSelect": "Selecione",
+        "read": "Leitura",
+        "readOnly": "Somente Leitura",
+        "readWrite": "Leitura/Gravação"
+      },
+      "convert": {
+        "exportCheckbox": "Exportar configurações de permissão atuais para verificação posterior",
+        "exportFailedRetry": "Falha ao exportar configurações de permissão. Tente novamente.",
+        "helpDoc": "Saiba mais >",
+        "intro": "A conversão de permissões de arquivo está prestes a começar. As permissões serão atualizadas para o modelo de permissões ACL do Windows.",
+        "notice1": "A conversão é executada em segundo plano. O tempo necessário depende do número de arquivos e do desempenho do dispositivo. Durante esse período, não reinicie o NAS, não restaure snapshots, não altere permissões nem use apps ou serviços com intensa atividade de leitura/gravação de arquivos.",
+        "notice2": "Uma vez iniciada a conversão de permissões, ela não pode ser revertida automaticamente. Se precisar migrar discos para outro {brandNAS}, certifique-se de que o dispositivo de destino foi atualizado para esta versão do sistema.",
+        "noticeTitle": "Observação",
+        "pleaseSelectSavePath": "Selecione um local para salvar",
+        "prepareTitle": "Preparação para Conversão de Permissões",
+        "reportFileName": "{brandOS}_PermissaoArquivo_Volume{vol}_{time}.csv",
+        "restartAllApps": "Reiniciar todos os aplicativos após a conversão",
+        "scope": "Escopo da conversão: {scope}",
+        "selectSavePath": "Selecionar Local para Salvar",
+        "startConvert": "Iniciar Conversão",
+        "storageScopeItem": "Volume {id}"
+      },
+      "form": {
+        "applyTo": "Aplicar a",
+        "inheritedFrom": "Herdado de",
+        "permissionScope": "Escopo da Permissão"
+      },
+      "inherit": {
+        "allSubFiles": "Todos os subarquivos",
+        "allSubFolders": "Todas as subpastas",
+        "allSubFoldersAndFiles": "Todas as subpastas e arquivos",
+        "firstLevelSubFiles": "Subarquivos de primeiro nível",
+        "firstLevelSubFolders": "Subpastas de primeiro nível",
+        "firstLevelSubFoldersAndFiles": "Subpastas e arquivos de primeiro nível",
+        "propagateToAllSubLevels": "Propagar para todos os subníveis",
+        "propagateToFirstLevelOnly": "Propagar apenas para o primeiro nível",
+        "subFiles": "Subarquivos",
+        "subFolders": "Subpastas",
+        "subScope": "Escopo de Subnível",
+        "thisFolder": "Esta pasta",
+        "thisFolderAndAllSubFiles": "Esta pasta, todos os subarquivos",
+        "thisFolderAndAllSubFolders": "Esta pasta, todas as subpastas",
+        "thisFolderAndAllSubFoldersAndFiles": "Esta pasta, todas as subpastas e arquivos",
+        "thisFolderAndFirstLevelSubFiles": "Esta pasta, subarquivos de primeiro nível",
+        "thisFolderAndFirstLevelSubFolders": "Esta pasta, subpastas de primeiro nível",
+        "thisFolderAndFirstLevelSubFoldersAndFiles": "Esta pasta, subpastas e arquivos de primeiro nível"
+      },
+      "messages": {
+        "insufficientPermission": "Permissões insuficientes",
+        "itemsFailed": "{count, plural, other {{count} itens falharam}}",
+        "modifyFailed": "Falha na modificação",
+        "modifyPermissionLabel": "Atualização de Permissão",
+        "modifyPermissionPartialFailed": "Atualização de Permissão - Falha Parcial",
+        "noPermission": "Nenhuma permissão definida",
+        "noSearchResult": "Nenhum Resultado Encontrado",
+        "resetSubPermissionSuccess": "Permissões de subnível redefinidas com sucesso",
+        "setPermissionFailed": "{count, plural, other {Definir permissão - {count} itens falharam}}",
+        "updateSuccess": "Atualizado com sucesso"
+      },
+      "notify": {
+        "bullets": {
+          "exportBeforeConvert": "Antes de iniciar a conversão, você pode optar por exportar as configurações de permissão de arquivo atuais para verificação ou registro posterior.",
+          "safeConversion": "Esta conversão gera novas configurações de permissão com base nas regras atuais, priorizando a segurança para evitar a expansão acidental de permissões."
+        },
+        "cancelText": "Mais tarde",
+        "description": "Para garantir que os arquivos existentes continuem funcionando corretamente, os espaços de armazenamento precisam de uma conversão única de permissões.",
+        "helpText": "Saiba mais >",
+        "intro": "O sistema foi atualizado para o novo mecanismo de permissão de arquivos ACL do Windows, com controle de permissão mais preciso e melhor colaboração.",
+        "okText": "Abrir Assistente de Conversão",
+        "postpone": {
+          "followUp": "Você pode continuar mais tarde em Configurações do Sistema - Gerenciamento de Espaço de Armazenamento.",
+          "intro": "Antes que a conversão de permissões seja concluída, o seguinte pode ser afetado:",
+          "okText": "Confirmar Depois",
+          "risks": {
+            "newPermissionLost": "As configurações de permissão adicionadas ou alteradas antes da conversão podem ser perdidas durante a conversão posterior.",
+            "permissionInvalid": "As configurações de permissão em arquivos de equipe e arquivos compartilhados podem se tornar inválidas, o que pode impedir o acesso.",
+            "restoreSnapshotPermissionAbnormal": "Restaurar snapshots de arquivo antes da conclusão da conversão pode causar anormalidades nas permissões de arquivo."
+          },
+          "title": "Resolver mais tarde?",
+          "toast": "Você pode continuar em Configurações do Sistema - Gerenciamento de Espaço de Armazenamento"
+        },
+        "title": "Atualização de Permissão de Arquivo"
+      },
+      "owner": {
+        "modifyFileOwner": "Modificar Proprietário do Arquivo",
+        "modifyFolderOwner": "Modificar Proprietário da Pasta",
+        "modifyOwnerLabel": "Atualização de Proprietário",
+        "modifySubOwner": "Também modificar proprietário de pastas e arquivos filhos"
+      },
+      "permTree": {
+        "admin": "Admin",
+        "changePermission": "Alterar Permissões",
+        "createFileWriteData": "Criar arquivos / gravar dados",
+        "createFolderAppendData": "Criar pastas / anexar dados",
+        "deleteSelf": "Excluir a si mesmo",
+        "deleteSubFoldersAndFiles": "Excluir subpastas e arquivos",
+        "listFolderReadData": "Listar pasta / ler dados",
+        "read": "Leitura",
+        "readAttributes": "Ler atributos",
+        "readExtendedAttributes": "Ler atributos estendidos",
+        "readPermissions": "Ler permissões",
+        "takeOwnership": "Assumir propriedade",
+        "traverseFolderExecuteFile": "Atravessar pasta / executar arquivo",
+        "write": "Gravação",
+        "writeAttributes": "Gravar atributos",
+        "writeExtendedAttributes": "Gravar atributos estendidos"
+      },
+      "quickPerm": {
+        "readOnlyComment": "Pode visualizar, baixar e copiar",
+        "readWriteComment": "Pode enviar, mover e excluir"
+      },
+      "subject": {
+        "advanced": "Avançado",
+        "app": "App",
+        "everyoneDescription": "Todas as contas, incluindo usuários e aplicativos",
+        "group": "Grupo",
+        "label": "Objeto",
+        "noApp": "Nenhum app disponível",
+        "ownerDescription": "Proprietário do Arquivo",
+        "user": "Usuário",
+        "userGroupApp": "Usuário/Grupo/App"
+      },
+      "table": {
+        "action": "Ação",
+        "applyToSubLevel": "Aplicar aos subníveis",
+        "inheritFromParent": "Herdado do pai",
+        "notSet": "Não Definido",
+        "permission": "Permissão",
+        "permissionPreview": "Prévia",
+        "type": "Tipo"
+      },
+      "validation": {
+        "selectPermissionApplyScope": "Selecione o escopo de aplicação da permissão",
+        "selectPermissionScope": "Selecione o escopo da permissão",
+        "selectUserGroupApp": "Selecione usuário/grupo/app"
+      }
+    },
+    "license": {
+      "limit": {
+        "appCenter": {
+          "content": "Nenhuma licença válida. Vá para [Configurações do Sistema - Licença - Adicionar Licença - Sincronizar] para resolver a exceção.",
+          "okText": "Ir",
+          "title": "Operação não permitida"
+        },
+        "disk": {
+          "addDisk": "Não é possível adicionar disco",
+          "contentWithLicense": "Usando atualmente {name}. O limite de unidades para volumes foi atingido.",
+          "contentWithoutLicense": "O sistema não possui uma licença válida e o limite de discos foi atingido.",
+          "createStorage": "Não é possível criar volume",
+          "modifyStorageMode": "Não é possível modificar o modo de armazenamento",
+          "mountStorage": "Não é possível montar o espaço de armazenamento"
+        },
+        "modal": {
+          "cancelText": "Entendi",
+          "okText": "Ver Versão"
+        },
+        "user": {
+          "contentWithLicense": "Usando atualmente {name}, o limite de usuários foi atingido.",
+          "contentWithoutLicense": "O sistema não possui uma licença válida e o limite de usuários foi atingido.",
+          "createUser": "Não é possível criar usuário",
+          "enableUser": "Não é possível habilitar usuário"
+        }
+      }
+    }
+  },
+  "error": {
+    "E_ALREADY_EXISTS": "Já existe",
+    "E_APP_DUPLICATED_REQID_ERROR": "Solicitação duplicada",
+    "E_APP_METHOD_ERROR": "Operação inválida",
+    "E_APP_NETWORK_BLOCKED": "Servidor temporariamente indisponível, tente novamente mais tarde",
+    "E_APP_PARAMETER_ERROR": "Erro de parâmetro",
+    "E_APP_SETTINGS_BACKUP_FAILED": "Falha no backup das configurações do aplicativo",
+    "E_APP_SYSTEM_BUSY": "Operação muito frequente, tente novamente mais tarde",
+    "E_BACKUP_FAILED": "Falha no backup",
+    "E_BAD_OPTION": "Erro no caminho especificado, verifique as informações inseridas",
+    "E_CACHE_PATH_NOT_EXIST": "Espaço de armazenamento selecionado indisponível, altere-o.",
+    "E_CHECK_UPDATE": "Falha ao verificar atualizações",
+    "E_CONNECT_REFUSED": "Conexão recusada pelo servidor remoto",
+    "E_COPY_TO_SUBDIR": "O diretório de destino é um subdiretório do diretório de origem",
+    "E_CREATE_BACKUP_TASK_FAILED": "Falha ao criar tarefa de backup",
+    "E_DATABASE_ERROR": "Erro de leitura/gravação do banco de dados",
+    "E_DDNS_BACKUP_FAILED": "Falha no backup das configurações de DDNS",
+    "E_DELETE_BACKUP_DATA_FAILED": "Falha ao excluir dados de backup",
+    "E_DESKTOP_ENTRY_LIMIT_EXCEEDED": "Limite atingido, remova um item antes de adicionar outro",
+    "E_DISK_BUSY": "Disco ocupado",
+    "E_DISK_FULL": "Espaço de armazenamento insuficiente",
+    "E_DISK_GROUP": "diskGroup inconsistente",
+    "E_DISK_QUOTA_EXCEEDED": "Capacidade disponível insuficiente",
+    "E_DOWNLOAD_ERROR": "Erro de download",
+    "E_DUPLICATED_NAME": "O nome da tarefa já existe",
+    "E_EXECUTE_BACKUP_FAILED": "Falha ao executar o backup",
+    "E_EXISTING_NAME": "Esta montagem remota já existe, não adicione duplicatas",
+    "E_EXTRACT_PASSWORD": "Senha de descompactação necessária ou incorreta",
+    "E_FILE_ALREADY_EXISTS": "O arquivo ou pasta já existe.",
+    "E_FILE_NAME_TOO_LONG": "O nome do arquivo ou o comprimento do caminho excede o limite",
+    "E_FILE_NOT_EXIST": "O arquivo não existe",
+    "E_FILE_SHARE_BACKUP_FAILED": "Falha no backup do protocolo de compartilhamento de arquivos",
+    "E_FILE_SIZE": "Tamanho de arquivo incorreto",
+    "E_FILE_SIZE_EXCEED_LIMIT": "O tamanho do arquivo excede 10 MB",
+    "E_FIREWALL_BACKUP_FAILED": "Falha no backup das configurações do firewall",
+    "E_FIREWALL_CRITICAL_PORT_BLOCKED": "Porta crítica do sistema bloqueada pelas regras do firewall",
+    "E_FIXAPT_EXECUTING": "O reparo do sistema está em andamento",
+    "E_GET_BACKUP_TASK_FAILED": "Falha ao obter a tarefa de backup",
+    "E_GET_SYSTEM_BACKUP_INFO_FAILED": "Falha ao obter informações de backup do sistema",
+    "E_GET_UPLOAD_PATH_FAILED": "Falha ao obter caminho de upload",
+    "E_GROUP_ALREADY_EXISTS": "O grupo de usuários já existe",
+    "E_GROUP_NOT_EXISTS": "O grupo de usuários não existe",
+    "E_HARDWARE_NOT_SUPPORTED": "O hardware não suporta este recurso",
+    "E_IMAGE_NOT_IN_NAS": "A imagem não está no NAS",
+    "E_INCONSISTENT_LOGICAL_BLOCK_SIZE": "Tamanho do setor lógico do disco rígido inconsistente",
+    "E_INSTALL_VOLUME": "Erro no caminho de instalação do aplicativo",
+    "E_INVALID_ADDRESS": "Endereço inválido",
+    "E_INVALID_FILE_NAME": "Nome de arquivo ou caminho inválido",
+    "E_INVALID_OPERATION": "Operação inválida",
+    "E_INVALID_STORAGE_TYPE": "Tipo de armazenamento inválido",
+    "E_INVALID_TOKEN": "Token inválido",
+    "E_IO_ERROR": "Erro de E/S",
+    "E_IS_DIR": "O caminho de destino é um diretório",
+    "E_LICENSE_ACCOUNT_REQUIRED": "Faça login na sua conta Fygo primeiro.",
+    "E_LICENSE_ACTIVE_TYPE_CONFLICT": "Não é possível ativar. Este dispositivo já está vinculado a outra licença ativa do mesmo tipo.",
+    "E_LICENSE_ACTIVE_TYPE_CONFLICT_2": "Não é possível ativar. Este dispositivo já está vinculado a outra licença ativa do mesmo tipo.",
+    "E_LICENSE_CODE_DEVICE_MISMATCH": "Este código de ativação não é válido para este dispositivo.",
+    "E_LICENSE_CONFLICT": "Não é possível ativar. Esta licença entra em conflito com uma licença neste dispositivo.",
+    "E_LICENSE_DEVICE_MISMATCH": "Esta chave de ativação não é válida para este dispositivo.",
+    "E_LICENSE_DEVICE_MISMATCH_2": "Esta chave de ativação não é válida para este dispositivo.",
+    "E_LICENSE_DEVICE_MISMATCH_3": "Esta chave de ativação não é válida para este dispositivo.",
+    "E_LICENSE_DEVICE_MISMATCH_4": "Esta chave de ativação não é válida para este dispositivo.",
+    "E_LICENSE_INTERNAL_ERROR": "Erro interno.",
+    "E_LICENSE_INVALID_KEY": "Chave de ativação inválida. Verifique os dados inseridos.",
+    "E_LICENSE_INVALID_KEY_2": "Chave de ativação inválida. Verifique os dados inseridos.",
+    "E_LICENSE_INVALID_KEY_3": "Chave de ativação inválida. Verifique os dados inseridos.",
+    "E_LICENSE_ORIGINAL_MISSING": "Falha na validação. A licença original está ausente neste dispositivo. Restaure a licença e tente novamente.",
+    "E_LICENSE_ORIGINAL_MISSING_2": "Falha na validação. A licença original está ausente neste dispositivo. Restaure a licença e tente novamente.",
+    "E_LOCAL_NOT_EXIST": "O diretório de origem local não existe",
+    "E_LOG_ADD_TASK_FAILED": "Falha ao adicionar tarefa",
+    "E_LOG_COPY_DIR_NOT_EXIST": "O diretório de cópia não existe",
+    "E_LOG_COPY_DIR_NO_WRITE": "O diretório de cópia não pode ser gravado",
+    "E_LOG_CREATE_DIR_FAILED": "Falha ao criar diretório",
+    "E_LOG_DISK_SPACE_FULL": "Espaço de armazenamento insuficiente",
+    "E_LOG_DUPLICATE_TASK": "Tarefa duplicada",
+    "E_LOG_GET_FILE_INFO_FAILED": "Falha ao obter informações do arquivo",
+    "E_LOG_MISSING_OUTPUT_DIR": "Falta o parâmetro outputDir na solicitação",
+    "E_LOG_MISSING_TASK_ID": "Falta o parâmetro taskId na solicitação",
+    "E_LOG_OPEN_DIR_FAILED": "Falha ao abrir diretório",
+    "E_LOG_OPEN_FILE_FAILED": "Falha ao abrir arquivo",
+    "E_LOG_TASK_NOT_EXIST": "A tarefa não existe",
+    "E_MAKE_USER_DIR": "Falha ao criar diretório do usuário",
+    "E_MODIFY_BACKUP_TASK_FAILED": "Falha ao modificar tarefa de backup",
+    "E_MOUNT": "Não é possível conectar ao serviço remoto, verifique as informações inseridas",
+    "E_MOUNTMGR_CLOUD_NOT_FOUND": "O armazenamento em nuvem não existe ou não é do tipo em nuvem",
+    "E_MOUNTMGR_NO_STORAGE_POOL": "Sem pool de armazenamento",
+    "E_MOUNTPOINT_EXISTS": "O ponto de montagem já existe",
+    "E_NAS_DOMAIN": "Domínio de acesso externo indisponível",
+    "E_NET_ADD_INTERFACE_FAILED": "Falha ao criar agregação de link",
+    "E_NET_DNS_PORT_OCCUPIED": "A porta 53 já está em uso. Pare o serviço que a está utilizando e tente novamente.",
+    "E_NET_INTERFACE_NOT_EXIST": "A interface de rede não existe",
+    "E_NET_MODE_SWITCHING": "Troca de modo em andamento, não repita a operação",
+    "E_NET_OPEN_CONFIG_FAILED": "Falha ao abrir arquivo de configuração",
+    "E_NET_OPERATION_NOT_SUPPORTED": "Operação não suportada",
+    "E_NET_OVS_BRIDGE_BIND_FAILED": "Falha na vinculação da ponte ovs",
+    "E_NET_OVS_BRIDGE_UNBIND_FAILED": "Falha na desvinculação da ponte ovs",
+    "E_NET_PORT_OCCUPIED": "Porta ocupada",
+    "E_NET_READ_CONFIG_FAILED": "Falha ao ler ou analisar o arquivo de configuração",
+    "E_NET_SCRIPT_EXEC_FAILED": "Falha na execução do script",
+    "E_NET_WIRELESS_CONNECT_FAILED": "Falha na conexão de rede sem fio",
+    "E_NET_WIRELESS_MODIFY_FAILED": "Falha ao salvar as configurações de Wi-Fi",
+    "E_NET_WIRELESS_NOT_FOUND": "Não foi possível encontrar a rede sem fio especificada",
+    "E_NET_WIRELESS_PASSWORD_ERROR": "Senha incorreta",
+    "E_NET_WIRELESS_SECURITY_MISMATCH": "Incompatibilidade de tipo de segurança da rede sem fio",
+    "E_NOT_CORRECT_IMAGE": "Não é um arquivo de imagem correto",
+    "E_NOT_CORRECT_VIDEO": "Não é um arquivo de vídeo correto",
+    "E_NOT_DIR": "O caminho de destino não é um diretório",
+    "E_NOT_ENOUGH_DISKS": "Discos insuficientes para realizar esta operação",
+    "E_NOT_LOGIN": "Não conectado",
+    "E_NOT_PROPRIETARY_HARDWARE": "Não é um hardware proprietário",
+    "E_NOT_PROPRIETARY_HARDWARE_2": "Não é um hardware proprietário",
+    "E_NOT_SUPPORT_STORAGE_TYPE": "Tipo de armazenamento não suportado",
+    "E_NO_AVAILABLE_STORAGE": "Nenhum espaço de armazenamento disponível",
+    "E_NO_ENT": "O arquivo ou diretório não existe",
+    "E_NO_MEM": "Sem memória",
+    "E_NO_SUCH_APP_CGI": "App não instalado ou não iniciado",
+    "E_NO_VOLUME": "Nenhum espaço de armazenamento disponível",
+    "E_OPERATION_NOT_PERMITTED": "Operação não permitida",
+    "E_OP_ON_CURR_USER": "Não é possível realizar esta operação no usuário conectado atualmente",
+    "E_OP_ON_DEFAULT_GROUP": "Não é possível realizar esta operação no grupo de usuários padrão do sistema",
+    "E_OP_STOR_STATE": "O estado atual do pool de armazenamento não permite esta operação",
+    "E_OUT_OF_LICENSE_LIMIT": "Fora do limite da licença",
+    "E_PARAM_ERROR": "Erro de parâmetro",
+    "E_PATH_CONFLICTS": "Conflito de diretório durante o backup local, existe inclusão mútua",
+    "E_PATH_NOT_EXIST": "O caminho não existe, falha na conexão",
+    "E_PERMISSION_DENIED": "Sem permissão para esta operação",
+    "E_PERMISSION_DENY": "Permissões insuficientes",
+    "E_PORT_OCCUPIED": "Porta já em uso",
+    "E_QUERY_MOUNT_PATH": "Falha ao consultar caminho de montagem",
+    "E_READONLY_FS": "O sistema de arquivos é somente leitura",
+    "E_READ_CONFIG": "Erro ao ler arquivo de configuração",
+    "E_RECOVERY_PARTITION_ERROR": "A partição de recuperação não existe ou ocorreu exceção de arquivo",
+    "E_REMOTEDIR_ALREADY_EXISTS": "O diretório remoto já existe",
+    "E_REMOTE_AUTH_ERROR": "Erro de nome de usuário ou senha",
+    "E_REQ_SIGN": "Falha na verificação de assinatura",
+    "E_RESTORE_CONFIG_EXCEPTION": "Falha na restauração, exceção do arquivo de configuração",
+    "E_RESTORE_DATA_NOT_EXIST": "Os dados de restauração não existem",
+    "E_RESTORE_FAILED": "Falha na restauração",
+    "E_RESTORE_SETTINGS_FAILED": "Falha ao restaurar configurações",
+    "E_RESTORE_TASK_NOT_FOUND": "A tarefa de restauração não existe",
+    "E_SECURITY_BROADCAST_FAILED": "Falha na transmissão",
+    "E_SECURITY_LOAD_CONFIG_FAILED": "Falha ao carregar configuração",
+    "E_SECURITY_PARAM_ERROR": "Erro de parâmetro de entrada",
+    "E_SECURITY_PORT_OCCUPIED": "Porta ocupada",
+    "E_SECURITY_RESTART_AVAHI_FAILED": "Falha ao reiniciar o avahi",
+    "E_SECURITY_RESTART_GATEWAY_FAILED": "Falha ao reiniciar o gateway",
+    "E_SECURITY_SAVE_CONFIG_FAILED": "Falha ao salvar configuração",
+    "E_SET_QUOTA": "Falha ao definir cota do usuário",
+    "E_SHARE_ALREADY_EXISTS": "O nome do compartilhamento já existe",
+    "E_SHARE_FILE_NOT_EXIST": "Falha ao compartilhar, o arquivo não existe",
+    "E_SHARE_LINK_NOT_SUPPORTED": "Falha ao compartilhar, compartilhamento de links simbólicos, montagens etc. não é suportado",
+    "E_SHARE_MOUNT_NOT_SUPPORTED": "Falha ao compartilhar, compartilhamento de diretório de montagem não é suportado",
+    "E_SHARE_NO_PERMISSION": "Falha ao compartilhar, sem permissão de compartilhamento",
+    "E_SHARE_PATH_ALREADY_EXISTS": "Este caminho já está compartilhado",
+    "E_SHARE_SET_PERM_FAILED": "Falha ao definir permissões de compartilhamento",
+    "E_SOURCE_DUPLICATED": "Caminhos de origem duplicados",
+    "E_SOURCE_EMPTY": "O diretório de origem está vazio, nenhum arquivo para backup",
+    "E_SSH_BACKUP_FAILED": "Falha no backup das configurações SSH",
+    "E_START_WORKER_FAILED": "Erro interno, não é possível executar",
+    "E_STORAGE_BACKUP_FAILED": "Falha no backup das configurações de armazenamento",
+    "E_STORAGE_CONNECTED_FAILED": "Erro de conexão",
+    "E_STORAGE_CREATE_DIR_FAILED": "Falha ao criar diretório",
+    "E_STORAGE_CREATE_FILE_FAILED": "Falha ao criar arquivo",
+    "E_STORAGE_DIR_ALREADY_EXIST": "O diretório já existe, não é possível criar duplicata",
+    "E_STORAGE_DIR_NOT_EXISTS": "O diretório não existe",
+    "E_STORAGE_DOWNLOAD_FAILED": "Erro durante o download",
+    "E_STORAGE_DUPLICATED": "A mesma configuração de armazenamento já existe",
+    "E_STORAGE_EXCEED_QUOTA": "Espaço de armazenamento de destino cheio",
+    "E_STORAGE_GENERAL_ERROR": "Exceção de operação",
+    "E_STORAGE_INVALID_AUTH": "Autorização de armazenamento em nuvem indisponível ou expirada",
+    "E_STORAGE_INVALID_PATH": "Nome de diretório ilegal no armazenamento em nuvem",
+    "E_STORAGE_INVALID_TOKEN": "Token inválido",
+    "E_STORAGE_LOCAL_FILE_MISSED": "O arquivo local não existe",
+    "E_STORAGE_LOGIN_FAILED": "Erro de nome de usuário ou senha",
+    "E_STORAGE_NOT_CONNECTED": "Falha na conexão",
+    "E_STORAGE_NOT_FOUND": "ID de local de armazenamento inválido",
+    "E_STORAGE_PATH_NOT_EXIST": "O diretório consultado não existe",
+    "E_STORAGE_REFUSED": "Servidor recusado, é necessário verificar as configurações de serviço",
+    "E_STORAGE_SOURCE_PERMISSION": "Erro de permissão do arquivo de origem",
+    "E_STORAGE_TARGET_PERMISSION": "Erro de permissão do diretório de destino",
+    "E_STORAGE_TRIM_AUTH_FAILED": "Falha ao chamar o serviço de autorização",
+    "E_STORAGE_UID_UNMATCH": "O ID do local de armazenamento e o UID não coincidem, não é possível operar",
+    "E_STORAGE_UPLOAD_FAILED": "Erro durante o upload",
+    "E_STORAGE_WAS_USED": "Tarefas estão usando este destino, não é possível excluir",
+    "E_STORAGE_WRITE_FILE_FAILED": "Erro ao gravar arquivo",
+    "E_STOR_MANAGER_BUSY": "Gerenciador de armazenamento ocupado, tente novamente mais tarde",
+    "E_SYSTEM_BOOT_UPDATE_FAILED": "Não foi possível atualizar a inicialização do sistema, falha ao alternar para o modo de recuperação",
+    "E_SYSTEM_BUSY": "Sistema ocupado",
+    "E_SYSTEM_CONFIG_RESTORING": "Restauração de configuração do sistema em andamento, não repita a operação",
+    "E_SYSTEM_INTERNAL_ERROR": "Erro interno do sistema",
+    "E_SYSTEM_PUSH_TARGET_TEST_FAILED": "Falha ao enviar a mensagem de teste. Verifique o endereço do bot, a assinatura ou as configurações de segurança.",
+    "E_SYSTEM_PUSH_WEBHOOK_URL_DUPLICATE": "Este endereço de bot já existe. Não o adicione novamente.",
+    "E_SYSTEM_RESERVED_PORT": "Número de porta reservado pelo sistema",
+    "E_TASK_NOT_FOUND": "ID de tarefa inválido",
+    "E_TASK_UID_UNMATCH": "O ID da tarefa e o UID não coincidem, não é possível operar",
+    "E_TIMEOUT": "Tempo limite da solicitação esgotado, tente novamente",
+    "E_TOO_MANY_DISKS": "Muitos discos",
+    "E_TOO_MANY_TASK": "A contagem de tarefas do usuário excedeu o limite máximo",
+    "E_UNKNOWN": "Erro desconhecido",
+    "E_UNKNOWN_TYPE": "Tipo de montagem inválido",
+    "E_UNSUPPORT_STORAGE": "Tipo de armazenamento não suportado",
+    "E_UPDATE_CONFIG_ERROR": "Já está na versão mais recente",
+    "E_UPDATE_SCRIPT_ERROR": "Erro ao executar o script de atualização",
+    "E_UPDATING": "Atualização em andamento",
+    "E_USER_ALREADY_EXISTS": "O nome de usuário já existe",
+    "E_USER_GROUP_BACKUP_FAILED": "Falha no backup de usuários e grupos de usuários",
+    "E_USER_NOT_EXISTS": "O nome de usuário não existe",
+    "E_USER_PASSWD_ERROR": "Erro de nome de usuário ou senha",
+    "E_VOLUME_NOT_READY": "O espaço de armazenamento não existe ou não está montado",
+    "E_WRITE_CONFIG": "Erro ao gravar arquivo de configuração",
+    "cloudStorage": {
+      "authEmpty": "A permissão de autorização está vazia",
+      "authInfoExpired": "Informações de autorização expiradas",
+      "authNotMatch": "Incompatibilidade nas informações de autorização",
+      "createStorageDeleteFailed": "Falha ao excluir autorização antiga",
+      "deleteStorageFailed": "Falha ao excluir armazenamento",
+      "deleteUserFailed": "Falha ao excluir usuário",
+      "disableStorageFailed": "Falha ao desabilitar armazenamento",
+      "enableStorageFailed": "Falha ao habilitar armazenamento",
+      "laterRetry": "Sistema ocupado, tente novamente mais tarde",
+      "oauthDisConnect": "Falha ao chamar o serviço de autorização",
+      "queryAliFail": "Falha ao chamar o serviço Alibaba",
+      "queryBaiduFail": "Falha ao chamar o serviço Baidu",
+      "speedLimit": "Operação muito frequente, tente novamente mais tarde",
+      "storagesNotFound": "Armazenamento não encontrado",
+      "trimRpcToken": "Token inválido",
+      "unknown": "Falha na operação",
+      "unknownNetworkError": "Erro de rede",
+      "userNameNotFound": "Usuário não encontrado"
+    },
+    "default": "A operação falhou devido a um erro",
+    "loginExpired": "Sessão expirada, faça login novamente"
+  },
+  "file": {
+    "download": {
+      "failed": "Falha no download, tente novamente mais tarde",
+      "filesCount": "{count, plural, =1 {{name}} other {{name} e {count} arquivos}}",
+      "noPermission": "Sem permissão para baixar o arquivo",
+      "noPermissionWithPath": "Sem permissão para baixar o arquivo: {path}"
+    },
+    "extension": {
+      "title": "Pesquisar arquivos",
+      "torrent": "Torrent"
+    },
+    "external": "Armazenamento Externo",
+    "favorites": "Favoritos",
+    "folder": "Pasta",
+    "myFile": "Meus Arquivos",
+    "otherShare": "Compartilhado comigo",
+    "remote": "Montagem Remota",
+    "storage": "Armazenamento",
+    "storageName": "Volume {id}",
+    "team": "Pasta da Equipe",
+    "torrent": "Meus Torrents",
+    "trash": "Lixeira",
+    "upload": {
+      "cancel": "Cancelar Upload",
+      "failed": "Falha no upload",
+      "failedFileNameConflictWithDirectory": "O nome do arquivo enviado entra em conflito com um nome de diretório existente",
+      "failedInvalidUploadPath": "Caminho de upload inválido",
+      "failedPathLengthExceeded": "O caminho do arquivo enviado excede o limite de comprimento",
+      "failedPermissionDenied": "Permissão negada",
+      "failedQuotaExceeded": "Cota excedida",
+      "failedServerIOError": "Erro de E/S do servidor",
+      "failedServerInternalError": "Erro interno do servidor",
+      "failedStorageSpaceNotEnough": "Espaço de armazenamento insuficiente",
+      "failedTokenServerError": "Erro no servidor de token",
+      "requestTimeout": "Tempo limite da solicitação esgotado"
+    },
+    "userFiles": "Arquivos de {username}",
+    "userShareFiles": "Compartilhado por {username}",
+    "userShareFilesAugmented": "Compartilhado por <Text>{username}</Text>"
+  },
+  "fileHandler": {
+    "fileDetails": {
+      "multipleItems": "{count, plural, other {{fileName} e mais {count} itens}}",
+      "title": "Detalhes do Arquivo",
+      "userFiles": "Arquivos de {username}"
+    },
+    "filePicker": {
+      "pickFile": {
+        "title": "Selecionar Arquivo"
+      },
+      "pickFolder": {
+        "title": "Selecionar Pasta"
+      }
+    },
+    "newFolder": {
+      "folder": "Pasta",
+      "title": "Nova Pasta"
+    },
+    "openFile": {
+      "download": "Baixar",
+      "noPermission": "Sem permissão para abrir o arquivo",
+      "notSupportedTip": "Não é possível abrir este tipo de arquivo. Tente procurar um app visualizador ou baixá-lo.",
+      "searchApp": "Pesquisar App"
+    },
+    "selectStorage": {
+      "label": "Localização",
+      "title": "Selecionar Volume"
+    }
+  },
+  "format": {
+    "authenticatorApps": "<Microsoft>Microsoft Authenticator</Microsoft>, <Alternative>{name}</Alternative>",
+    "clause": "{message}, {reason}",
+    "labelRichValue": "{label}: <Value>{value}</Value>",
+    "labelValue": "{label}: {value}",
+    "parenthesized": "({value})",
+    "styledLabelValue": "<Label>{label}: </Label><Value>{value}</Value>",
+    "taskName": "{count, plural, =1 {<Label>{label}: </Label><p1>{name}</p1> <p2></p2>} other {<Label>{label}: </Label><p1>{name}</p1> <p2>e mais {rest} itens</p2>}}",
+    "withDetail": "{label} ({detail})"
+  },
+  "hardware": {
+    "trimDisk": {
+      "bayType": {
+        "m2Expansion": "Baia de expansão M.2",
+        "m2Primary": "Baia de unidade M.2",
+        "sata": "Baia de unidade SATA"
+      },
+      "colorAndStatus": {
+        "blue": "Suspenso",
+        "gray": "Não utilizado",
+        "green": "Em uso",
+        "orange": "Aviso"
+      },
+      "slotPrefix": {
+        "m2": "Unidade M.2 {slot}",
+        "sata": "Unidade {slot}"
+      }
+    }
+  },
+  "hooks": {
+    "format": {
+      "file": {
+        "connectionTypeLabel": "Conexão {type}",
+        "more": "{count, plural, one {e # item} other {e # itens}}",
+        "multiple": "{count, plural, one {{name} e # item} other {{name} e # itens}}"
+      }
+    }
+  },
+  "net": {
+    "aggregationNetworkPort": "Interface Agregada ",
+    "bridge": "Ponte",
+    "networkPort": "Interface de Rede ",
+    "team": "Equipe",
+    "wireless": "Sem Fio"
+  },
+  "page": {
+    "leaveConfirmation": "Tem certeza de que deseja sair desta página?",
+    "notFound": {
+      "backToDesktop": "Voltar para a Área de Trabalho",
+      "description": "O serviço pode estar indisponível ou a página pode ter sido movida. Volte para a área de trabalho primeiro.",
+      "title": "Nenhuma página foi carregada aqui ainda"
+    },
+    "search": "Pesquisar"
+  },
+  "process": {
+    "action": {
+      "compress": "Compactar",
+      "copy": "Copiar",
+      "extract": "Extrair",
+      "move": "Mover",
+      "remoteUpload": "Enviar para Netdisk",
+      "restore": "Restaurar",
+      "rm": "Excluir",
+      "setAcl": "Modificar Permissões",
+      "shareAdd": "Modificar Permissões",
+      "shareDel": "Modificar Permissões",
+      "teamTrashClear": "Esvaziar Lixeira",
+      "teamTrashRestore": "Restaurar",
+      "trashClear": "Esvaziar Lixeira",
+      "trimAclConv": "Conversão de Permissões",
+      "trimAclConvReport": "Exportar Configurações de Permissão",
+      "upload": "Enviar",
+      "versionCopy": "Copiar",
+      "versionDownload": "Baixar",
+      "versionPolicyCleanup": "Limpeza por política",
+      "versionRestore": "Restaurar"
+    },
+    "background": "Executar em Segundo Plano",
+    "calculating": "Calculando tamanho...",
+    "calculatingWithCount": "{allTotal, plural, other {Calculando tamanho... Total de {allTotal} itens}}",
+    "calculatingWithTotal": "{allTotal, plural, other {Calculando tamanho... {totalSize} {totalUnits} (Total de {allTotal} itens)}}",
+    "cancel": "Cancelar",
+    "compress": "Compactar",
+    "confirm": "Confirmar",
+    "copy": "Copiar",
+    "delete": "Excluir",
+    "empty": "Esvaziar",
+    "extract": "Extrair",
+    "failedCount": "{action}: {description}",
+    "failedItems": "{count, plural, other {{count} itens falharam}}",
+    "failedPart": "Falhou parcialmente",
+    "failedTip": "Falha na operação",
+    "handle": "Processar",
+    "move": "Mover",
+    "perm": "Modificar Permissões",
+    "processing": "Processando",
+    "processingTitle": {
+      "compress": "Compactando",
+      "copy": "Copiando",
+      "delete": "Excluindo",
+      "empty": "Esvaziando Lixeira",
+      "extract": "Extraindo",
+      "move": "Movendo",
+      "perm": "Modificando Permissões",
+      "restore": "Restaurando",
+      "trimAclConv": "Convertendo Permissões",
+      "trimAclConvReport": "Exportando Configurações de Permissão"
+    },
+    "progressWithCount": "{curr} / {total} itens, cerca de {duration} restantes",
+    "progressWithSize": "{remainingSize} {remainingUnits} / {totalSize} {totalUnits}, cerca de {duration} restantes",
+    "remaining": "Cerca de {duration} restantes",
+    "restore": "Restaurar",
+    "view": "Visualizar"
+  },
+  "remoteDeviceConnector": {
+    "authExpired": "As informações de autorização de {targetLabel} expiraram, autorize novamente.",
+    "authFailed": "Falha na autorização",
+    "cloudServiceIntro": "Suporta a montagem de armazenamento em nuvem como pastas remotas por meio de protocolos abertos padrão de terceiros.",
+    "cloudServiceTips": {
+      "checkMembership": "Ver benefícios da assinatura",
+      "general": "As funções de armazenamento em nuvem fornecidas por {brandName} usam todos os protocolos abertos padrão de serviços de terceiros. As velocidades de download e upload, limites de tamanho de arquivo etc. são afetados por fatores como políticas do provedor de armazenamento em nuvem, status da assinatura e condições atuais da rede.",
+      "membershipStatus": "O status da assinatura pode ser visualizado após a montagem.",
+      "oneTwoThreeLimit": "Nota especial: Usuários gratuitos são limitados a 1 GB de dados de download por dia",
+      "policy": "Os serviços de armazenamento em nuvem (limitação de controle de risco, revisão de conteúdo, restrições de conta etc.) também serão afetados pelas políticas do provedor."
+    },
+    "comingSoon": "Em breve",
+    "commentTooLong": "O comentário não pode exceder 255 caracteres",
+    "confirm": "Confirmar",
+    "connect": "Conectar",
+    "connecting": "Conectando",
+    "connecting2": "Conectando, aguarde...",
+    "connectionFailed": "Falha na Conexão",
+    "defaultDialogTitle": "Adicionar Montagem Remota",
+    "defaultIntro": "Suporta a montagem de outros dispositivos ou armazenamento em nuvem como montagens remotas por meio de vários protocolos. Selecione o método de conexão:",
+    "domainOrIP": "Domínio ou IP",
+    "fileSharingIntro": "Suporta a montagem de outros dispositivos de armazenamento como pastas remotas por meio de vários protocolos de compartilhamento de arquivos.",
+    "fileSharingProtocol": "Protocolo de Compartilhamento de Arquivos",
+    "invalidRange": "Fora do intervalo válido",
+    "membershipLinks": {
+      "aliYun": "Ver benefícios da assinatura Alibaba Cloud Drive",
+      "oneTwoThree": "Ver benefícios da assinatura 123 Cloud Drive"
+    },
+    "modify": "Modificar",
+    "mountCloudStorage": "Montar Armazenamento em Nuvem",
+    "mountDirectory": "Diretório de Montagem",
+    "mountName": "Nome da Montagem",
+    "mountPoint": "Ponto de Montagem",
+    "mountRemoteFolder": "Montar Pasta Remota",
+    "mountSuccess": "Montagem remota {action} com sucesso",
+    "netDisk": {
+      "AliPan": "Alibaba Cloud Drive",
+      "BaiduPan": "Baidu Cloud Drive",
+      "DropboxPan": "Dropbox",
+      "GoogleDrivePan": "Google Drive",
+      "OneDriveBusinessPan": "Microsoft OneDrive for Business",
+      "OneDrivePan": "Microsoft OneDrive",
+      "OneDrivePersonalPan": "Microsoft OneDrive",
+      "OneOneFivePan": "115 Life",
+      "OneTwoThreePan": "123 Cloud Drive",
+      "QuarkPan": "Quark Cloud Drive"
+    },
+    "nextStep": "Próximo",
+    "notice": "Observação",
+    "operationAbnormal": "Operação anormal, tente novamente",
+    "password": "Senha",
+    "pathMustStartWithSlash": "O caminho deve começar com /",
+    "placeholder": {
+      "comment": "Opcional; assume o caminho de montagem como padrão se não preenchido",
+      "domainOrIP": "Digite o domínio ou IP",
+      "passwordOptional": "Deixe em branco se o acesso anônimo estiver habilitado",
+      "passwordRequired": "Digite a senha",
+      "port": "Digite o número da porta",
+      "rootPath": "Opcional, começa com /, ex: /123",
+      "usernameOptional": "Deixe em branco se o acesso anônimo estiver habilitado",
+      "usernameRequired": "Digite o nome de usuário"
+    },
+    "pleaseCheckForm": "Verifique os itens do formulário",
+    "pleaseSelectConnectionType": "Selecione o tipo de conexão primeiro",
+    "port": "Porta",
+    "queryListFailed": "Falha ao consultar a lista de {label}",
+    "reAuth": "Reautorizar",
+    "search": "Pesquisar",
+    "security": "Segurança",
+    "selectMountPoint": "Selecione {label}",
+    "sftpRootWarning": "O diretório raiz contém principalmente arquivos do sistema; escolha com cuidado para evitar operações incorretas.",
+    "specifiedPath": "Caminho Especificado",
+    "specifyMountPath": "Especifique o caminho do arquivo a ser montado no Fygo:",
+    "submitting": "Enviando",
+    "thirdPartyCloudService": "Serviços em Nuvem de Terceiros",
+    "username": "Nome de Usuário"
+  },
+  "sacUpload": {
+    "acceptFileExtension": "Apenas arquivos no formato {acceptFileExtension} são suportados",
+    "errorMessage": {
+      "createFileFail": "Falha ao criar arquivo",
+      "fileExist": "O arquivo já existe",
+      "getAvailableSpaceFail": "Falha ao obter espaço disponível",
+      "getFileHandleFail": "Falha ao obter identificador de arquivo para upload",
+      "paramError": "Erro de parâmetro",
+      "storageSpaceNotEnough": "Capacidade de armazenamento disponível insuficiente",
+      "uploadDirNotExist": "O diretório de upload não existe",
+      "uploadFileError": "Erro no upload do arquivo",
+      "uploadFileSizeExceedLimit": "O tamanho do arquivo enviado excede o limite",
+      "writeFileFail": "Falha ao gravar arquivo"
+    },
+    "fileSizeExceedLimit": "O tamanho do arquivo não pode exceder {maxFileMbSize}MB",
+    "getFileFailed": "Falha ao obter arquivo, tente novamente",
+    "getFileNameFailed": "Falha ao obter nome do arquivo, tente novamente",
+    "getUploadPathFailed": "Falha ao obter caminho de upload",
+    "imageDimensionsCompareText": {
+      "exact": "deve ser",
+      "maxSize": "não pode exceder",
+      "minSize": "não pode ser menor que"
+    },
+    "imageDimensionsRequired": "As dimensões da imagem {compareText} {requiredWidth}x{requiredHeight}",
+    "imageDimensionsRequiredSwapped": "As dimensões da imagem {compareText} {requiredWidth}x{requiredHeight} ou {requiredHeight}x{requiredWidth}",
+    "serviceError": "Erro de serviço",
+    "success": "Enviado"
+  },
+  "semi": {
+    "form": {
+      "required": "Campo obrigatório"
+    },
+    "modal": {
+      "cancelText": "Cancelar",
+      "okText": "Confirmar"
+    }
+  },
+  "statusBar": {
+    "network": {
+      "network": "Rede"
+    },
+    "storage": {
+      "diskPerformance": "Desempenho do Armazenamento",
+      "getStorageFailed": "Falha ao obter armazenamento",
+      "loading": "Carregando",
+      "noStorageSpace": "Nenhum armazenamento criado",
+      "states": {
+        "broken": "Quebrado",
+        "cacheBroken": "O cache está quebrado",
+        "cacheDegraded": "Cache Degradado",
+        "downgrade": "Degradado",
+        "inactive": "Inativo",
+        "mountpoint": "Desmontado",
+        "normal": "Normal",
+        "removed": "Removido",
+        "syncAction": "Reparando"
+      },
+      "storageSpace": "Volume",
+      "storageSpaceWithId": "Volume {id}"
+    },
+    "system": {
+      "memory": "RAM",
+      "planToShutdown": "<Text>{time}</Text> depois",
+      "planToShutdownTitle": "Desligamento",
+      "systemStatus": "Desempenho",
+      "thisRuntime": "Tempo de atividade",
+      "timeUnits": {
+        "days": "d",
+        "hour": "hora",
+        "hours": "h",
+        "minute": "minuto",
+        "minutes": "min",
+        "second": "segundo",
+        "seconds": "seg"
+      }
+    },
+    "ups": {
+      "connectUpsFirst": "Conecte o nobreak (UPS) e configure em Configurações do Sistema",
+      "currentPowerType": "Fonte de alimentação atual",
+      "remainingBattery": "Nível da Bateria",
+      "shutdownAfterMinutes": "Desligar após {minutes} min",
+      "shutdownWaitingRule": "Regra de desligamento",
+      "untilBatteryLow": "Até a bateria ficar fraca"
+    },
+    "widgets": {
+      "diskPerformance": "Desempenho do Armazenamento",
+      "network": "Rede",
+      "storageSpace": "Volume",
+      "systemStatus": "Desempenho",
+      "ups": "UPS"
+    }
+  },
+  "stepWidgets": {
+    "step": "Etapa"
+  },
+  "storage": {
+    "storage": "Volume"
+  },
+  "systemUpdate": {
+    "aboutToRestart": "Prestes a reiniciar",
+    "cancel": "Cancelar",
+    "checkUpdate": "Verificar Atualização",
+    "checkUpdateError": "Falha ao verificar atualizações",
+    "checkingUpdate": "Verificando atualizações",
+    "checkingVersion": "Verificando nova versão",
+    "closeUpdate": "Fechar Atualização",
+    "confirm": "Confirmar",
+    "currentVersion": "Versão Atual V{version}",
+    "currentVersionWithOsName": "Versão Atual: {osName} {version}",
+    "fetchVersionFailed": "Falha ao buscar a versão mais recente",
+    "getUpdateStatusError": "Falha ao obter o status da atualização",
+    "importantUpdateBanner": "Sua versão atual do sistema possui problemas conhecidos. Atualize para a versão mais recente agora para manter o sistema seguro e estável.",
+    "later": "Mais tarde",
+    "latestVersion": "Versão Mais Recente V{version}",
+    "learnMore": "Saiba mais",
+    "nasDeviceRestarting": "O dispositivo NAS está reiniciando, aguarde",
+    "newVersionDetected": "Nova versão detectada: {brandOS} {version}",
+    "noValidLicenseMessage": "Nenhuma licença válida. Vá para [Configurações do Sistema - Licença] para detalhes >>",
+    "noValidLicenseUpdateTips": "Nenhuma licença válida",
+    "notification": {
+      "confirmNoReminder": "Não me lembrar novamente",
+      "confirmNoReminderContent": "Após confirmar, você não receberá mais notificações de novas versões. Você pode reativar as notificações em Configurações.",
+      "goToUpdate": "Ir para Atualização",
+      "importantVersionAvailable": "Atualização de versão importante disponível",
+      "newVersionAvailable": "Nova versão disponível",
+      "noReminder": "Não Lembrar",
+      "securityRebootRequired": "Reinicialização do sistema necessária para concluir a atualização",
+      "securityUpdateAvailable": "Novas atualizações de segurança e estabilidade disponíveis",
+      "viewDetails": "Ver Detalhes"
+    },
+    "rebootTips": {
+      "auto": "Após a atualização, o sistema será reiniciado automaticamente.",
+      "manual": "Após a atualização, é necessário reiniciar para aplicá-la."
+    },
+    "repair": "Reparar",
+    "repairComplete": "Reparo Concluído",
+    "repairFailed": "Falha no Reparo",
+    "repairProcessMayTakeFewMinutes": "O processo de reparo pode levar alguns minutos",
+    "repairProcessMayTakeFewMinutesAutoRestart": "O processo de reparo pode levar alguns minutos. Execute uma atualização do sistema após a conclusão para garantir que todos os módulos de componentes estejam instalados na versão correta",
+    "repairing": "Reparando",
+    "repairingDuplicate": "O reparo de arquivos do sistema está em andamento, não repita a operação",
+    "restartNow": "Reiniciar Agora",
+    "restarting": "O NAS está reiniciando",
+    "retryUpdate": "Tentar Atualização Novamente",
+    "size": "Tamanho: {size}",
+    "systemFileFixing": "Reparo de arquivos do sistema em andamento, verifique as atualizações mais tarde",
+    "systemFileRepair": "Reparo de Arquivos do Sistema",
+    "systemFileRepairDesc": "Se as atualizações do sistema falharem repetidamente, pode ser devido a versões anormais dos arquivos de dependência do sistema. Clique em \"Reparar\" para executar o programa de reparo e reinstalar todos os componentes de dependência necessários",
+    "systemFileRepairInProgress": {
+      "content": "O reparo de arquivos do sistema ainda está em andamento. Clique em \"Visualizar\" para acompanhar o progresso e os resultados",
+      "ignore": "Ignorar",
+      "view": "Visualizar"
+    },
+    "systemRepair": "Reparo do Sistema",
+    "systemUpgrade": "Atualização do Sistema",
+    "title": "Atualização de Versão do FygoOS",
+    "upToDate": "Já está atualizado",
+    "updateFailed": "Falha na atualização do sistema",
+    "updateFailedWithError": "Falha na atualização: {error}",
+    "updateNow": "Atualizar Agora",
+    "updateProgress": {
+      "step": "{current}/4 {step}",
+      "update": "Atualização:"
+    },
+    "updateSteps": {
+      "almostDone": "A atualização está quase concluída",
+      "completed": "Atualização concluída",
+      "downloading": "Baixando",
+      "preparing": "Preparando ambiente de atualização",
+      "success": "Atualização bem-sucedida",
+      "updating": "Atualizando",
+      "verifying": "Verificando pacote de atualização",
+      "waiting": "Aguardando download..."
+    },
+    "updateSuccess": "Atualização do sistema concluída",
+    "updateSystem": "Confirmar atualização agora?",
+    "updateSystemConfirm": "Após a conclusão da atualização do sistema, o dispositivo será reiniciado automaticamente e quaisquer tarefas em andamento serão interrompidas.",
+    "updating": "Atualizando o Sistema",
+    "version": "Versão: {version}",
+    "versionUpdateNote": "Notas de Atualização do {brandOS} {version}:"
+  },
+  "taskbar": {
+    "about": {
+      "contactUs": "Fale Conosco",
+      "copyright": "Copyright © {brandCompany} Todos os direitos reservados",
+      "currentVersion": "Versão Atual: V{version}",
+      "howToBuy": "Como Comprar",
+      "remoteAssistance": "Assistência Remota"
+    },
+    "aboutOS": "Sobre o Fygo",
+    "admin": "Administrador",
+    "allApps": "Todos os Apps",
+    "cancel": "Cancelar",
+    "clearAll": "Limpar Tudo",
+    "clearAllConfirm": "Tem certeza de que deseja limpar todas as notificações?",
+    "desktop": "Área de Trabalho",
+    "fileTaskInfo": {
+      "columns": {
+        "error": "Erro",
+        "file": "Arquivo"
+      },
+      "failedHint": "Exibindo as primeiras 10 mensagens de erro.",
+      "failedSummary": "{count, plural, =1 {1 item falhou} other {# itens falharam}}",
+      "title": "Detalhes de Falha de Arquivo",
+      "unknownError": "Erro desconhecido"
+    },
+    "fileTasks": "Tarefas de Arquivo",
+    "helpCenter": "Central de Ajuda",
+    "loadingTaskList": "Carregando lista de tarefas",
+    "logout": "Sair",
+    "logoutConfirm": "Tem certeza de que deseja sair da conta atual?",
+    "myAccount": "Minha Conta",
+    "noFileTasks": "Nenhuma tarefa de arquivo",
+    "notice": {
+      "detail": "Ver detalhes >>",
+      "group": {
+        "system": "Sistema",
+        "title": "{name} ({count})"
+      },
+      "loadFailed": "Falha ao carregar,",
+      "loading": "Carregando",
+      "noNotifications": "Nenhuma notificação",
+      "retry": "Tentar novamente"
+    },
+    "notifications": "Notificações",
+    "openFolder": "Abrir Pasta",
+    "pause": "Pausar",
+    "personalSettings": "Configurações Pessoais",
+    "power": {
+      "confirmRestartContent": "Reiniciar o dispositivo interromperá as tarefas em andamento.",
+      "confirmRestartOk": "Confirmar Reinicialização",
+      "confirmRestartTitle": "Tem certeza de que deseja reiniciar o NAS?",
+      "confirmShutdownContent": "Após o desligamento, o Wake-on-LAN fica desabilitado; pressione o botão físico de energia para ligar",
+      "confirmShutdownOk": "Confirmar",
+      "confirmShutdownTitle": "Tem certeza de que deseja desligar o NAS?",
+      "dontClose": "Não feche nem atualize esta página",
+      "restartFail": "Falha ao reiniciar-{status}",
+      "restarting": "O NAS está reiniciando",
+      "shutdownDoneContent": "Para ligar, pressione o botão de energia do dispositivo. Após o dispositivo iniciar, atualize esta página para fazer login.",
+      "shutdownDoneTitle": "O NAS foi desligado",
+      "shutdownFail": "Falha ao desligar-{errmsg}",
+      "shuttingDown": "O NAS está desligando"
+    },
+    "restart": "Reiniciar",
+    "settings": "Configurações",
+    "shutdown": "Desligar",
+    "start": "Iniciar",
+    "systemNotifications": "Notificações do Sistema",
+    "systemSettings": "Configurações do Sistema",
+    "taskCompleted": "{count, plural, other {Concluído {count}}}",
+    "taskRemaining": "{count, plural, other {Restante {count}}}",
+    "taskState": {
+      "aboutToComplete": "Prestes a concluir...",
+      "andMore": " e ",
+      "andMoreItems": "{count, plural, other { e mais {count} itens}}",
+      "calculatingSize": "Calculando tamanho...",
+      "calculatingSizeWithCount": "{total, plural, other {Calculando tamanho... Total de {total} itens}}",
+      "calculatingSizeWithSize": "{total, plural, other {Calculando tamanho... {size} {unit} (Total de {total} itens)}}",
+      "cancelled": "Cancelado",
+      "completed": "Concluído",
+      "completedTo": {
+        "compress": "Compactado para {path}",
+        "copy": "Copiado para {path}",
+        "extract": "Extraído para {path}",
+        "move": "Movido para {path}",
+        "upload": "Enviado para {path}",
+        "versionRestore": "Restaurado para {path}"
+      },
+      "failed": "Falha na operação",
+      "failedItems": "{count, plural, other {{count} falharam}}",
+      "partialCompletedTo": {
+        "compress": "Compactar para {path}",
+        "copy": "Copiar para {path}",
+        "extract": "Extrair para {path}",
+        "move": "Mover para {path}",
+        "upload": "Enviar para {path}",
+        "versionRestore": "Restaurar para {path}"
+      },
+      "remainingTime": "{time} restantes",
+      "remoteMount": "Montagem Remota",
+      "remoteMountStage1Completed": "Enviado para local temporário",
+      "remoteMountUploadTo": "Enviado para {path}",
+      "savedTo": "Salvo em {filename}",
+      "taskCancelledFailed": "Falha ao cancelar a tarefa",
+      "taskCancelledSuccess": "Tarefa cancelada com sucesso",
+      "uploadFailed": "Falha no upload",
+      "uploadToRemoteMount": "Enviar para Montagem Remota",
+      "uploadToRemoteMountColon": "Enviar para Montagem Remota: ",
+      "userCancelled": "Cancelado pelo usuário",
+      "view": "Visualizar",
+      "waiting": "Aguardando"
+    },
+    "waiting": "Aguardando"
+  },
+  "tfaErrors": {
+    "badRequest": "Solicitação inválida",
+    "databaseError": "Erro de operação do banco de dados",
+    "deviceNotFound": "Dispositivo não encontrado",
+    "duplicate2faBinding": "2FA já vinculado",
+    "emailModifiedResend": "O e-mail foi modificado. Reenvie",
+    "emailNotificationNotEnabled": "Serviço de notificação por e-mail não habilitado. Entre em contato com o administrador",
+    "emailSendFailed": "Falha ao enviar e-mail",
+    "emailVerificationCodeError": "Código de verificação de e-mail incorreto",
+    "forbidden": "Acesso negado",
+    "generate2faKeyFailed": "Falha ao gerar chave 2FA",
+    "incorrectPassword": "Senha incorreta. Tente novamente",
+    "internalServerError": "Erro interno do servidor",
+    "login2faCredentialExpired": "Credencial de login 2FA expirada",
+    "networkError": "Erro de rede",
+    "notImplemented": "Recurso não implementado",
+    "operationFailed": "Falha na operação",
+    "parseFailed": "Falha na análise",
+    "requestTimeout": "Tempo limite da solicitação esgotado",
+    "resetPasswordInvalidCredential": "Credencial de redefinição de senha inválida",
+    "resourceConflict": "Conflito de recursos",
+    "resourceNotFound": "Recurso não encontrado",
+    "secureEmailNotBound": "E-mail de segurança não vinculado",
+    "sendEmailCodeTooFrequent": "Envio de código de verificação de e-mail muito frequente",
+    "sendEmailFailed": "Falha ao enviar e-mail",
+    "serviceUnavailable": "Serviço indisponível",
+    "tooManyRequests": "Muitas solicitações",
+    "twoFaNotBound": "2FA não vinculado",
+    "twoFaStatusAbnormal": "Status de 2FA anormal. Verifique novamente",
+    "unauthorized": "Não autorizado",
+    "unknownError": "Erro desconhecido",
+    "validationFailed": "Falha na validação",
+    "verificationCodeError": "Código de verificação incorreto. Verifique o que foi digitado e certifique-se de que o horário do seu celular esteja sincronizado com o sistema",
+    "verificationCodeExpired": "Código de verificação incorreto ou expirado",
+    "verifyTotpAbnormal": "Erro na verificação TOTP. Atualize e tente novamente"
+  },
+  "tips": {
+    "unknown": "Desconhecido"
+  },
+  "ups": {
+    "batteryRemoved": "Bateria Removida",
+    "builtinBattery": "Bateria Integrada",
+    "builtinUps": "UPS Integrado",
+    "connectionLost": "Conexão Perdida",
+    "laptopBattery": "Bateria do Notebook",
+    "mainsPower": "Energia da Rede",
+    "minutes": "Minutos",
+    "noEstimatedTime": "Sem Tempo Estimado",
+    "normalConnection": "Conexão Normal",
+    "upsBatteryPower": "Energia da Bateria UPS"
+  },
+  "validator": {
+    "fileName": {
+      "nameCannotBe": "{type, select, folder {A pasta} other {O arquivo}} não pode se chamar {name}",
+      "nameContainsSpecialChars": "{type, select, folder {A pasta} other {O arquivo}} contém caracteres especiais: / \\ ? * : \" < > |",
+      "nameExceedsLimit": "O nome {type, select, folder {da pasta} other {do arquivo}} excede o limite",
+      "pleaseEnterName": "Digite o nome {type, select, folder {da pasta} other {do arquivo}}"
+    }
+  }
+}

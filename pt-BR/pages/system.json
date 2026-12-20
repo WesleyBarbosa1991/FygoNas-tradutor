@@ -1,0 +1,37 @@
+{
+  "currentVersion": "Versão Atual: V{version}",
+  "form": {
+    "check": "Li e concordo com a <PrivacyProtocolLink>{privacyProtocol}</PrivacyProtocolLink> e os <TermsOfServiceLink>{termsOfService}</TermsOfServiceLink>",
+    "hostname": "Nome do Dispositivo",
+    "hostnamePlaceholder": "Introduza o nome do dispositivo",
+    "password": "Palavra-passe",
+    "passwordAgain": "Confirmar Palavra-passe",
+    "passwordAgainPlaceholder": "Introduza a palavra-passe novamente",
+    "passwordPlaceholder": "Introduza a palavra-passe",
+    "readAndAgree": "Leia e concorde com a Política de Privacidade e os Termos de Serviço",
+    "submit": "Entrar no {brandOS}",
+    "user": "Conta de Superadministrador",
+    "userPlaceholder": "Introduza a conta de superadministrador"
+  },
+  "privacyProtocol": "Política de Privacidade",
+  "privacyProtocolTitle": "Política de Privacidade",
+  "startNASJourney": "Comece a Sua Jornada NAS",
+  "startUsing": "Começar a Utilizar o {brandOS}",
+  "termsOfService": "Termos de Serviço",
+  "termsOfServiceTitle": "Termos de Serviço",
+  "trial": {
+    "activateFailed": "Falha na ativação. Verifique a Licença nas Definições do Sistema.",
+    "activateNow": "Ativar Agora",
+    "activateSuccess": "Licença de Avaliação Ativada!",
+    "description": "Foi detetado que este dispositivo não tem uma licença válida. Será ativada uma versão de avaliação de 30 dias",
+    "moreInformation": "Mais Informações"
+  },
+  "validation": {
+    "hostnameRequired": "Preencha o nome do dispositivo",
+    "passwordConfirmNotMatch": "As palavras-passe não coincidem",
+    "passwordConfirmRequired": "Introduza a palavra-passe de confirmação",
+    "passwordRequired": "Introduza a palavra-passe",
+    "userNameRequired": "Preencha a conta de superadministrador"
+  },
+  "welcomeUsing": "Bem-vindo ao {displayName}"
+}

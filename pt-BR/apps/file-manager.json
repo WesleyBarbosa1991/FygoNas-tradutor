@@ -1,0 +1,967 @@
+{
+  "acl": {
+    "applyToSubLevel": "Aplicar aos itens subordinados",
+    "ownerMode": {
+      "noApply": "Não aplicar",
+      "noApplyDescription": "Não aplicar: altera apenas o proprietário da pasta atual.",
+      "overwrite": "Substituição total",
+      "overwriteDescription": "Substituição recursiva: substitui e altera o proprietário de todos os itens subordinados existentes."
+    },
+    "pleaseSelect": "Selecionar",
+    "viewHelpDoc": "Ver ajuda"
+  },
+  "action": {
+    "addShortcutToDesktop": "Adicionar atalho ao ambiente de trabalho",
+    "cancelFavorite": "Remover dos favoritos",
+    "completelyDelete": "Eliminar permanentemente",
+    "compress": "Comprimir",
+    "copy": "Copiar",
+    "copyTo": "Copiar para",
+    "copyToAndMoveTo": "Copiar para / Mover para",
+    "cut": "Cortar",
+    "delete": "Eliminar",
+    "diskInfo": "Informações da unidade",
+    "download": "Transferir",
+    "dragToLocal": "Arrastar para o computador",
+    "empty": "Esvaziar reciclagem",
+    "emptyRecentRecord": "Limpar todos os registos de acesso",
+    "extract": "Extrair",
+    "favorite": "Adicionar aos favoritos",
+    "fileCollection": "Recolha de ficheiros",
+    "info": "Detalhes",
+    "linkCopy": "Copiar ligação",
+    "linkDel": "Eliminar",
+    "linkEdit": "Editar",
+    "linkFileView": "Ver",
+    "localDragFailed": "Não é possível arrastar o ficheiro",
+    "localDragPreparing": "A preparar o ficheiro…",
+    "localOpenPending": "A solicitar a abertura pela aplicação local… A primeira abertura pode exigir a leitura total do ficheiro. Ficheiros grandes podem demorar algum tempo.",
+    "manageDefaultOpenWith": "Gerir \"Abrir com\" predefinido",
+    "move": "Mover",
+    "moveTo": "Mover para",
+    "newFolder": "Nova pasta",
+    "newWindow": "Abrir numa nova janela",
+    "open": "Abrir",
+    "openFolder": "Abrir localização do ficheiro",
+    "openLocalFile": "Abrir com uma aplicação local",
+    "openWith": "Abrir com",
+    "openWithApp": "Abrir com {appName}",
+    "paste": "Colar",
+    "prepareLocalDrag": "Preparar os ficheiros selecionados para arrastar",
+    "refresh": "Atualizar",
+    "remoteConnect": "Ligar",
+    "remoteDisconnect": "Desligar",
+    "remoteEdit": "Alterar definições de ligação",
+    "remoteRemove": "Remover montagem remota",
+    "removeRecentRecord": "Remover dos recentes",
+    "rename": "Mudar nome",
+    "restore": "Restaurar",
+    "searchAppForExt": "Procurar aplicação",
+    "share": "Partilhar neste dispositivo",
+    "shareLink": "Partilhar através de ligação",
+    "shareSettings": "Definições de partilha",
+    "storageInfo": "Detalhes do volume",
+    "teamSettings": "Definições",
+    "teamSettingsPerm": "Permissões",
+    "trash": "Reciclagem",
+    "umount": "Ejetar",
+    "upload": "Carregar",
+    "uploadFile": "Carregar ficheiro",
+    "uploadFolder": "Carregar pasta",
+    "viewHistory": "Ver histórico de versões"
+  },
+  "admin": {
+    "adminView": "Vista de administrador",
+    "setting": "Definição"
+  },
+  "appShareFiles": {
+    "searchPlaceholder": "nome da pasta"
+  },
+  "bin": {
+    "details": {
+      "bytes": "{count, number, #,##0} bytes",
+      "calculatingSimple": "A calcular",
+      "fileCount": "{fileCount, plural, =0 {sem ficheiros, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}} =1 {1 ficheiro, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}} other {# ficheiros, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}}}"
+    },
+    "info": "Detalhes",
+    "owner": "Proprietário",
+    "queryDetailsFailed": "Falha ao consultar detalhes",
+    "size": "Tamanho",
+    "totalContains": "Contém"
+  },
+  "common": {
+    "fileOrFolderNotExist": "O ficheiro ou pasta não existe",
+    "insufficientPermission": "Permissões insuficientes",
+    "loadingFiles": "A carregar",
+    "noData": "Nada aqui",
+    "noSearchResult": "Nenhum ficheiro encontrado",
+    "search": "Pesquisar"
+  },
+  "components": {
+    "dragImage": {
+      "copyTo": "{count, plural, one {Solte o rato para copiar # item para \"{targetDirName}\"} other {Solte o rato para copiar # itens para \"{targetDirName}\"}}",
+      "copyToRoot": "{count, plural, one {Solte o rato, selecione o espaço de armazenamento e copie # item para \"{targetDirName}\"} other {Solte o rato, selecione o espaço de armazenamento e copie # itens para \"{targetDirName}\"}}",
+      "moveTo": "{count, plural, one {Solte o rato para mover # item para \"{targetDirName}\"} other {Solte o rato para mover # itens para \"{targetDirName}\"}}",
+      "moveToRoot": "{count, plural, one {Solte o rato, selecione o espaço de armazenamento e mova # item para \"{targetDirName}\"} other {Solte o rato, selecione o espaço de armazenamento e mova # itens para \"{targetDirName}\"}}"
+    },
+    "footer": {
+      "item": "{count, plural, one {item} other {itens}}",
+      "selectedTotalText": "{count} selecionado(s) ({totalText})",
+      "sharedToDeviceAccount": "Partilhado no dispositivo",
+      "totalText": "{total, plural, =0 {sem itens} one {1 item} other {# itens}}"
+    },
+    "header": {
+      "clearHistory": "Limpar",
+      "deleteHistory": "Eliminar registo",
+      "navigation": "Navegação",
+      "placeholder": "Pesquisar",
+      "searchHistory": "Histórico de pesquisa",
+      "searchIn": "Pesquisar em \"<Destination>{path}</Destination>\""
+    },
+    "pathInput": {
+      "cannotAccessPath": "Não é possível aceder a este caminho de ficheiro",
+      "pathNotExist": "O caminho do ficheiro não existe"
+    },
+    "selectAll": "Selecionar tudo"
+  },
+  "dragError": {
+    "cannotMoveDirectoryIntoItself": "Não é possível mover a pasta para dentro de si própria. Selecione novamente.",
+    "cannotMoveInCurrentDirectory": "Não é possível mover dentro do diretório atual",
+    "continue": "Continuar",
+    "folderAlreadyExists": "A pasta já existe",
+    "noFileSelectionToMove": "Nenhum ficheiro selecionado para mover",
+    "notAllowMoveFileIntoRootDirectory": "Apenas pastas podem ser movidas para o diretório raiz",
+    "notAllowUploadFileAndDirectoriesIntoRootDirectory": "Apenas pastas podem ser carregadas. Continuar?",
+    "notAllowUploadFileIntoRootDirectory": "Não é possível carregar ficheiros aqui. Apenas pastas podem ser carregadas.",
+    "selectedIncludeTargetItself": "Os ficheiros e pastas selecionados incluem a própria pasta de destino. Selecione novamente.",
+    "targetPathError": "O caminho de destino está incorreto",
+    "tipsTitle": "Dicas",
+    "uploadFailed": "Falha ao carregar",
+    "uploadSuccess": "Carregado"
+  },
+  "emptyFolder": {
+    "dragFileHere": "Arraste o ficheiro para aqui",
+    "dragFolderHere": "Arraste a pasta para aqui",
+    "or": "ou",
+    "teamEmpty": "Partilhar ficheiros na pasta de equipa"
+  },
+  "externalStorage": {
+    "action": {
+      "hardDiskManage": "Gestão de discos rígidos"
+    },
+    "device": {
+      "builtIn": "Integrado"
+    },
+    "eject": {
+      "cancel": "Cancelar",
+      "confirm": "Confirmar",
+      "confirmContent": "Após ejetar o armazenamento externo, deixará de poder ler os ficheiros. Confirmar ejeção?",
+      "confirmContentPartition": "Várias partições do armazenamento externo selecionado serão ejetadas. Após ejetar, deixará de poder ler os ficheiros. Confirmar ejeção?",
+      "confirmTitle": "Confirmação de ejeção",
+      "failed": "Falha ao ejetar o armazenamento externo. Tente novamente.",
+      "success": "Armazenamento externo ejetado"
+    },
+    "noData": {
+      "default": "Sem armazenamento externo",
+      "removed": "O armazenamento externo foi removido",
+      "search": "Nenhum armazenamento externo relacionado encontrado"
+    },
+    "searchDevicePlaceholder": "dispositivo externo",
+    "searchPlaceholder": "nome do dispositivo"
+  },
+  "field": {
+    "btim": "Data de criação",
+    "datetime": "Data de acesso",
+    "linkName": "Nome da partilha",
+    "location": "Localização",
+    "moreFields": "Mais campos",
+    "mtim": "Data de modificação",
+    "name": "Nome",
+    "oriName": "Nome",
+    "oriPath": "Localização original",
+    "owner": "Proprietário",
+    "path": "Caminho do ficheiro",
+    "pathName": "Pasta original",
+    "rmTime": "Data de eliminação",
+    "size": "Tamanho",
+    "type": "Tipo",
+    "username": "Proprietário",
+    "v": "Localização"
+  },
+  "fileDetails": {
+    "allTypes": "Todos ",
+    "bytes": "{count, plural, =0 {0 bytes} one {1 byte} other {{count, number, #,##0} bytes}}",
+    "calculatingCount": "A calcular contagem...",
+    "calculatingSize": "A calcular tamanho...",
+    "copyOriginalPath": "Copiar caminho original",
+    "copyOriginalPathSuccess": "Copiado",
+    "createTime": "Data de criação",
+    "details": "Detalhes",
+    "duration": "Duração",
+    "editOwner": "Editar",
+    "exif": "EXIF",
+    "exifMetadata": {
+      "exposureProgram": "Programa de exposição",
+      "exposureTime": "Tempo de exposição",
+      "fNumber": "Número F",
+      "flash": "Flash",
+      "focalLength": "Distância focal",
+      "isoSpeedRatings": "Sensibilidade ISO",
+      "labels": {
+        "exposureProgram": {
+          "Action-High-speed": "Ação (Alta velocidade)",
+          "Aperture-priority-AE": "Prioridade à abertura (AE)",
+          "Bulb": "Modo de longa exposição",
+          "Bulb-Mode": "Modo de longa exposição",
+          "Creative-Slow-speed": "Criativo (Baixa velocidade)",
+          "Landscape": "Modo paisagem",
+          "Landscape-Mode": "Modo paisagem",
+          "Manual": "Manual",
+          "Not-Defined": "Não definido",
+          "Portrait": "Modo retrato",
+          "Portrait-Mode": "Modo retrato",
+          "Program-AE": "Programa AE",
+          "Shutter-speed-priority-AE": "Prioridade ao obturador (AE)"
+        },
+        "flash": {
+          "off": "Desligado",
+          "on": "Ligado"
+        },
+        "meteringMode": {
+          "Average": "Média",
+          "Center-weighted": "Ponderada ao centro",
+          "Center-weighted average": "Média ponderada ao centro",
+          "Evaluative": "Modo de medição avaliativa",
+          "Multi-segment": "Multissegmento",
+          "Multi-spot": "Multiponto",
+          "Other": "Outro",
+          "Partial": "Parcial",
+          "Pattern": "Padrão",
+          "Spot": "Ponto",
+          "Unknown": "Desconhecido"
+        }
+      },
+      "make": "Marca",
+      "meteringMode": "Modo de medição",
+      "model": "Modelo",
+      "title": "Informações EXIF",
+      "unknown": "Desconhecido"
+    },
+    "fileCountCalculationFailed": "Falha ao calcular o número de ficheiros",
+    "fileSizeCalculationFailed": "Falha ao calcular o tamanho dos ficheiros",
+    "fileType": "Ficheiro {ext} (.{extension})",
+    "files": "{count, plural, =0 {sem ficheiros, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}} =1 {1 ficheiro, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}} other {# ficheiros, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}}}",
+    "filmingLocation": "Local de gravação",
+    "filmingTime": "Data/hora de captura",
+    "folder": "Pasta",
+    "folderContains": "Contém",
+    "general": "Geral",
+    "gettingInfo": "A obter informações...",
+    "modifyTime": "Data de modificação",
+    "moreInfo": "Mais informações",
+    "multipleTypes": "Vários tipos",
+    "name": "Nome",
+    "owner": "Proprietário",
+    "permission": "Permissão",
+    "position": "Localização",
+    "queryDetailsFailed": "Falha ao consultar detalhes",
+    "queryingFileInfo": "A consultar informações do ficheiro...",
+    "resolution": "Resolução",
+    "size": "Tamanho",
+    "spaceUsed": "Armazenamento utilizado",
+    "teamSpace": "Pasta de equipa",
+    "totalContains": "Total contém",
+    "type": "Tipo",
+    "unknown": "Desconhecido",
+    "videoInfo": "Informações de vídeo",
+    "videoMetadata": {
+      "bitRate": "Taxa de bits",
+      "channelLayout": "Disposição dos canais",
+      "channels": "Canais",
+      "codecName": "Nome do codec",
+      "colorSpace": "Espaço de cor",
+      "frameRate": "Taxa de fotogramas",
+      "labels": {
+        "channelLayout": {
+          "Mono": "Mono",
+          "Stereo": "Estéreo"
+        }
+      },
+      "pixFmt": "Formato de píxel",
+      "sampleRate": "Taxa de amostragem",
+      "title": "Informações de vídeo"
+    }
+  },
+  "format": {
+    "folder": "Pasta"
+  },
+  "handler": {
+    "delete": "Eliminar",
+    "download": "Transferir",
+    "more": "Mais",
+    "newFolder": "Nova pasta",
+    "sort": "Ordenar",
+    "sortType": {
+      "asc": "Ascendente",
+      "desc": "Descendente"
+    },
+    "switchToColumnView": "Mudar para vista de colunas",
+    "switchToIconView": "Mudar para vista de ícones",
+    "switchToListView": "Mudar para vista de lista",
+    "upload": "Carregar",
+    "uploadFile": "Carregar ficheiro",
+    "uploadFolder": "Carregar pasta"
+  },
+  "handlerFn": {
+    "compress": {
+      "errors": {
+        "fileNameError": "Erro no nome do ficheiro",
+        "namesakeError": "Já existe um ficheiro com o mesmo nome na localização atual",
+        "passwordError": "A palavra-passe não pode conter caracteres chineses"
+      },
+      "failed": "Falha na compressão",
+      "form": {
+        "advancedSettings": "Definições avançadas",
+        "cancel": "Cancelar compressão",
+        "checkCompressOptions": "Verifique as opções de compressão",
+        "compressFile": "Comprimir ficheiro",
+        "compressionLevel": "Nível de compressão",
+        "confirm": "Confirmar",
+        "encryptCompress": "Encriptar arquivo",
+        "fileName": "Nome do arquivo",
+        "fileNamePlaceholder": "Introduza o nome do ficheiro comprimido",
+        "format": "Formato",
+        "passwordPlaceholder": "Introduzir palavra-passe",
+        "passwordRequired": "Introduza a palavra-passe"
+      },
+      "levels": {
+        "common": "Normal",
+        "fastest": "Mais rápido",
+        "packOnly": "Apenas armazenar",
+        "smallest": "Menor tamanho"
+      },
+      "success": "Comprimido com sucesso",
+      "title": "Compressão de ficheiros"
+    },
+    "copy": {
+      "copySuccess": "Copiado"
+    },
+    "cut": {
+      "cutSuccess": "Cortado"
+    },
+    "delete": {
+      "cancel": "Cancelar",
+      "cannotDelete": "Não é possível eliminar",
+      "completelyDelete": "Eliminar permanentemente",
+      "confirmPassword": "Introduza a <strong>palavra-passe de administrador</strong> para confirmar a operação",
+      "confirmPasswordError": "Falha na verificação da palavra-passe",
+      "delete": "Eliminar",
+      "deleteDescription": "Eliminar {description}",
+      "deleteFailed": "Falha ao eliminar",
+      "deleteSuccess": "Eliminado",
+      "directlyDeleteTip": "Tem a certeza de que pretende eliminar permanentemente? Não será possível recuperar após a eliminação.",
+      "mountDirError": "A pasta selecionada contém os seguintes diretórios de montagem e não pode ser movida ou eliminada.\n",
+      "moveToRecycleBin": "Mover para a reciclagem",
+      "recycleTip": "Tem a certeza de que pretende eliminar os ficheiros selecionados? Poderão ser recuperados a partir da reciclagem após a eliminação.",
+      "remoteFilesTip": "Tem a certeza de que pretende eliminar os ficheiros selecionados? A possibilidade de recuperação depende de o dispositivo ligado ou serviço na nuvem disponibilizar uma funcionalidade de reciclagem.",
+      "teamSpaceRecycleAdminTip": "Tem a certeza de que pretende eliminar os ficheiros selecionados? Poderão ser recuperados da reciclagem pelo administrador após a eliminação.",
+      "teamSpaceRecycleTip": "Tem a certeza de que pretende eliminar os ficheiros selecionados? Após a eliminação, todos os membros desta pasta de equipa poderão vê-los e geri-los na reciclagem.",
+      "teamSpaceTip": "Tem a certeza de que pretende eliminar permanentemente a pasta de equipa selecionada? Todos os ficheiros nela contidos serão eliminados e não poderão ser recuperados."
+    },
+    "empty": {
+      "cancelText": "Cancelar",
+      "clearFailed": "Falha ao esvaziar a reciclagem",
+      "clearSuccess": "Reciclagem esvaziada com sucesso",
+      "content": "Tem a certeza de que pretende eliminar permanentemente todos os ficheiros? Esta ação não pode ser revertida. ",
+      "okText": "Esvaziar reciclagem",
+      "title": "Esvaziar reciclagem"
+    },
+    "favorite": {
+      "addFailed": "Falha ao adicionar aos favoritos",
+      "addSuccess": "Adicionado aos favoritos",
+      "removeFailed": "Falha ao remover dos favoritos",
+      "removeSuccess": "Removido dos favoritos",
+      "zipTips": {
+        "cancel": "Cancelar",
+        "content": "A localização atual não suporta extração online. Realize a operação na localização de armazenamento.",
+        "ok": "Abrir localização de armazenamento",
+        "title": "Extrair ficheiro"
+      }
+    },
+    "fileCollection": {
+      "defaultName": "Tarefa de recolha de {username} {date}",
+      "defaultUser": "Utilizador",
+      "errors": {
+        "createFailed": "Falha ao criar",
+        "editFailed": "Falha ao editar"
+      },
+      "fallbackName": "Recolha de ficheiros",
+      "form": {
+        "advancedSettings": "Definições avançadas",
+        "attachment": {
+          "addFile": "Adicionar ficheiro",
+          "help": "O anexo pode ser transferido a partir da página de carregamento.",
+          "label": "Adicionar anexo",
+          "pickerTitle": "Selecionar anexo",
+          "placeholder": "Introduza o caminho do anexo",
+          "required": "Adicione um anexo"
+        },
+        "cancel": "Cancelar",
+        "confirm": "Confirmar",
+        "description": {
+          "label": "Descrição",
+          "maxLength": "A descrição não pode exceder 100 caracteres",
+          "placeholder": "Introduza uma descrição"
+        },
+        "fileTypes": {
+          "any": "Qualquer tipo",
+          "anyHelp": "Todos os tipos: sem restrições de formato de ficheiro. Qualquer ficheiro pode ser carregado.",
+          "audio": "Áudio",
+          "categoryHelp": "Carregamento por categoria: apenas podem ser carregados os tipos de ficheiro especificados, como imagens ou vídeos.",
+          "custom": "Tipos personalizados",
+          "document": "Documentos",
+          "image": "Imagens",
+          "label": "Formato de ficheiro",
+          "video": "Vídeos"
+        },
+        "maxAccess": {
+          "help": "Quando o número de visitas atingir 0, a recolha de ficheiros terminará automaticamente.",
+          "label": "Número de visitas permitidas",
+          "min": "O número mínimo de visitas permitidas é 1.",
+          "placeholder": "Introduza o número de visitas permitidas"
+        },
+        "maxFileSize": {
+          "label": "Tamanho de ficheiro único",
+          "required": "Introduza o tamanho de ficheiro único",
+          "unit": "Unidade"
+        },
+        "name": {
+          "label": "Título da recolha",
+          "placeholder": "Introduza o título da recolha",
+          "required": "Introduza o título da recolha"
+        },
+        "passwd": {
+          "generate": "Gerar palavra-passe",
+          "help": "Depois de definida, esta palavra-passe de acesso terá de ser verificada ao carregar ficheiros.",
+          "label": "Palavra-passe",
+          "minLength": "A palavra-passe de acesso deve ter pelo menos 4 caracteres.",
+          "pattern": "Apenas são suportados letras, números e símbolos",
+          "placeholder": "Introduza a palavra-passe"
+        },
+        "uploadPath": {
+          "label": "Caminho de armazenamento de ficheiros",
+          "placeholder": "Introduza o caminho de armazenamento",
+          "required": "Introduza o caminho de armazenamento"
+        },
+        "validTo": {
+          "label": "Prazo",
+          "required": "Selecione um prazo"
+        }
+      },
+      "helper": "Basta criar uma ligação de recolha ou código QR e partilhá-lo. Quem envia pode carregar ficheiros facilmente sem transferir uma aplicação nem iniciar sessão. Todos os ficheiros serão recolhidos e guardados automaticamente na pasta especificada.",
+      "result": {
+        "attachment": "Anexo",
+        "copiedSuccess": "Copiado",
+        "copyLinkOnly": "Copiar apenas a ligação",
+        "copyMessage": "Copiar palavra-passe de partilha para partilhar",
+        "createSuccess": "Criado",
+        "downloadQrCode": "Transferir código QR",
+        "downloadQrCodeFailed": "Falha ao transferir o código QR",
+        "editSuccess": "Guardado",
+        "fileTypeSeparator": ", ",
+        "linkExpiresAtWithMaxAccess": "A ligação expira em <Strong>{time}</Strong>, até <Strong>{count}</Strong> visitas",
+        "linkExpiresAtWithUnlimitedAccess": "A ligação expira em <Strong>{time}</Strong>, acesso ilimitado",
+        "linkPermanentWithMaxAccess": "A ligação é permanentemente válida, até <Strong>{count}</Strong> visitas",
+        "linkPermanentWithUnlimitedAccess": "A ligação é permanentemente válida, acesso ilimitado",
+        "password": "Palavra-passe: <Strong>{password}</Strong>",
+        "qrCodePosterHint": "Leia este código QR com o telemóvel ou com uma câmara compatível para carregar ficheiros para o seu NAS.",
+        "saveQrCode": "Guardar código QR",
+        "scanQRCode": "Leia o código QR para carregar ficheiros",
+        "shareMessage": "Olá! Estamos a recolher ficheiros para \"{name}\". {description}{deadline}Utilize a ligação abaixo para carregar os ficheiros necessários. Obrigado pelo seu apoio.\n{url}",
+        "shareMessageDeadline": "Importante: o prazo é {time}. ",
+        "shareMessageDescription": "Descrição: {description}. ",
+        "shareMessageWithPassword": "Olá! Estamos a recolher ficheiros para \"{name}\". {description}{deadline}Utilize a ligação abaixo para carregar os ficheiros necessários. Obrigado pelo seu apoio.\n{url}, palavra-passe: {passwd}",
+        "title": "Recolha de ficheiros criada com sucesso",
+        "uploadLinkHint": "Utilize a ligação abaixo para carregar {fileTypes}"
+      },
+      "title": {
+        "create": "Criar recolha de ficheiros",
+        "detail": "Detalhes da recolha",
+        "edit": "Editar recolha de ficheiros"
+      }
+    },
+    "mkdir": {
+      "createFailed": "Falha ao criar",
+      "createSuccess": "Criado"
+    },
+    "move": {
+      "cannotMove": "Não é possível mover",
+      "copyFailed": "Falha ao copiar",
+      "copyHere": "Confirmar",
+      "copySuccess": "Copiado",
+      "mountDirError": "A pasta selecionada contém os seguintes diretórios de montagem e não pode ser movida ou eliminada.",
+      "moveFailed": "Falha ao mover",
+      "moveHere": "Confirmar",
+      "moveSuccess": "Movido"
+    },
+    "namesake": {
+      "description": {
+        "compress": "Durante a compressão, se já existir um ficheiro com o mesmo nome no destino, como pretende tratar o duplicado?",
+        "copy": "Durante a cópia, se já existir um ficheiro com o mesmo nome no destino, como pretende tratar o duplicado?",
+        "extract": "Durante a extração, se já existir um ficheiro com o mesmo nome no destino, como pretende tratar o duplicado?",
+        "move": "Ao mover, se já existir um ficheiro com o mesmo nome no destino, como pretende tratar o duplicado?",
+        "restore": "Durante o restauro, se já existir um ficheiro com o mesmo nome no destino, como pretende tratar o duplicado?",
+        "upload": "Durante o carregamento, se já existir um ficheiro com o mesmo nome no destino, como pretende tratar o duplicado?"
+      },
+      "keepBoth": "Manter ambos",
+      "replaceAndOverwrite": {
+        "compress": "Comprimir e substituir",
+        "copy": "Copiar e substituir",
+        "extract": "Extrair e substituir",
+        "move": "Mover e substituir",
+        "restore": "Restaurar e substituir",
+        "upload": "Carregar e substituir"
+      },
+      "settingTips": {
+        "compress": "A compressão de ficheiros efetua esta operação por predefinição (pode ser alterada em Gestor de ficheiros > Definições)",
+        "copy": "A cópia de ficheiros efetua esta operação por predefinição (pode ser alterada em Gestor de ficheiros > Definições)",
+        "extract": "A extração de ficheiros efetua esta operação por predefinição (pode ser alterada em Gestor de ficheiros > Definições)",
+        "move": "A movimentação de ficheiros efetua esta operação por predefinição (pode ser alterada em Gestor de ficheiros > Definições)",
+        "restore": "O restauro de ficheiros efetua esta operação por predefinição (pode ser alterada em Gestor de ficheiros > Definições)",
+        "upload": "O carregamento de ficheiros efetua esta operação por predefinição (pode ser alterada em Gestor de ficheiros > Definições)"
+      },
+      "skip": {
+        "compress": "Ignorar compressão",
+        "copy": "Ignorar cópia",
+        "extract": "Ignorar extração",
+        "move": "Ignorar movimentação",
+        "restore": "Ignorar restauro",
+        "upload": "Ignorar carregamento"
+      },
+      "title": "Tratamento de ficheiros duplicados"
+    },
+    "newTeamSpace": {
+      "title": "Nova pasta de equipa"
+    },
+    "paste": {
+      "cancel": "Cancelar",
+      "confirm": "Confirmar",
+      "continue": "Continuar",
+      "onlyDir": "Não é possível colar ficheiros aqui. Cole apenas pastas.",
+      "onlyDirContinue": "Apenas pastas podem ser coladas aqui. Continuar?",
+      "tipsTitle": "Dicas"
+    },
+    "recentRecord": {
+      "cancel": "Cancelar",
+      "clearContent": "Limpar o histórico de acesso não eliminará ficheiros. Confirmar limpeza?",
+      "clearFailed": "Falha ao remover dos recentes",
+      "clearSuccess": "Removido dos recentes",
+      "clearTitle": "Limpar histórico de acesso",
+      "confirmClear": "Limpar"
+    },
+    "rename": {
+      "cancel": "Cancelar",
+      "confirm": "Confirmar",
+      "failed": "Falha ao modificar",
+      "fileName": "Nome do ficheiro",
+      "folderName": "Nome da pasta",
+      "success": "Guardado",
+      "title": "Mudar nome"
+    },
+    "restore": {
+      "restoreFailed": "Falha ao restaurar",
+      "restoreSuccess": "Restaurado com sucesso"
+    },
+    "shareLink": {
+      "clipboard": {
+        "copySuccess": "Copiado",
+        "text": "A Fygo partilhou \"{name}\". Clique na ligação para transferir ou abra na aplicação para guardar no seu NAS: {url}",
+        "textWithPassword": "A Fygo partilhou \"{name}\". Clique na ligação para transferir ou abra na aplicação para guardar no seu NAS: {url} , palavra-passe: {passwd}"
+      },
+      "errors": {
+        "createFailed": "Falha ao criar",
+        "editFailed": "Falha ao modificar",
+        "shareFailed": "Falha ao partilhar"
+      },
+      "form": {
+        "cancel": "Cancelar",
+        "confirm": "Confirmar",
+        "enterMaxAccess": "Introduza o limite de acessos",
+        "enterPassword": "Introduza a palavra-passe",
+        "expiredError": "Expirado; defina uma nova hora de expiração",
+        "expiryTime": "Hora de expiração",
+        "generatePassword": "Gerar palavra-passe",
+        "longTermEffective": "Desativar expiração para tornar a ligação permanente",
+        "maxAccess": "Limite de acessos",
+        "password": "Palavra-passe",
+        "passwordMaxLength": "A palavra-passe não pode exceder 128 caracteres",
+        "passwordMinLength": "A palavra-passe deve ter pelo menos 4 caracteres",
+        "passwordPattern": "Apenas são suportados letras, números e símbolos",
+        "selectDate": "Selecione uma data"
+      },
+      "multipleFiles": "{fileName} e mais {rest} itens",
+      "presets": {
+        "15days": "15 dias",
+        "1day": "1 dia",
+        "30days": "30 dias",
+        "3days": "3 dias",
+        "7days": "7 dias"
+      },
+      "result": {
+        "accessCount": "{count, plural, one {pode aceder <strong>#</strong> vez } other {pode aceder <strong>#</strong> vezes }}",
+        "copyLink": "Copiar ligação",
+        "copyLinkAndPassword": "Copiar ligação e palavra-passe",
+        "copyShareLink": "Copiar ligação de partilha",
+        "createSuccess": "Criado",
+        "editSuccess": "Guardado",
+        "externalLink": "Ligação de partilha",
+        "linkExpiresAt": "A ligação irá expirar em <Strong>{time}</Strong>, ",
+        "linkPermanent": "A ligação é permanentemente válida, ",
+        "password": "Palavra-passe: ",
+        "qrCodeTip": "Leia com o telemóvel para abrir e partilhar com amigos",
+        "scanQRCode": "Ler código QR",
+        "unlimitedAccess": "Número de acessos ilimitado"
+      },
+      "share": "Partilhar: {name}",
+      "shareFailedTip": "Falha ao partilhar; o número de itens partilhados não pode exceder 3000",
+      "title": {
+        "create": "Partilhar através de ligação",
+        "edit": "Editar ligação de partilha"
+      }
+    },
+    "unzip": {
+      "charsets": {
+        "big5": "繁體中文",
+        "eucKr": "한국어",
+        "gbk": "简体中文",
+        "iso88591": "English",
+        "latin": "Latin",
+        "shiftJis": "日本語"
+      },
+      "enterPassword": {
+        "description": "Este ficheiro está protegido por palavra-passe. Introduza a palavra-passe para extrair.",
+        "placeholder": "Introduza a palavra-passe"
+      },
+      "messages": {
+        "extractFailed": "Falha na extração",
+        "extractSuccess": "Extraído com sucesso"
+      },
+      "selectMode": {
+        "charset": {
+          "description": "Utilize o seguinte conjunto de caracteres se a codificação do nome do ficheiro não for Unicode.",
+          "placeholder": "Selecione uma opção",
+          "title": "Página de código"
+        },
+        "description": "Este é um ficheiro comprimido. Pode extraí-lo para ver o seu conteúdo.",
+        "options": {
+          "rename": "Manter ambos",
+          "replace": "Extrair e substituir",
+          "skip": "Ignorar extração"
+        },
+        "overwrite": {
+          "description": "Se já existir um ficheiro com o mesmo nome no destino, como pretende tratar o duplicado?",
+          "title": "Tratamento de ficheiros duplicados"
+        }
+      },
+      "title": "Extrair ficheiro"
+    },
+    "upload": {
+      "addedToQueue": "Adicionado à fila de carregamento",
+      "continue": "Continuar carregamento",
+      "failed": "Falha ao carregar",
+      "namesakeTip": "Adicionado à fila de envio. Se houver arquivos com o mesmo nome, eles serão {action,select, skip {ignorados} overwrite {sobrescritos} keep_both {mantidos em ambas as versões} other {processados}}.",
+      "partialFailed": "Alguns ficheiros falharam ao carregar",
+      "remoteMountCacheFailed": "Falha ao obter o diretório de cache da montagem remota",
+      "remoteMountStage1Success": "Carregado para o diretório temporário; a carregar para o armazenamento na nuvem...",
+      "success": "Carregado",
+      "tooManyFilesContent": "Os ficheiros selecionados excedem 2000, o que pode causar problemas de desempenho no navegador. Recomenda-se utilizar o carregamento por arrastar e soltar, que não tem limite de número de ficheiros.",
+      "tooManyFilesTitle": "Demasiados ficheiros para carregar"
+    }
+  },
+  "myShare": {
+    "searchPlaceholder": "Nome da partilha"
+  },
+  "recentRecord": {
+    "clearAllRecord": "Limpar todos os recentes",
+    "clearRecord": "Limpar"
+  },
+  "remoteConnection": {
+    "action": {
+      "mountCloud": "Montar armazenamento na nuvem",
+      "mountFolder": "Montar pasta remota",
+      "setting": "Definições"
+    },
+    "details": {
+      "assignedPath": "Caminho atribuído",
+      "bytes": "{count, plural, =0 {0 bytes} one {1 byte} other {{count, number, #,##0} bytes}}",
+      "calcFailed": "Falha ao calcular {target} do ficheiro",
+      "calculating": "A calcular {target}...",
+      "count": "Número de ficheiros",
+      "fileCount": "{fileCount, plural, =0 {sem ficheiros, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}} =1 {1 ficheiro, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}} other {# ficheiros, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}}}",
+      "host": "Nome do anfitrião ou IP",
+      "location": "Localização",
+      "originalPath": "Caminho original",
+      "port": "Porta",
+      "security": "Segurança",
+      "size": "Tamanho",
+      "space": "Armazenamento utilizado",
+      "totalContains": "Contém",
+      "type": "Tipo",
+      "username": "Nome de utilizador"
+    },
+    "detailsApp": {
+      "title": "Detalhes"
+    },
+    "disconnectModal": {
+      "cancel": "Cancelar",
+      "content": "Tem a certeza de que pretende desligar <strong>{label}</strong>? As tarefas de ficheiros em curso serão interrompidas.",
+      "ok": "Desligar",
+      "okLoading": "A desligar",
+      "title": "Desligar"
+    },
+    "error": {
+      "default": {
+        "connectionFailed": "Falha na ligação ao dispositivo; verifique a configuração de montagem remota",
+        "fileFailed": "Falha ao obter ficheiros; verifique a configuração de montagem remota"
+      },
+      "reAuth": {
+        "button": "Voltar a autorizar",
+        "title": "As informações de autorização expiraram; volte a autorizar."
+      }
+    },
+    "noData": {
+      "default": "Sem montagens remotas",
+      "search": "Nenhuma montagem remota relacionada encontrada"
+    },
+    "removeModal": {
+      "cancel": "Cancelar",
+      "content": "Tem a certeza de que pretende remover <strong>{label}</strong>? Após a remoção, deixará de poder utilizar os ficheiros deste dispositivo no Gestor de ficheiros e as tarefas em curso serão interrompidas.",
+      "failed": "Falha ao remover; tente novamente",
+      "ok": "Remover",
+      "okLoading": "A remover...",
+      "success": "Removido com sucesso",
+      "title": "Remover montagem remota"
+    },
+    "searchPlaceholder": "nome da montagem",
+    "searchPlaceholderMountName": "Montagem remota",
+    "service": {
+      "actionFailed": "{action, select, connect {Conexão} disconnect {Desconexão} other {}} falhou. Tente novamente ou verifique a configuração.",
+      "actionSuccess": "{action, select, connect {Conexão} disconnect {Desconexão} other {}} concluída com sucesso.",
+      "connect": "Ligar",
+      "disconnect": "Desligar"
+    },
+    "status": {
+      "connecting": "A ligar",
+      "disconnected": "Desligado",
+      "disconnecting": "A desligar"
+    }
+  },
+  "share": {
+    "aclMode": {
+      "cancelDescription": "Ao desativar a partilha, as permissões para todas as pastas e ficheiros subordinados também devem ser removidas? Quaisquer novas pastas ou ficheiros subordinados criados herdarão automaticamente as permissões da pasta principal. ",
+      "cancelTitle": "Aplicar “Desativar partilha” aos itens subordinados?",
+      "description": "Pretende aplicar as definições de permissão a todas as pastas e ficheiros subordinados existentes? Quaisquer novas pastas ou ficheiros subordinados criados herdarão automaticamente as permissões da pasta principal. ",
+      "noApply": "Não aplicar: remove apenas as permissões da pasta atual.",
+      "overwrite": "Remoção recursiva: remove todas as definições de permissão existentes dos itens subordinados.",
+      "smartMerge": "Remoção inteligente: remove as permissões partilhadas entre o item principal e o subordinado, mantendo as permissões exclusivas dos itens subordinados.",
+      "title": "Aplicar alterações aos itens subordinados?"
+    },
+    "add": "Adicionar",
+    "addAccount": "Adicionar utilizador à partilha",
+    "cancel": "Cancelar",
+    "cancelShare": "Desativar partilha",
+    "cancelShareFailed": "Falha ao cancelar a partilha",
+    "cancelShareSuccess": "Partilha desativada",
+    "confirm": "Confirmar",
+    "noSearchResult": "Nenhum resultado relevante encontrado",
+    "noShareAccount": "Conta de partilha não definida",
+    "openShare": "Ativar partilha",
+    "permissions": {
+      "denyAccess": "Sem acesso",
+      "readOnly": "Só de leitura",
+      "readWrite": "Leitura/Escrita",
+      "remove": "Remover"
+    },
+    "preview": {
+      "permissionText": "Os utilizadores e grupos selecionados terão permissões"
+    },
+    "searchPlaceholder": "Pesquisar utilizadores ou grupos",
+    "selectShareAccount": "Selecione um utilizador para partilhar.",
+    "shareFailed": "Falha ao partilhar",
+    "shareName": "Nome da partilha",
+    "shareScope": "Partilhado com",
+    "shareSettings": "Definições de partilha",
+    "shareSuccess": "Partilhado",
+    "shareToAllUsers": "Partilhar com todos os utilizadores neste dispositivo",
+    "shareToSpecificUsers": "Partilhar com contas específicas",
+    "title": "Partilhar neste dispositivo",
+    "user": "Utilizador",
+    "userGroup": "Grupo"
+  },
+  "shareLink": {
+    "action": {
+      "clearRecord": "Limpar ligações inválidas",
+      "copyLink": "Copiar ligação",
+      "delLink": "Eliminar",
+      "editLink": "Editar",
+      "setting": "Definições"
+    },
+    "field": {
+      "access": "Número de acessos",
+      "accessStatus": "Estado de acesso",
+      "createdTime": "Criado em",
+      "maxAccess": "Máximo de acessos",
+      "name": "Nome da partilha",
+      "remainingAccess": "Limite de acessos",
+      "status": "Estado",
+      "type": "Tipo",
+      "username": "Partilhado por",
+      "validTo": "Válido até"
+    },
+    "handler": {
+      "clear": {
+        "cancel": "Cancelar",
+        "confirm": "Eliminar",
+        "content": "Tem a certeza de que pretende eliminar todas as ligações inválidas e expiradas?",
+        "error": "Falha na limpeza",
+        "noData": "Nenhuma ligação inválida para limpar",
+        "success": "{count, plural, =0 {Nenhuma ligação inválida limpa} =1 {1 ligação inválida limpa com sucesso} other {# ligações inválidas limpas com sucesso}}",
+        "title": "Limpar ligações inválidas"
+      },
+      "delete": {
+        "cancel": "Cancelar",
+        "confirm": "Eliminar",
+        "content": "Tem a certeza de que pretende eliminar a ligação de partilha de <FileName>{name}</FileName>? Os ficheiros deixarão de estar acessíveis e não poderão ser carregados ou transferidos através da ligação.",
+        "contentMultiple": "Tem a certeza de que pretende eliminar as {count} ligações de partilha selecionadas? Os ficheiros deixarão de estar acessíveis e não poderão ser carregados ou transferidos através das ligações.",
+        "error": "Falha ao eliminar",
+        "success": "Eliminado",
+        "title": "Eliminar ligação",
+        "warning": "{count, plural, =0 {nenhuma ligação de partilha falhou ao eliminar} =1 {1 ligação de partilha falhou ao eliminar} other {# ligações de partilha falharam ao eliminar}}"
+      }
+    },
+    "noSearchResult": "Nenhum registo de gestão de ligações externas encontrado",
+    "noShareLink": "Sem registos de gestão de ligações externas",
+    "noShareLinkEmpty": "Sem registos de gestão de ligações externas",
+    "noSharePermission": "Sem permissão de partilha",
+    "searchPlaceholder": "Nome da partilha",
+    "selectedTotalText": "{count} selecionado(s) ({totalText})",
+    "status": {
+      "exceeded": "Expirada, sem acessos restantes",
+      "expired": "Expirada, limite de tempo atingido",
+      "invalid": "Expirada",
+      "noAccess": "Sem acesso",
+      "noFiles": "Inválida, ficheiros não encontrados",
+      "noPermission": "Inválida, sem permissão de partilha",
+      "permanent": "Permanente",
+      "times": "{count, plural, one {1 vez} other {# vezes}}",
+      "unlimited": "Ilimitado",
+      "userException": "Inválida, exceção de utilizador",
+      "valid": "Válida"
+    },
+    "totalText": "{total, plural, =0 {sem itens} =1 {1 item} other {# itens}}",
+    "type": {
+      "collection": "Recolha",
+      "share": "Partilha"
+    }
+  },
+  "storageList": {
+    "altText": "Volume",
+    "noStorage": "Nenhum volume acessível. Contacte o seu administrador.",
+    "noStorageTip": "Crie primeiro um volume antes de utilizar a aplicação Ficheiros",
+    "searchInStorage": "A mostrar lista de ficheiros em modo de pesquisa",
+    "storageMode": "Modo: {mode}",
+    "storageSpace": "Volume {id}",
+    "storageSpaceManagement": "Gestão de armazenamento",
+    "userFiles": "Ficheiros de {username}"
+  },
+  "tabs": {
+    "allFiles": "Todos os ficheiros",
+    "appShareFiles": "Ficheiros de aplicações",
+    "externalStorage": "Armazenamento externo",
+    "favorite": "Favoritos",
+    "linkShare": "Gestão de ligações externas",
+    "linkShareManage": "Gestão de ligações externas",
+    "myFiles": "Os meus ficheiros",
+    "myShare": "Partilhado por mim",
+    "otherShare": "Partilhado comigo",
+    "personalTrashManage": "Ficheiros pessoais",
+    "recentRecord": "Recentes",
+    "recycleBin": "Reciclagem",
+    "recycleBinManage": "Toda a reciclagem",
+    "remoteConnection": "Montagem remota",
+    "shareFiles": "Ficheiros partilhados",
+    "teamSpace": "Pasta de equipa",
+    "teamTrashManage": "Pasta de equipa"
+  },
+  "team": {
+    "field": {
+      "name": "Nome"
+    },
+    "noSearchResult": "Nenhuma pasta de equipa encontrada",
+    "noTeam": "Nenhuma pasta de equipa acessível. Contacte o seu administrador.",
+    "searchPlaceholder": "nome da pasta",
+    "searchTeamPlaceholder": "pasta de equipa",
+    "settings": {
+      "buttons": {
+        "cancel": "Cancelar",
+        "confirm": "Confirmar",
+        "create": "Criar",
+        "next": "Seguinte",
+        "previous": "Anterior",
+        "resetSubPermission": "Repor permissões dos itens subordinados"
+      },
+      "form": {
+        "allMembers": "Todos os membros da pasta de equipa",
+        "fileShareProtocol": "Permitir montagem noutros dispositivos através de serviços de ficheiros",
+        "fileShareProtocolTooltip": "Quando ativado, os utilizadores com permissões de leitura podem configurar o acesso a esta pasta de equipa a partir de SMB, WebDAV e FTP em [Definições de ficheiros - Serviços de ficheiros].",
+        "limitQuota": "Limite de quota",
+        "name": "Nome",
+        "namePlaceholder": "Introduza o nome",
+        "nameRequired": "O nome da pasta de equipa é obrigatório.",
+        "onlyAdmin": "Apenas administrador",
+        "quotaDisabledPlaceholder": "Sem limite",
+        "quotaPlaceholder": "Introduza a capacidade",
+        "storageLocation": "Localização de armazenamento",
+        "storageLocationPlaceholder": "Selecione a localização de armazenamento",
+        "trashbinAccess": "Permissão de acesso à reciclagem",
+        "trashbinAccessTooltip": "As permissões na reciclagem dependem das permissões da pasta de equipa",
+        "used": "Utilizado {value} {unit}",
+        "viewTrashbin": "Ver reciclagem"
+      },
+      "messages": {
+        "createSuccess": "Pasta de equipa criada",
+        "enterInteger": "Introduza um número inteiro",
+        "enterQuota": "Introduza a capacidade",
+        "nameAlreadyUsed": "Este nome já está a ser utilizado",
+        "quotaExceedsMax": "A capacidade não pode exceder a capacidade máxima do volume",
+        "setFailed": "Falha na definição",
+        "setPermissionFailed": "{count, plural, =0 {Definir permissões - nenhum item falhou} =1 {Definir permissões - 1 item falhou} other {Definir permissões - # itens falharam}}",
+        "setSuccess": "Definição de permissões da pasta de equipa guardada"
+      },
+      "modal": {
+        "createTitle": "Criar pasta de equipa",
+        "editTitle": "Definições da pasta de equipa",
+        "permissionSuffix": " - Membros e permissões"
+      },
+      "permissions": {
+        "advanced": "Avançado",
+        "app": "Aplicação",
+        "denyAccess": "Sem acesso",
+        "everyoneDescription": "Todas as contas, incluindo utilizadores e aplicações",
+        "notSet": "Não definido",
+        "object": "Objeto",
+        "ownerDescription": "Proprietário do ficheiro",
+        "permissionPreview": "Pré-visualização de permissões",
+        "readOnly": "Só de leitura",
+        "readWrite": "Leitura/Escrita",
+        "search": "Pesquisar",
+        "user": "Utilizador",
+        "userGroup": "Grupo"
+      }
+    }
+  },
+  "trash": {
+    "teamTrash": "Reciclagem da pasta de equipa {name}",
+    "userTrash": "Reciclagem de {username}"
+  }
+}

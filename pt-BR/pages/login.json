@@ -1,0 +1,168 @@
+{
+  "bannedTip": {
+    "confirmButton": "Compreendi",
+    "reason1": "Nome de utilizador ou palavra-passe incorretos",
+    "reason2": "Se tem a certeza de que as credenciais estão corretas, a sua conta pode ter sido temporariamente bloqueada devido a várias tentativas de início de sessão falhadas. Contacte o administrador ou reinicie o sistema para desbloquear",
+    "title": "Falha ao iniciar sessão"
+  },
+  "form": {
+    "forgotPassword": "Esqueceu-se da palavra-passe?",
+    "keepLoggedIn": "Manter sessão iniciada",
+    "loggingIn": "A iniciar sessão",
+    "login": "Iniciar sessão",
+    "password": "Palavra-passe",
+    "username": "Nome de utilizador"
+  },
+  "hooks": {
+    "currentIpBanned": "Os pedidos de início de sessão a partir deste endereço IP foram restringidos. Tente iniciar sessão a partir de outro dispositivo ou contacte um administrador para desbloquear o acesso.",
+    "loginError": "Nome de utilizador ou palavra-passe incorretos. Tente novamente!",
+    "passwordResetPrompt": "Contacte o administrador para alterar a palavra-passe",
+    "promptTitle": "Aviso",
+    "usernamePasswordRequired": "Introduza primeiro o nome de utilizador e a palavra-passe",
+    "verificationCodeError": "Erro no código de verificação, volte a introduzir"
+  },
+  "loginGuide": {
+    "authorize": "Autorizar",
+    "codeResult": {
+      "copy": "Copiar",
+      "copyFailure": "Falha ao copiar",
+      "copySuccess": "Copiado",
+      "description": "Copie o código único abaixo para {appName} para concluir a autorização.",
+      "expiresAt": "Válido até {time}. Inicie a autorização novamente após expirar.",
+      "invalidResponse": "Resposta de autorização inválida. Inicie a autorização novamente.",
+      "oneTimeOnly": "Este código de autorização só pode ser utilizado uma vez.",
+      "title": "Código de autorização gerado"
+    },
+    "notLoggedIn": "Sessão não iniciada",
+    "parameterError": "Erro de parâmetro, reinicie o processo de autorização",
+    "requestAuthorization": "\"{appName}\" está a pedir para iniciar sessão na sua conta NAS. Pretende autorizar?",
+    "requestAuthorizationFallback": "A aplicação está a pedir para iniciar sessão na sua conta NAS. Pretende autorizar?",
+    "scopeLabels": {
+      "eventSubscribe": "Subscrever eventos",
+      "fileRead": "Ler ficheiros",
+      "fileWrite": "Escrever ficheiros",
+      "photoRead": "Ler fotografias",
+      "trimAppCenterAll": "Central de Aplicações",
+      "trimBaiduNetdiskAll": "Baidu Netdisk",
+      "trimBasic": "Informações básicas do sistema",
+      "trimDockerAll": "Docker",
+      "trimDownloadAll": "Transferências",
+      "trimFilePath": "Converter caminhos de ficheiros",
+      "trimFileRead": "Ler ficheiros",
+      "trimFileSharedAccess": "Gerir acesso a ficheiros partilhados",
+      "trimFileUserAccess": "Gerir acesso a ficheiros de utilizador",
+      "trimFileUserAcl": "Verificar permissões de ficheiros de utilizador",
+      "trimFileWrite": "Escrever ficheiros",
+      "trimLogAll": "Registos",
+      "trimPhotoAll": "Fotografias",
+      "trimStorageAll": "Armazenamento",
+      "trimSystemAll": "Gestão do Sistema",
+      "trimSystemPlatformConfig": "Ler configuração da plataforma do sistema",
+      "trimUserAll": "Gestão de Utilizadores"
+    },
+    "scopeModal": {
+      "cancel": "Cancelar",
+      "close": "Fechar",
+      "confirm": "Confirmar",
+      "label": "Permitir que este cliente aceda a",
+      "title": "Selecionar Permissões de Acesso",
+      "tooltip": "Algumas funcionalidades requerem que a aplicação correspondente esteja instalada primeiro."
+    },
+    "unknownError": "Erro desconhecido",
+    "useOtherAccount": "Utilizar outra conta"
+  },
+  "resetPassword": {
+    "confirmText": "Compreendi",
+    "emailSentContent": "Verifique a sua caixa de entrada (se não recebeu, verifique a pasta de spam). Se ainda assim não encontrar, poderá não ter configurado um e-mail de segurança ou o serviço de e-mail pode não estar ativo.",
+    "emailSentTitle": "Ligação de redefinição de palavra-passe enviada para o e-mail de segurança",
+    "inputErrorMessage": "Introduza o nome de utilizador para redefinir a palavra-passe",
+    "inputPlaceholder": "Introduza o nome de utilizador para redefinir a palavra-passe",
+    "noSecureEmailConfirm": "Compreendi",
+    "noSecureEmailContent": "Contacte o administrador para alterar a palavra-passe (se for o administrador, inicie sessão com outra conta de administrador e altere a palavra-passe em \"Definições do Sistema\" - \"Gestão de Utilizadores\").",
+    "noSecureEmailLink": "Nenhum e-mail de segurança configurado?",
+    "noSecureEmailTitle": "Nenhum e-mail de segurança configurado",
+    "send": "Enviar",
+    "title": "Enviar e-mail de redefinição de palavra-passe para o e-mail de segurança"
+  },
+  "resetPasswordPage": {
+    "backToLogin": "Voltar ao Início de Sessão",
+    "confirm": "Confirmar",
+    "confirmPasswordPlaceholder": "Confirmar nova palavra-passe",
+    "linkExpired": "Esta ligação expirou",
+    "newPasswordPlaceholder": "Introduza a nova palavra-passe",
+    "passwordEmpty": "A palavra-passe não pode estar vazia",
+    "passwordInvalid": "A palavra-passe contém caracteres inválidos",
+    "passwordMismatch": "As palavras-passe não coincidem",
+    "passwordStrength": "Força da palavra-passe: ",
+    "passwordTooLong": "A palavra-passe não pode exceder 127 caracteres",
+    "passwordWeak": "A palavra-passe é demasiado fraca",
+    "resetFailed": "Falha ao redefinir a palavra-passe",
+    "resetSuccess": "Palavra-passe redefinida com sucesso",
+    "title": "Redefinir Palavra-passe"
+  },
+  "tfaVerify": {
+    "errors": {
+      "verificationCodeError": "Código de verificação incorreto. Tente novamente."
+    },
+    "step1": {
+      "description": "Para proteger a segurança do sistema.",
+      "setupButton": "Configurar autenticação de dois fatores",
+      "title": "O administrador exige que ative a autenticação de dois fatores"
+    },
+    "step2": {
+      "account": "Conta",
+      "cannotScanQR": "Não consegue ler o código QR?",
+      "confirm": "Confirmar",
+      "copiedToClipboard": "Copiado para a área de transferência, procure e transfira na App Store",
+      "copySuccess": "Copiado",
+      "iKnow": "OK",
+      "manualAddTitle": "Adicionar manualmente à Aplicação de Autenticação",
+      "secretKey": "Chave secreta",
+      "step1Description": "Por exemplo",
+      "step1Label": "PASSO 1",
+      "step1Subtitle": "leia o código QR",
+      "step1Title": "Utilize uma Aplicação de Autenticação TOTP para",
+      "step2Label": "PASSO 2",
+      "step2Title": "Introduza o código de verificação da Aplicação de Autenticação",
+      "token": "Token"
+    },
+    "step3": {
+      "codeFormatError": "Formato de código de verificação inválido",
+      "codePlaceholder": "Introduza o código de verificação",
+      "codeRequired": "Introduza o código de verificação",
+      "description": "Se perder o telemóvel ou a chave de segurança, pode utilizar o seu e-mail de segurança para pedir um código de início de sessão de emergência.",
+      "emailFormatError": "Falha ao enviar, formato de e-mail inválido",
+      "emailFormatInvalid": "Formato de e-mail inválido",
+      "emailPlaceholder": "Introduza o endereço de e-mail",
+      "emailRequired": "Introduza o e-mail",
+      "emailRequiredError": "Introduza o endereço de e-mail",
+      "getCode": "Obter código",
+      "login": "Iniciar sessão",
+      "modify": "Editar",
+      "resendCode": "Reenviar",
+      "resendInSeconds": "Reenviar em {seconds}s",
+      "save": "Guardar",
+      "skip": "Ignorar",
+      "title": "Configurar e-mail de segurança"
+    }
+  },
+  "urgentCode": {
+    "helpLink": "Ver mais ajuda",
+    "label": "Enviado para o e-mail de segurança {email}",
+    "login": "Iniciar sessão",
+    "placeholder": "Introduza o código de verificação",
+    "required": "Introduza o código de verificação",
+    "sendFailure": "Falha ao enviar o código de verificação de emergência",
+    "title": "Introduza o código de verificação de emergência"
+  },
+  "validateCode": {
+    "cannotGetCode": "Não consegue obter o código?",
+    "loggingIn": "A iniciar sessão",
+    "login": "Iniciar sessão",
+    "otpPrompt": "Verifique o código na sua Aplicação de Autenticação, ",
+    "timeRemaining": "Introduza dentro de <Text>{time}</Text> segundos",
+    "title": "Introduza o código de verificação",
+    "trustDevice": "Confiar neste dispositivo",
+    "verificationCodeError": "Erro no código de verificação, volte a introduzir"
+  }
+}

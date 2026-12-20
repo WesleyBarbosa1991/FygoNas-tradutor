@@ -1,0 +1,1480 @@
+{
+  "hardDiskManagement": {
+    "common": {
+      "copyTitle": "Copiar {name}"
+    },
+    "diskAttribute": {
+      "capacity": "Capacidade",
+      "fileSystem": "Sistema de ficheiros",
+      "fourK": "Unidade nativa 4K",
+      "health": "Estado",
+      "interface": "Interface externa",
+      "model": "Modelo",
+      "powerOnTime": "Horas de funcionamento",
+      "protocol": "Protocolo de interface",
+      "serialNumber": "Número de série",
+      "symbol": ": ",
+      "temperature": "Temperatura",
+      "type": "Tipo de unidade"
+    },
+    "diskType": {
+      "external": "Unidades externas",
+      "internal": "Unidades internas",
+      "notUsb": "Disco rígido",
+      "usb": "Unidade flash USB"
+    },
+    "diskUsage": {
+      "cache": "Cache - Volume {storIdLabel}",
+      "cannotReadAndWrite": "Sem permissão de leitura/escrita",
+      "efi": "EFI",
+      "mountAsExternalStorage": "Montar como armazenamento externo",
+      "notUsed": "Não utilizado",
+      "notUsedMore": "Não utilizado >",
+      "offline": "Offline",
+      "readOnly": "Só de leitura",
+      "shortSpare": "Reserva ativa",
+      "spare": "Unidade de reserva ativa (Hot Spare)",
+      "spareEnabled": "{storLabel} - Reserva ativa em funcionamento",
+      "spareSuffix": " - Reserva ativa",
+      "squashfs": "Recuperação do sistema",
+      "systemInstall": "Instalação do sistema",
+      "thirdParty": "Volume de terceiros",
+      "tryActivate": "Tentar ativar",
+      "unmount": "Desmontado"
+    },
+    "fstype": {
+      "name": "Sistema de ficheiros",
+      "unknown": "Desconhecido",
+      "unknownFullText": "{space} Sistema de ficheiros desconhecido",
+      "unknownMore": "Desconhecido >",
+      "unknownMoreFullText": "{space} Sistema de ficheiros desconhecido >"
+    },
+    "list": {
+      "noData": "Sem unidades {name}"
+    },
+    "menu": {
+      "formatting": "Formatar",
+      "mount": "Montar",
+      "offStream": "Desativar",
+      "pullOut": "Ejetar",
+      "status": "Detalhes de estado"
+    },
+    "modals": {
+      "createStorageGuide": {
+        "confirm": "Ir para Criar volume",
+        "content": "Esta unidade ou partição não tem sistema de ficheiros ou o sistema de ficheiros utilizado não é suportado atualmente. Para a utilizar, crie um volume.",
+        "ok": "OK",
+        "title": "Sistema de ficheiros desconhecido"
+      },
+      "formatDiskTips": {
+        "confirm": "Ir para Formatar",
+        "content": "O sistema de ficheiros utilizado por esta unidade não é suportado atualmente. Para a utilizar, pode formatar a unidade e tentar novamente.",
+        "ok": "OK",
+        "title": "Sistema de ficheiros não suportado"
+      },
+      "formatting": {
+        "actionDone": "Formatação concluída com sucesso",
+        "actionStart": {
+          "desc1": "A formatar disco rígido",
+          "desc2": "Não remova unidades nem desligue o dispositivo."
+        },
+        "complete": "Concluir",
+        "confirm": "Iniciar formatação",
+        "content": "A formatação irá eliminar permanentemente todos os dados desta unidade. Certifique-se de que tem uma cópia de segurança dos seus dados.",
+        "ok": "OK",
+        "selectFileSystemType": {
+          "desc1": "Sistema de ficheiros após formatação",
+          "desc2": "Suporta utilização multiplataforma em Windows e Mac",
+          "desc3": "Sistema de ficheiros predefinido para o sistema operativo Linux"
+        },
+        "selectTargetPartition": {
+          "disk": "Unidade inteira",
+          "partition": "Partição",
+          "selectPartition": "Selecione uma opção",
+          "target": "Destino da formatação"
+        },
+        "selectedDisk": "Unidades selecionadas",
+        "title": "Formatação de unidade"
+      },
+      "idleTimeSettings": {
+        "autoWakeup": "Preferências de despertar automático",
+        "autoWakeupTips": "Saiba o que desperta as unidades >>",
+        "button": "Hibernação de unidades",
+        "desc": "Os discos rígidos hibernarão automaticamente após estarem inativos durante o período configurado para reduzir o consumo de energia e o ruído. Aplica-se a HDDs que suportem hibernação. A unidade do sistema não é suportada atualmente.",
+        "idleTime": "Tempo de inatividade",
+        "notSetWakeup": "Hibernação de disco rígido não definida",
+        "options": {
+          "hours": "{hours, plural, =0 {0 horas} =1 {1 hora} other {# horas}}",
+          "minutes": "{minutes} minutos",
+          "never": "Nunca",
+          "wakeup": {
+            "disabled": "A pedido: apenas ao ler/escrever dados nos volumes",
+            "enabled": "Resposta mais rápida: despertar quando os utilizadores iniciam sessão"
+          }
+        },
+        "title": "Definições de hibernação de unidades"
+      },
+      "killProcess": {
+        "title": "O disco rígido está ocupado"
+      },
+      "offStream": {
+        "confirm": "Confirmar",
+        "content": {
+          "desc1": "Após desativar a unidade, {storageLabel} ficará em estado degradado. Adicione uma nova unidade o mais rapidamente possível para reparar o volume.",
+          "desc2": "Remova fisicamente o disco rígido ou crie um novo volume; caso contrário, poderão ocorrer erros de reconhecimento de volume após reiniciar o NAS."
+        },
+        "failed": "Falha ao desativar o disco rígido",
+        "ok": "OK",
+        "preCheckFailed": "{storTitle} está atualmente em {syncActionLabel}. Não é possível desativar o disco rígido. Tente novamente mais tarde.",
+        "submitting": "A desativar",
+        "title": "Desativar unidade"
+      },
+      "partitionGuide": {
+        "guideForCreateCacheDev": {
+          "content": {
+            "desc1": "Esta unidade tem espaço restante fora da partição do sistema que pode ser utilizado para:",
+            "desc2": "1. Criar um volume;",
+            "desc3": "2. Criar cache SSD (requer pelo menos 10 GB de espaço)."
+          }
+        },
+        "guideForCreateStorage": {
+          "content": "Este disco rígido tem espaço restante fora da partição do sistema que pode ser utilizado para criar um volume."
+        },
+        "title": "Partição não utilizada"
+      },
+      "pullOut": {
+        "ask": "Após ejetar o disco rígido externo, deixará de poder aceder aos ficheiros. Confirmar ejeção?",
+        "canNotPullOut": "Falha ao ejetar a unidade flash USB",
+        "errorTips": {
+          "busy": "O Volume {storId} está a utilizar este disco rígido. Remova-o primeiro do volume e tente novamente.",
+          "other": "Falha ao ejetar. Pode estar a ser utilizado por outras tarefas."
+        },
+        "ok": "OK",
+        "title": "Ejetar"
+      }
+    },
+    "partition": {
+      "hideAll": "Ocultar tudo",
+      "notUsed": "Não particionado",
+      "partition": "Partição: {name}",
+      "showAll": "{count, plural, =0 {sem partições no total. Ver todas} =1 {1 partição no total. Ver todas} other {# partições no total. Ver todas}}",
+      "systemInstallTips": "Esta unidade tem {size} reservados apenas para a instalação do sistema e não podem ser utilizados para armazenamento de ficheiros. Isto garante a estabilidade do sistema e atualizações futuras."
+    },
+    "removeDiskReason": {
+      "notSupport": "{storLabel} não suporta a remoção de disco rígido.",
+      "notSupportRemoveAllDisk": "{storLabel} não pode remover todas as unidades do mesmo grupo; pode desativar unidades fora do grupo.",
+      "notSupportRemoveDisk": "O número de unidades em falta em {storLabel} atingiu o limite. Desativar esta unidade danificará o volume e este não poderá ser reparado.",
+      "notSupportRemoveMirrorDisk": "{storLabel} contém apenas 2 unidades. Desativar esta unidade irá reverter o modo de armazenamento de Mirror para Stripe e não poderá ser recuperado.",
+      "offStreamForbidden": "Desativar unidades de {storLabel} não é suportado e causará danos irreparáveis."
+    },
+    "smart": {
+      "attributes": {
+        "Airflow_Temperature": "Temperatura do fluxo de ar",
+        "Airflow_Temperature_Cel": "Temperatura do fluxo de ar (Celsius)",
+        "Available_Reservd_Space": "Espaço reservado disponível",
+        "Available_Reserved_Space": "Espaço reservado disponível",
+        "Average_Erase_Count": "Contagem média de apagamentos",
+        "Bad_Blk_Ct_Erl/Lat": "Contagem de blocos defeituosos (Inicial/Tardio)",
+        "Bad_Block_Rate": "Taxa de blocos defeituosos",
+        "CRC_Error_Count": "Contagem de erros CRC",
+        "Calibration_Retry_Count": "Contagem de novas tentativas de calibração",
+        "Capacitor_Health": "Estado do condensador",
+        "Clean_Shutdown_Ct": "Contagem de encerramentos normais",
+        "Command_Timeout": "Tempo limite de comando excedido",
+        "Current_Pending_Sector": "Contagem atual de setores pendentes",
+        "Disk_Shift": "Deslocamento do disco",
+        "Drive_Life_Remaining": "Vida útil restante da unidade",
+        "End-to-End_Error": "Erro ponta a ponta (End-to-End)",
+        "Endurance_Remaining": "Resistência restante",
+        "Erase_Fail_Count": "Contagem de falhas de apagamento",
+        "Erase_Fail_Ct": "Contagem de falhas de apagamento",
+        "Error_Correction_Count": "Contagem de correções de erros",
+        "Flash_Writes_GiB": "Escritas Flash (GiB)",
+        "Free_Fall_Protection": "Proteção contra queda livre",
+        "Free_Fall_Sensor": "Sensor de queda livre",
+        "G-sense_Error_Rate": "Taxa de erros G-Sense",
+        "GMR_Head_Amplitude": "Amplitude da cabeça GMR",
+        "Hardware_ECC_Recovered": "Erros ECC de hardware recuperados",
+        "Head_Flying_Hours": "Horas de voo da cabeça",
+        "Head_Health": "Estado da cabeça",
+        "Helium_Condition_Lower": "Condição inferior de hélio",
+        "Helium_Condition_Upper": "Condição superior de hélio",
+        "Helium_Level": "Nível de hélio",
+        "High_Fly_Writes": "Escritas com voo alto",
+        "LT_Link_Rate_DwnGrd_Ct": "Contagem de reduções de taxa de ligação",
+        "Lifetime_Die_Failure_Ct": "Contagem vitalícia de falhas de matriz (Die)",
+        "Lifetime_Nand_Writes": "Escritas NAND vitalícias",
+        "Lifetime_Reads_GiB": "Leituras vitalícias (GiB)",
+        "Lifetime_Retried_Blk_CT": "Contagem vitalícia de blocos repetidos",
+        "Lifetime_UECC_Ct": "Contagem vitalícia de erros incorrigíveis",
+        "Lifetime_Write_AmpFctr": "Fator de amplificação de escrita vitalício",
+        "Lifetime_Writes_GiB": "Escritas vitalícias (GiB)",
+        "Load-in_Time": "Tempo de carregamento",
+        "Load_Cycle_Count": "Contagem de ciclos de carregamento",
+        "Loaded_Hours": "Horas carregadas",
+        "MAMR_Health_Monitor": "Monitor de estado MAMR",
+        "MaxAvgErase_Ct": "Contagem máxima média de apagamentos",
+        "Max_Erase_Count": "Contagem máxima de apagamentos",
+        "Media_Wearout_Indicator": "Indicador de desgaste do suporte",
+        "Multi-Zone_Error_Rate": "Taxa de erros multizona",
+        "Multi_Zone_Error_Rate": "Taxa de erros multizona",
+        "Offline_Uncorrectable": "Erros offline incorrigíveis",
+        "Power-Off_Retract_Count": "Contagem de retrações ao desligar",
+        "Power-On_Hours": "Horas de funcionamento",
+        "Power-off_Retract_Count": "Contagem de retrações ao desligar",
+        "Power_Cycle_Count": "Contagem de ciclos de energia",
+        "Power_Off_Retract_Cycle": "Ciclo de retração ao desligar",
+        "Power_On_Hours": "Horas de funcionamento",
+        "Pressure_Limit": "Limite de pressão",
+        "Program_Fail_Cnt_Total": "Total de falhas de programação",
+        "Program_Fail_Count": "Contagem de falhas de programação",
+        "Program_Fail_Ct": "Contagem de falhas de programação",
+        "Raw_Read_Error_Rate": "Taxa bruta de erros de leitura",
+        "Read_Disturb_ReallocEvt": "Evento de realocação por perturbação de leitura",
+        "Read_Error_Rate": "Taxa de erros de leitura",
+        "Read_Error_Retry_Rate": "Taxa de novas tentativas de erro de leitura",
+        "Reallocated_Event_Count": "Contagem de eventos de realocação",
+        "Reallocated_Sector_Count": "Contagem de setores realocados",
+        "Reallocated_Sector_Ct": "Contagem de setores realocados",
+        "Reported_Uncorrect": "Erros incorrigíveis reportados",
+        "Reported_Uncorrectable_Errors": "Erros incorrigíveis reportados",
+        "Reserve_Erase_BlkCt": "Contagem de blocos de apagamento de reserva",
+        "Runtime_Bad_Block": "Bloco defeituoso em tempo de execução",
+        "SATA_CRC_Error_Count": "Contagem de erros CRC SATA",
+        "SATA_Interfac_Downshift": "Redução de velocidade da interface SATA",
+        "SATA_Phy_Error_Count": "Contagem de erros PHY SATA",
+        "SPI_Test_Remaining": "Testes SPI restantes",
+        "SSD_LifeLeft": "Vida útil restante do SSD",
+        "SSD_Life_Left": "Vida útil restante do SSD",
+        "Seek_Error_Rate": "Taxa de erros de procura (Seek)",
+        "Seek_Time_Performance": "Desempenho do tempo de procura",
+        "Spin-Up_Time": "Tempo de arranque (Spin-Up)",
+        "Spin_Retry_Count": "Contagem de novas tentativas de arranque",
+        "Spin_Up_Time": "Tempo de arranque (Spin-Up)",
+        "Start_Stop_Count": "Contagem de arranques/paragens",
+        "Temperature": "Temperatura",
+        "Temperature_Celsius": "Temperatura (Celsius)",
+        "Therm_Throt_Activation": "Ativação de limitação térmica (Thermal Throttle)",
+        "Throughput_Performance": "Desempenho de débito",
+        "Torque_Amplification_Count": "Contagem de amplificação de binário",
+        "Total_Erase_Count": "Contagem total de apagamentos",
+        "Total_LBAs_Read": "Total de LBAs lidos",
+        "Total_LBAs_Written": "Total de LBAs escritos",
+        "Transfer_Error_Rate": "Taxa de erros de transferência",
+        "UDMA_CRC_Error_Count": "Contagem de erros CRC UDMA",
+        "UltraDMA_CRC_Error_Count": "Contagem de erros CRC UltraDMA",
+        "Unclean_Shutdown_Ct": "Contagem de encerramentos incorretos",
+        "Unexpect_Power_Loss_Ct": "Contagem de perdas de energia inesperadas",
+        "Unknown_Attribute": "Atributo desconhecido",
+        "Unknown_SSD_Attribute": "Atributo SSD desconhecido",
+        "Unsafe_Shutdown_Count": "Contagem de encerramentos inseguros",
+        "Used_Rsvd_Blk_Cnt_Chip": "Contagem de blocos reservados utilizados (Chip)",
+        "Wear_Leveling_Count": "Contagem de nivelamento de desgaste",
+        "Write_AmpFctr": "Fator de amplificação de escrita",
+        "Write_Error_Rate": "Taxa de erros de escrita",
+        "Write_Protect_Mode": "Modo de proteção contra escrita",
+        "available_spare": "Reserva disponível",
+        "available_spare_threshold": "Limite de reserva disponível",
+        "controller_busy_time": "Tempo ocupado do controlador",
+        "critical_comp_time": "Tempo crítico de temperatura composta",
+        "critical_warning": "Aviso crítico",
+        "data_units_read": "Unidades de dados lidas",
+        "data_units_written": "Unidades de dados escritas",
+        "host_reads": "Leituras do anfitrião (Host)",
+        "host_writes": "Escritas do anfitrião (Host)",
+        "media_errors": "Erros de suporte e integridade de dados",
+        "num_err_log_entries": "Número de entradas no registo de erros",
+        "percentage_used": "Percentagem utilizada",
+        "power_cycles": "Ciclos de energia",
+        "power_on_hours": "Horas de funcionamento",
+        "temperature": "Temperatura",
+        "unsafe_shutdowns": "Encerramentos inseguros",
+        "warning_temp_time": "Tempo de aviso de temperatura composta"
+      },
+      "description": "O teste S.M.A.R.T. monitoriza automaticamente o estado da unidade e fornece avisos antecipados de potenciais falhas.",
+      "listButtonStatus": {
+        "gotoCheck": "Verificar",
+        "none": "Nenhum",
+        "normal": "Normal",
+        "notSupport": "Não suportado",
+        "standby": "Em espera",
+        "warning": "Aviso"
+      },
+      "modalTitle": "Informações de estado do disco rígido - {name}",
+      "noResult": "Sem registos de deteção",
+      "resultStatus": {
+        "abnormal": "Anómalo",
+        "normal": "Normal"
+      },
+      "table": {
+        "attribute": "Atributo",
+        "current": "Atual",
+        "id": "ID",
+        "raw": "Valor bruto",
+        "result": "Resultado",
+        "threshold": "Limite",
+        "worst": "Pior"
+      },
+      "tableIntro": {
+        "subtitle": "(S.M.A.R.T. representa os atributos de estado do disco rígido e o valor crítico é definido pelo fabricante do disco rígido)",
+        "title": "Informações de estado do disco rígido"
+      },
+      "testAction": {
+        "enableFailed": "Falha ao ativar a deteção S.M.A.R.T. Tente novamente.",
+        "long": "Teste alargado",
+        "longDesc": "Verifica todo o disco rígido, mais preciso, demora muito tempo",
+        "short": "Teste rápido",
+        "shortDesc": "Executa testes de diagnóstico básicos.",
+        "start": "Iniciar",
+        "stop": "Parar",
+        "stopRunning": "A parar",
+        "testFailed": "A deteção falhou, tente novamente mais tarde"
+      },
+      "testOverview": {
+        "aborted": "Interrompido",
+        "none": "Nenhum",
+        "normal": "Normal",
+        "progress": "Progresso {percent}%",
+        "remainingTime": "{progress}. Tempo estimado {remainingTime}",
+        "result": "Resultado do teste",
+        "running": "Em execução",
+        "tips": "A duração real do teste varia consoante a capacidade da unidade, a interface de ligação, o ambiente do sistema e outros fatores.",
+        "warning": "Aviso"
+      }
+    },
+    "tabPage": {
+      "all": "Todas",
+      "external": "Externas",
+      "fullName": "Unidade {name}",
+      "internal": "Internas"
+    },
+    "toast": {
+      "mountSuccess": "Montado"
+    },
+    "toastMessage": {
+      "activateFailed": "Falha ao ativar o disco rígido",
+      "activateSuccess": "Disco rígido ativado com sucesso",
+      "killProcessFailed": "Falha ao terminar o processo. Tente novamente mais tarde.",
+      "offStreamSuccess": "{name} desativado",
+      "pullOutSuccess": "Ejetado com sucesso",
+      "saveFailed": "Falha ao guardar, tente novamente",
+      "saveSuccess": "Guardado com sucesso"
+    }
+  },
+  "shared": {
+    "action": {
+      "assign": {
+        "default": "Atribuir",
+        "doing": "A atribuir",
+        "failed": "Falha ao atribuir {title}",
+        "success": "{title} atribuído"
+      },
+      "create": {
+        "default": "Criar",
+        "doing": "A criar",
+        "failed": "Falha ao criar {title}",
+        "success": "{title} criado"
+      },
+      "default": {
+        "cancel": "Cancelar",
+        "cancelSuccess": "Cancelado com sucesso",
+        "default": "Confirmar",
+        "doing": "A processar",
+        "exit": "Sair do fluxo",
+        "failed": "A operação falhou. Tente novamente.",
+        "nextStep": "Seguinte",
+        "pause": "Pausa",
+        "pauseSuccess": "Colocado em pausa com sucesso",
+        "prevStep": "Anterior",
+        "prevStepTitle": "Voltar ao passo anterior",
+        "success": "Sucesso"
+      },
+      "delete": {
+        "default": "Eliminar",
+        "doing": "A eliminar",
+        "failed": "Falha ao eliminar {title}",
+        "success": "{title} eliminado"
+      },
+      "export": {
+        "default": "Exportar",
+        "doing": "A exportar",
+        "failed": "Falha ao exportar {title}",
+        "success": "{title} exportado"
+      },
+      "extending": {
+        "default": "Expandir",
+        "doing": "A expandir",
+        "failed": "Falha ao expandir {title}",
+        "success": "{title} expandido"
+      },
+      "removing": {
+        "default": "Remover",
+        "doing": "A remover",
+        "failed": "Falha ao remover {title}",
+        "success": "{title} removido"
+      },
+      "stop": {
+        "default": "Terminar",
+        "doing": "A parar",
+        "failed": "Falha ao parar {title}",
+        "success": "{title} parado"
+      },
+      "umount": {
+        "default": "Desmontar",
+        "doing": "A desmontar",
+        "failed": "Falha ao desmontar {title}",
+        "success": "{title} desmontado"
+      },
+      "umountAndExport": {
+        "default": "Desmontar e exportar",
+        "doing": "A desmontar e exportar",
+        "failed": "Falha ao desmontar e exportar {title}",
+        "success": "{title} desmontado e exportado"
+      }
+    },
+    "form": {
+      "add": "Adicionar",
+      "check": "Verifique os campos obrigatórios.",
+      "placeholder": {
+        "checkPassword": "Verifique a palavra-passe introduzida",
+        "enter": "Introduza",
+        "optional": "Opcional",
+        "select": "Selecione uma opção"
+      },
+      "save": "Clique para guardar",
+      "submitting": "A guardar",
+      "switch": {
+        "off": "Desligado",
+        "on": "Ligado"
+      }
+    },
+    "passwordError": "Palavra-passe incorreta"
+  },
+  "storageManagement": {
+    "common": {
+      "addingDisk": "A adicionar unidade…",
+      "baseReshapeLabel": "Alterar modo de armazenamento",
+      "confirmWordWithExternalDisk": "Confirmar",
+      "disableZfsAssignCapacityReason": "O ZFS não suporta a partilha da mesma cache com vários volumes",
+      "diskFormat": "Formatação de unidade",
+      "enterExternalDiskConfirmWord": "Os discos rígidos selecionados incluem discos rígidos externos. Para evitar perda de dados devido a operação incorreta, introduza \"<Text>{confirmWord}</Text>\"",
+      "enterPassword": "Introduza a <Text>palavra-passe de administrador</Text> para confirmar a operação",
+      "formatTips": {
+        "createTipsWhenContainOtherDisk": "Durante a criação de {name}, o disco rígido selecionado será <Danger>formatado</Danger> e todos os dados no disco rígido serão <Danger>eliminados</Danger>.",
+        "createTipsWhenContainSystemDisk": "Durante a criação de {name}, o espaço na unidade fora da partição do sistema será <Danger>formatado</Danger> e todos os dados serão <Danger>eliminados</Danger>.",
+        "defaultTips": "Esta operação não pode ser interrompida após iniciada. Não remova unidades nem desligue o dispositivo.",
+        "otherTips": "A unidade recém-adicionada será <Danger>formatada</Danger> e todos os dados na unidade serão <Danger>eliminados</Danger>."
+      },
+      "formatting": {
+        "complete": "Concluir",
+        "content": "Não remova unidades nem desligue o dispositivo.",
+        "createCacheDone": "{cacheLabel} foi criada e atribuída a {storLabel}.",
+        "createStorageDone": "{storLabel}{commentLabel} criado",
+        "createSuccess": "Criado",
+        "creatingTitle": "A criar {name}",
+        "formattingTitle": "A formatar disco rígido"
+      },
+      "freeDisk": {
+        "addDiskLabel": "Selecione a unidade a adicionar",
+        "disabledReason": {
+          "addOneDisk": "Apenas uma unidade pode ser adicionada de cada vez",
+          "cacheSizeNotEnough": "A capacidade disponível é inferior a {count} GB, não é possível criar cache",
+          "cannotRemoveHotSpareDisk": "Não é possível remover a unidade de reserva ativa (Hot Spare) temporariamente ativada",
+          "diskSizeNotEnough": "A capacidade deste disco rígido não cumpre o requisito atual de {storLabel}.",
+          "removeLimitCount": "O número de unidades selecionadas atingiu o limite máximo de quantidade removível",
+          "repairLimitCount": "O número de unidades selecionadas cumpriu o número necessário para reparação",
+          "replaceLimitCount": "O número atual de unidades selecionadas atingiu o número máximo de unidades necessárias para substituição",
+          "replaceOneDisk": "Apenas uma unidade pode ser substituída de cada vez",
+          "selectedDifferentInterfaceDisk": "Não é possível selecionar vários discos rígidos de interfaces diferentes para formar {storLabel}",
+          "selectedDifferentLogicalBlockSize": "Não é possível selecionar discos rígidos com setores lógicos diferentes para formar {storLabel}",
+          "selectedDifferentTypeDisk": "Não é possível selecionar discos rígidos de tipos diferentes para criar {storLabel}",
+          "selectedExternalDisk": "Está selecionado um disco rígido externo; não é possível selecionar um disco rígido interno",
+          "selectedInternalDisk": "Está selecionado um disco rígido interno; não é possível selecionar um disco rígido externo",
+          "selectedOtherSameTypeDisk": "Foi selecionada outra unidade do mesmo tipo; a unidade atual não pode ser selecionada",
+          "selectedReadOnlyDisk": "A unidade só de leitura não pode ser selecionada",
+          "stripeRepairOneDisk": "O modo Stripe só pode reparar uma unidade de cada vez",
+          "systemDiskOnly": "A unidade do sistema só pode formar um único {storLabel} independente."
+        },
+        "readdSuperscript": "Esta unidade foi removida de {label} e pode ser readicionada para reparar o {label} degradado",
+        "remove": "Remover",
+        "sizeCanUse": "Disponível",
+        "superscript": {
+          "enabled": "Ativada",
+          "readd": "Readicionada"
+        },
+        "unavailableDiskLabel": "{count, plural, =0 {sem discos rígidos indisponíveis} =1 {1 disco rígido indisponível} other {# discos rígidos indisponíveis}}",
+        "warning": {
+          "externalDisk": "A velocidade de leitura e escrita de discos rígidos externos é limitada pela interface. Utilize com precaução.",
+          "inSyncDisk": "Este disco rígido contém dados utilizáveis do sistema de ficheiros",
+          "mountPoint": "Este disco rígido está montado como armazenamento externo. Para manter os dados, pode utilizá-lo diretamente em [Gestor de ficheiros - Armazenamento externo].",
+          "removedDisk": "Este disco rígido contém dados de volume"
+        }
+      },
+      "killProcess": {
+        "closeNfsService": "Desative o serviço NFS em Serviços de ficheiros;",
+        "deleteLun": "Elimine LUNs no volume;",
+        "failedTips": {
+          "cache": "Falha ao eliminar a cache SSD, verifique os seguintes itens e tente novamente:",
+          "storage": "Verifique os seguintes itens e tente novamente:"
+        },
+        "listProcess": {
+          "externalDisk": "Unidade externa",
+          "lossDataTips": "Os seguintes processos estão a utilizar este {label}. Pretende terminá-los à força? Isto pode causar perda de dados nos processos em execução.",
+          "process": "Processo:",
+          "storageSpace": "Volume"
+        },
+        "restartMachine": "Reinicie o dispositivo.",
+        "specialProcessTips": {
+          "docker": "Desative o serviço Docker.",
+          "smb": "Desative os serviços SMB e FTP em Serviços de ficheiros."
+        },
+        "ssdAbnormal": "O estado do volume atribuído à cache SSD é normal. Se o volume estiver danificado, elimine-o.",
+        "unknownProcess": "Processo desconhecido"
+      },
+      "note": "Nota",
+      "selectedDisksPreview": {
+        "openedToggleText": "Ocultar",
+        "tips": "Unidades selecionadas",
+        "toggleText": "{count, plural, =1 {1 disco rígido no total. Ver todos} other {# discos rígidos no total. Ver todos}}"
+      },
+      "startFormat": "Formatar",
+      "stepPrefix": "Passo",
+      "storageInfoPreview": {
+        "currentAvailableSize": "Capacidade atual",
+        "currentStorageMode": "Modo de armazenamento atual:",
+        "currentUsingDisks": "Unidades atualmente utilizadas",
+        "nextStorageMode": "Modo de armazenamento alterado:",
+        "willRemove": "A remover"
+      },
+      "storageModeItem": {
+        "advantage": "Vantagens:",
+        "availableSize": "Capacidade disponível",
+        "increasedDiskCount": "Unidades adicionais necessárias",
+        "lossPrevention": "Prevenção de perda de dados",
+        "mode": "Modo",
+        "performance": "Desempenho teórico",
+        "raid6warning": "Devido a uma limitação do Linux, o volume poderá não permitir leitura ou escrita durante a atualização para RAID 6. Voltará ao normal após a conclusão da atualização.",
+        "requiredDiskCount": "Pelo menos <Danger>{count}</Danger> unidade(s)",
+        "shortcoming": "Desvantagens:"
+      },
+      "subsectionLine": {
+        "availableSize": "Utilizável:",
+        "defaultTitle": "Capacidade estimada",
+        "protectedSize": "Proteção:",
+        "unusedSize": "Reservado:"
+      },
+      "syncAction": {
+        "check": "A verificar…",
+        "frozen": "Congelado",
+        "idle": "Inativo",
+        "recover": "A recuperar…",
+        "repair": "A reparar…",
+        "reshape": "A alterar modo de armazenamento para",
+        "resize": "A expandir…",
+        "resync": "A verificar e otimizar"
+      },
+      "syncActionFixedLabel": {
+        "recover": "A recuperar",
+        "repair": "A reparar",
+        "reshape": "Alterar modo de armazenamento",
+        "resize": "A expandir"
+      },
+      "tagAction": {
+        "activate": "Ativar",
+        "addDiskRepair": "Adicionar unidade para reparar",
+        "deleteCacheAndActive": "Eliminar a cache e tentar ativar o volume",
+        "forceImport": "Forçar importação",
+        "goToMount": "Montar",
+        "import": "Importar",
+        "or": "Ou",
+        "replaceDiskRepair": "Substituir disco rígido para reparação",
+        "startCheckOptimization": "Iniciar verificação e otimização",
+        "tryRepair": "Tentar reparar"
+      },
+      "tagContent": {
+        "checkDisk": "A verificar unidade... {percent}%",
+        "degraded": "{faultyDiskCount, plural, =1 {Degradado! 1 unidade {diskStatus} } other {Degradado! # unidades {diskStatus} }}",
+        "durationUnit": {
+          "days": "d",
+          "hours": "h",
+          "minutes": "m",
+          "seconds": "s"
+        },
+        "fault": "com falha",
+        "loss": "em falta",
+        "raid1To6": {
+          "desc1": "A alteração do modo de armazenamento de RAID 1 para RAID 6 será efetuada em dois passos:",
+          "desc2": "Alterar RAID 1 para RAID 5",
+          "desc3": "Alterar RAID 5 para RAID 6"
+        },
+        "readOnly": "O volume atual pode ter mau contacto na interface da unidade ou uma falha no sistema de ficheiros.",
+        "remainingTime": "({time} restantes)",
+        "scrub": "Verificação de consistência de dados (Scrub)... {percent}%"
+      },
+      "tagLabel": {
+        "broken": "Danificado",
+        "cacheBroken": "A cache está danificada",
+        "cacheBrokenConfirmed": "A cache está danificada!",
+        "check": "A verificar",
+        "checkDisk": "Teste de unidade",
+        "degraded": "Degradado",
+        "frozen": "Congelado",
+        "inactive": "Inativo",
+        "normal": "Normal",
+        "notImportable": "Não importável",
+        "notImported": "Não importado",
+        "readOnly": "Só de leitura",
+        "recover": "A recuperar",
+        "removed": "Removido",
+        "removedConfirmed": "Removido!",
+        "repair": "A reparar",
+        "reshape": "A alterar modo de armazenamento",
+        "resize": "A expandir",
+        "resync": "A verificar e otimizar",
+        "scrub": "Verificação de consistência de dados (Scrub)",
+        "uninitialized": "Não inicializado",
+        "unmounted": "Desmontado"
+      },
+      "userSelector": {
+        "all": "Todos",
+        "noResult": "Nenhum resultado encontrado",
+        "placeholder": "Pesquisar utilizadores no dispositivo",
+        "tag": {
+          "admin": "Administrador",
+          "disabled": "Desativado"
+        }
+      },
+      "vdevState": {
+        "cantOpen": "Não é possível ler ou escrever",
+        "closed": "Não aberto",
+        "degraded": "Degradado",
+        "faulted": "Com falha",
+        "offline": "Offline",
+        "online": "Online",
+        "removed": "Removido",
+        "unavail": "Indisponível",
+        "unknown": "Desconhecido"
+      }
+    },
+    "modals": {
+      "changeStorageMode": {
+        "currentStorageMode": "Modo de armazenamento atual",
+        "increasedDiskCount": "Unidades adicionais necessárias",
+        "requiredDiskCount": "Pelo menos {count} necessária(s)",
+        "selectDisks": "Selecionar unidades a adicionar",
+        "selectDisksTips": "(Pelo menos {count} necessária(s))",
+        "selectNewMode": "Selecionar o modo de armazenamento a alterar",
+        "storageModeRequired": "Selecione um modo de armazenamento"
+      },
+      "confirmRemoveDisk": {
+        "degradedTips": "Esta unidade de reserva ativa (Hot Spare) está ativada. Removê-la irá degradar {storTitle}. Adicione um novo disco rígido o mais rapidamente possível para reparar o volume.",
+        "title": "Confirmar a remoção do seguinte disco rígido"
+      },
+      "createCacheDev": {
+        "confirmCacheDev": {
+          "assignCapacity": "Atribuir capacidade",
+          "availableCapacity": "Capacidade disponível estimada",
+          "cacheMode": "Modo de cache",
+          "storage": "Volume",
+          "storageMode": "Modo de armazenamento"
+        },
+        "createTitle": {
+          "assign": "Atribuir cache SSD",
+          "assignCapacity": "Atribuir capacidade de cache - Cache SSD {name}",
+          "create": "Criar cache SSD",
+          "createOrAssign": "Criar ou atribuir cache SSD"
+        },
+        "disabledReason": {
+          "statusCannotAddCache": "Não é possível adicionar cache SSD enquanto o estado for {status}",
+          "zfsStorage": "Esta cache não pode ser utilizada para volumes com o sistema de ficheiros ZFS"
+        },
+        "previewBlocks": {
+          "assignCapacity": "Capacidade de cache atribuída",
+          "availableSize": "Capacidade disponível estimada",
+          "cacheMode": "Modo de cache",
+          "diskCount": "Número de unidades",
+          "fstype": "Sistema de ficheiros",
+          "infoTips": "Inclui espaço reservado para dados do sistema (200 MB por unidade)",
+          "infoTitle": "Informações da cache SSD",
+          "storageMode": "Modo de armazenamento",
+          "totalSize": "Capacidade total",
+          "unAssignedSize": "Capacidade de cache não atribuída"
+        },
+        "processBranching": {
+          "assign": "Atribuir capacidade restante da cache SSD existente",
+          "assignCapacity": "Capacidade atribuída a {name}",
+          "assignCapacityTitle": "Atribuir capacidade de cache",
+          "canUseCapacity": "{size} disponíveis",
+          "create": "Criar cache SSD",
+          "customCapacity": "Capacidade personalizada",
+          "enterCapacity": "Introduza a capacidade",
+          "maximizeCapacity": "Maximizar capacidade (aproximadamente {size} GB)",
+          "selectCacheDev": "Selecionar cache SSD",
+          "selectCacheMode": "Selecionar modo de cache",
+          "selectCacheModePlaceholder": "Selecione o modo de cache",
+          "selectStorage": "Selecionar volume para utilizar cache SSD",
+          "selectStoragePlaceholder": "Selecione o volume"
+        },
+        "stepLabel": {
+          "assignCapacity": "Atribuir capacidade de cache",
+          "confirmCreate": "Rever informações",
+          "selectFsByStorage": "Selecionar volume e modo de cache",
+          "selectMode": "Selecionar unidades e modo de armazenamento"
+        },
+        "steps": {
+          "createCache": "A criar cache SSD",
+          "initDisk": "A inicializar unidades"
+        },
+        "validator": {
+          "limit": "Atualmente só pode atribuir {size} GB",
+          "minCapacity": "Mínimo de {size} GB, a capacidade restante pode ser atribuída a outros volumes",
+          "notEnoughCapacity": "Capacidade restante insuficiente após atribuição ({size} GB), não é possível atribuir a outros volumes",
+          "sizeRange": "Introduza {min} GB - {max} {unit}"
+        },
+        "writeableName": {
+          "classic": "Cache de leitura/escrita",
+          "deleteTips": "Após ativar {writeableName}, se precisar de remover a cache SSD, certifique-se de que a elimina em [Definições do sistema - Armazenamento - Aceleração de cache SSD]. Não remova o SSD diretamente do dispositivo, ou os dados poderão ficar corrompidos ou perdidos.",
+          "gotIt": "Compreendido",
+          "warning": "O modo de armazenamento selecionado ({mode}) não fornece proteção de dados. Se for utilizado para {writeableName}, os dados poderão perder-se se o SSD falhar.",
+          "zfs": "Cache de escrita"
+        }
+      },
+      "createStorage": {
+        "checkDisk": {
+          "check": "Executar",
+          "checkDesc": "Reduz o risco de erros de dados. Pode demorar muito tempo.",
+          "checkDescForSpecifiedRaid": "Reduz o risco de erros de dados e maximiza o desempenho de escrita de {raid}, o que pode demorar muito tempo.",
+          "label": "Teste de leitura/escrita de unidades",
+          "skip": "Ignorar",
+          "skipDesc": "Recomendado ignorar apenas para unidades totalmente novas.",
+          "specialConfirm": {
+            "skipAnyway": "Ignorar mesmo assim",
+            "skipContent": "Ignorar a verificação impedirá a deteção atempada de potenciais problemas com o disco rígido e limitará posteriormente o desempenho de escrita de {raid}. Nota: esta operação não pode ser executada novamente após ignorada.",
+            "skipTitle": "Ignorar verificação e otimização de leitura/escrita do disco rígido?",
+            "willCheckContent": "Após criar o volume, a verificação e otimização de leitura/escrita do disco rígido serão executadas automaticamente. O processo de verificação demorará muito tempo e o desempenho será temporariamente afetado durante o processo. Voltará ao normal após a conclusão.",
+            "willCheckTitle": "Executar verificação e otimização de leitura/escrita do disco rígido"
+          }
+        },
+        "disk": {
+          "external": "Unidades externas",
+          "inSync": "Unidades internas",
+          "noHardDisk": "Sem unidades disponíveis",
+          "noSelectedHardDisk": "Selecione uma unidade",
+          "selectDisks": "Selecionar unidades"
+        },
+        "fstype": {
+          "advantage": "Vantagens:",
+          "btrfs": {
+            "advantage": "Suporta função de instantâneos (snapshots) e a cópia de ficheiros dentro do mesmo subvolume é eficiente.",
+            "scenarios": "Adequado para utilizadores domésticos ou programadores com necessidades de cópia de segurança e que necessitem de controlo flexível de instantâneos e versões.",
+            "shortcoming": "Estabilidade mais fraca em cenários de armazenamento em grande escala e elevada carga."
+          },
+          "ext4": {
+            "advantage": "Elevada maturidade, forte estabilidade, boa compatibilidade e excelente desempenho de leitura/escrita para ficheiros pequenos e médios.",
+            "scenarios": "Adequado para dispositivos com recursos limitados, serviços de ficheiros leves ou cenários de escritório tradicionais que procurem estabilidade.",
+            "shortcoming": "Não suporta funcionalidades avançadas como instantâneos, compressão ou verificação de dados."
+          },
+          "memWarning": "Este dispositivo tem memória limitada ({memSize} GB). Utilizar um volume ZFS pode causar uma degradação significativa de desempenho ou até instabilidade.",
+          "recommend": "Recomendado",
+          "scenarios": "Casos de utilização",
+          "shortcoming": "Desvantagens:",
+          "zfs": {
+            "advantage": "Suporta funcionalidades de instantâneos, compressão e desduplicação com poderosas capacidades de proteção e autorreparação de dados.",
+            "scenarios": "Adequado para utilizadores empresariais com elevados requisitos de fiabilidade de dados, estúdios criativos e ambientes que exijam colaboração multiutilizador.",
+            "shortcoming": "Elevado consumo de recursos. Requer 1 GB de RAM por TB de armazenamento, recomendando-se um mínimo de 8 GB de RAM."
+          }
+        },
+        "initMode": {
+          "check": "Inicializar agora e verificar unidades",
+          "label": "Modo de inicialização",
+          "labelDesc": "A inicialização cria informações completas de paridade para a matriz {raid} para melhorar significativamente o desempenho de escrita subsequente.",
+          "skip": "Ignorar por agora, executar manualmente mais tarde",
+          "specialConfirm": {
+            "skipAnyway": "Ignorar mesmo assim",
+            "skipContent": "A velocidade de escrita poderá ser mais lenta na primeira vez que os dados forem escritos em áreas não inicializadas da matriz {raid}. Para um desempenho mais estável, recomendamos inicializar toda a matriz imediatamente após a criação. Se ignorar agora, poderá executá-la manualmente mais tarde a partir da lista de volumes.",
+            "skipTitle": "Ignorar inicialização por agora?",
+            "willCheckContent": "Após a criação do volume, a inicialização e a verificação de unidades começarão automaticamente. Este processo pode demorar muito tempo e o desempenho poderá ser temporariamente afetado até concluir.",
+            "willCheckTitle": "Iniciar inicialização agora?"
+          }
+        },
+        "stepLabel": {
+          "confirmCreate": "Confirmar informações",
+          "selectFstype": "Selecionar sistema de ficheiros",
+          "selectMode": "Selecionar unidades e modo de armazenamento",
+          "selectUser": "Selecionar utilizadores"
+        },
+        "steps": {
+          "createStorage": "A criar volume",
+          "initDisk": "A inicializar unidades",
+          "makeFilesystem": "A formatar volume"
+        },
+        "storage": {
+          "availableCapacity": "Capacidade disponível estimada",
+          "dataProtection": "Com proteção de dados",
+          "filesystem": "Sistema de ficheiros",
+          "noDataProtection": "Sem proteção de dados",
+          "noSelectableMode": "Os seguintes modos não são selecionáveis:",
+          "requiredDiskCount": "Mínimo de <strong>{count}</strong> unidades necessárias",
+          "selectMode": "Selecionar modo de armazenamento",
+          "selectTips": "{count, plural, one {<strong>#</strong> unidade selecionada. Pode escolher entre os seguintes modos de armazenamento:} other {<strong>#</strong> unidades selecionadas. Pode escolher entre os seguintes modos de armazenamento:}}",
+          "storageDescription": "Descrição do volume",
+          "storageMode": "Modo de armazenamento"
+        },
+        "user": {
+          "eachUserMaxAvailable": "Máximo disponível por utilizador",
+          "limit": "Definir quota para utilizadores padrão",
+          "noLimit": "Sem limite",
+          "selectTips": "Selecione os utilizadores para este volume",
+          "setAvailableCapacity": "Definir capacidade disponível"
+        },
+        "validator": {
+          "numberNotZero": "O número não pode ser 0",
+          "numberOutOfRange": "Fora do intervalo",
+          "numberRequired": "Introduza um número"
+        }
+      },
+      "deleteCacheDev": {
+        "baseTips": "Tem a certeza de que pretende remover a cache SSD {cacheNameLabel} do Volume {storNameLabel}? Antes de remover o SSD do dispositivo, certifique-se de que a cache foi removida com sucesso de todos os volumes.",
+        "deleteFailedMsg": "Falha ao remover a cache SSD, tente novamente",
+        "deleteFailedTitle": "Falha ao remover a cache SSD {cacheNameLabel}",
+        "deleteSuccess": "A cache SSD {cacheNameLabel} foi removida do Volume {storNameLabel}",
+        "readonlySuffix": ".",
+        "title": "Eliminar {name}",
+        "withActiveTips": "Tem a certeza de que pretende remover a cache SSD {cacheNameLabel} do Volume {storNameLabel} e ativar este volume?",
+        "writeableSuffix": ", caso contrário poderá causar corrupção de dados no volume."
+      },
+      "deleteCacheDevTips": {
+        "content": "Remova as partições de cache atribuídas em [Atribuição de capacidade do volume]. Após todas serem removidas, esta cache SSD será eliminada automaticamente.",
+        "ok": "Compreendido",
+        "title": "Eliminar cache SSD"
+      },
+      "deleteStorage": {
+        "activeApps": {
+          "desc": "Os seguintes programas estão a utilizar este {diskType}. Coloque as tarefas em pausa e tente novamente."
+        },
+        "delete": {
+          "failed": "Falha ao {actionLabel} {title}",
+          "success": "{title} ({actionLabel}) concluído com sucesso"
+        },
+        "killProcess": {
+          "failed": "Falha ao {actionLabel} {title}",
+          "occupied": "{title} está ocupado"
+        },
+        "title": "{actionLabel} {name}",
+        "unmountFailed": {
+          "content": "Este volume tem cache SSD atribuída, remova primeiro a cache antes de desmontar.",
+          "ok": "Compreendido",
+          "title": "Não é possível desmontar {name}"
+        },
+        "unrecoverable": {
+          "deleteBaseTips": "Esta operação irá <Danger>eliminar permanentemente</Danger> <Danger>todos os dados</Danger> neste volume e não poderá ser recuperada.",
+          "deleteGuideTips": "Se precisar de preservar dados, copie e migre primeiro os ficheiros.",
+          "exportBaseTips": "Após a exportação, este volume será removido do sistema atual. Os dados no disco rígido não serão eliminados e poderão ser recuperados reimportando o volume.",
+          "guidButton": "Ver ficheiros no volume",
+          "unmountBaseTips": "Após desmontar, os ficheiros neste volume ficarão indisponíveis. Os dados não serão eliminados e poderão ser recuperados remontando o volume."
+        }
+      },
+      "extendStorage": {
+        "currentCapacity": "Capacidade atual",
+        "expectedCapacity": "Capacidade esperada após expansão",
+        "spareTips": "Após a expansão, as unidades de reserva ativa (Hot Spare) cuja capacidade não cumpra os requisitos tornar-se-ão automaticamente inoperacionais.",
+        "tips": "Devido à substituição por um disco rígido de maior capacidade, a capacidade disponível do volume pode ser expandida. Esta operação é irreversível.",
+        "title": "Expandir volume"
+      },
+      "forceImportStorage": {
+        "agree": "Compreendido",
+        "agreement": {
+          "desc1": "Esteja ciente dos seguintes riscos:",
+          "desc2": "Forçar a importação de um volume em estado anómalo pode causar corrupção de dados."
+        },
+        "forceImportTips": {
+          "desc1": "Está prestes a forçar a importação de um volume em estado {stateLabel}.",
+          "desc2": "Confirme se todas as unidades neste volume estão corretamente ligadas, incluindo o SSD utilizado para cache."
+        },
+        "forceImportTitle": "Forçar importação de volume",
+        "forceImportWhenRemovedTips": {
+          "desc1": "Esta exceção pode ocorrer porque todos os discos rígidos do volume foram removidos fisicamente.",
+          "desc2": "Pode tentar os seguintes passos para reparar:",
+          "desc3": "1. Confirme se todas as unidades neste volume estão corretamente ligadas, incluindo o SSD utilizado para cache;",
+          "desc4": "2. Clique em \"Forçar importação\"."
+        },
+        "repairTitle": "Reparar volume",
+        "stateLabel": {
+          "abnormal": "Anómalo"
+        }
+      },
+      "importStorage": {
+        "compatibilityTips": "Atualmente, apenas podem ser importados volumes ZFS migrados de {brandOS}.",
+        "forceImport": "Forçar importação",
+        "import": "Importar",
+        "importing": "A importar...",
+        "notFound": "Sem volumes ZFS importáveis",
+        "notImportableTips": {
+          "desc1": "Esta exceção pode ocorrer porque as unidades no volume foram removidas fisicamente ou falharam, fazendo com que o volume careça de componentes críticos e se torne não importável e inutilizável.",
+          "desc2": "Pode tentar os seguintes passos para reparar:",
+          "desc3": "1. Volte a ligar todos os discos rígidos deste volume;",
+          "desc4": "2. Verifique se o estado do volume foi atualizado para normal."
+        },
+        "permissionTips": "Após a importação, o modo de permissão será alterado para trim ACL, compatível com {brandOS}",
+        "reScan": "Voltar a procurar",
+        "scanning": "A procurar",
+        "selectStorage": "Selecione o volume ZFS a importar",
+        "title": "Importar volume ZFS"
+      },
+      "missingDiskTips": {
+        "content": {
+          "desc1": "Esta exceção pode ocorrer porque o disco rígido foi removido fisicamente ou está defeituoso.",
+          "desc2": "Pode tentar os seguintes passos para reparar:",
+          "desc3": "Volte a ligar o disco rígido. Se o disco rígido estiver normal, será automaticamente adicionado de volta ao volume."
+        },
+        "ok": "Compreendido",
+        "title": "Disco rígido em falta"
+      },
+      "removeReplacingDisk": {
+        "cancelLabel": "Cancelar",
+        "confirmLabel": "Remover",
+        "content": {
+          "desc1": "Esta exceção pode ocorrer porque o disco rígido foi removido fisicamente ou está defeituoso.",
+          "desc2": "Pode tentar os seguintes passos para reparar:",
+          "desc3": "1. Volte a ligar o disco rígido em falta. Se o disco rígido estiver normal, será automaticamente adicionado de volta ao volume e a unidade de reserva ativa voltará ao estado inativo.",
+          "desc4": "2. Se confirmar que este disco rígido deixará de ser utilizado para este volume, clique em \"Remover disco rígido\". Em seguida, a unidade de reserva ativa substituirá este disco rígido para integrar o volume."
+        },
+        "ok": "Remover disco rígido",
+        "title": "Volume degradado, reserva ativa ativada"
+      },
+      "repairStorageOrCache": {
+        "cacheAddDiskLabel": "Selecionar unidades internas a adicionar",
+        "cacheTitle": "Reparar {name}",
+        "confirmRepair": "Reparar",
+        "fixNeedDisksTips": {
+          "content": "{fixNeedDisks, plural, one {Atualmente {label} não tem unidades suficientes. Adicione pelo menos mais <Danger>#</Danger> unidade para reparar {label}.} other {Atualmente {label} não tem unidades suficientes. Adicione pelo menos mais <Danger>#</Danger> unidades para reparar {label}.}}",
+          "zfsContent": "Atualmente faltam <Danger>{fixNeedDisks}</Danger> discos rígidos em {label}. Se algum disco rígido tiver sido removido de {label}, pode ser automaticamente\n  reparado voltando a ligá-lo ao dispositivo. Também pode adicionar novos discos rígidos para os reparar."
+        },
+        "storageTitle": "Reparar {name}"
+      },
+      "repairTips": {
+        "clearZfsCacheTips": {
+          "desc1": "Esta exceção pode ocorrer porque as unidades na cache foram removidas fisicamente ou falharam.",
+          "desc2": "Pode tentar os seguintes passos de reparação:",
+          "desc3": "1. Volte a ligar todas as unidades nesta cache;",
+          "desc4": "2. Clique em \"Tentar reparar\"."
+        },
+        "clearZfsStorageTips": {
+          "desc1": "Esta exceção pode ocorrer porque as unidades no volume foram removidas fisicamente ou falharam.",
+          "desc2": "Pode tentar os seguintes passos de reparação:",
+          "desc3": "1. Volte a ligar todos os discos rígidos neste volume;",
+          "desc4": "2. Clique em \"Tentar reparar\"."
+        },
+        "notImportableTips": {
+          "desc1": "Esta exceção pode ocorrer porque as unidades no volume foram removidas fisicamente ou falharam, fazendo com que o volume careça de componentes críticos e se torne não importável e inutilizável.",
+          "desc2": "Pode tentar os seguintes passos de reparação:",
+          "desc3": "1. Volte a ligar todos os discos rígidos deste volume;",
+          "desc4": "2. Verifique se o estado do volume foi atualizado para normal."
+        },
+        "ok": "Compreendido",
+        "storageCacheTips": {
+          "desc1": "Esta exceção pode ocorrer porque as unidades na cache foram removidas fisicamente ou falharam.",
+          "desc2": "Pode tentar os seguintes passos de reparação:",
+          "desc3": "1. Desligue o dispositivo;",
+          "desc4": "2. Volte a ligar todas as unidades nesta cache;",
+          "desc5": "3. Reinicie o dispositivo.",
+          "desc6": "Se já não precisar desta cache SSD, remova-a prontamente para evitar afetar a velocidade de arranque."
+        },
+        "storageSpaceTips": {
+          "desc1": "Esta exceção pode ocorrer porque todas as unidades no volume foram removidas fisicamente.",
+          "desc2": "Pode tentar os seguintes passos de reparação:",
+          "desc3": "1. Desligue o dispositivo;",
+          "desc4": "2. Volte a ligar todos os discos rígidos neste volume;",
+          "desc5": "3. Reinicie o dispositivo.",
+          "desc6": "Se já não precisar deste volume, elimine-o prontamente para evitar afetar a velocidade de arranque."
+        },
+        "title": "Reparar {name}"
+      },
+      "replaceDisk": {
+        "selectWillAdd": "Selecionar unidades a adicionar ({count} necessária(s))",
+        "selectWillRemove": "Selecionar disco rígido a remover",
+        "stopDiskTips": "Após desativar o disco rígido, remova-o fisicamente ou crie um novo volume. Caso contrário, isto poderá causar erros de reconhecimento de volume após reiniciar o NAS."
+      },
+      "scrub": {
+        "cancelFailed": "Falha ao cancelar",
+        "cancelSuccess": "Cancelado com sucesso",
+        "contentPrimary": "A verificação de dados (Data Scrub) procura blocos de dados danificados no sistema de ficheiros e repara-os automaticamente para garantir a integridade dos dados. Recomenda-se executá-la a cada 1-3 meses.",
+        "contentSecondaryBtrfs": "A verificação demora algum tempo e pode afetar o desempenho do sistema. Pode cancelá-la manualmente. Se a verificação for interrompida, pode optar por continuar a verificação anterior na próxima vez.",
+        "contentSecondaryZfs": "A verificação demora algum tempo e pode afetar o desempenho do sistema. Pode colocá-la em pausa ou cancelá-la manualmente. Se a verificação for interrompida, continuará automaticamente a verificação anterior na próxima vez.",
+        "failed": "A operação falhou, tente novamente",
+        "pauseFailed": "Falha ao colocar em pausa",
+        "pauseSuccess": "Colocado em pausa com sucesso",
+        "resume": "Retomar",
+        "run": "Iniciar verificação",
+        "running": "Em execução...",
+        "startSuccess": "Operação concluída com sucesso",
+        "success": "Operação concluída com sucesso",
+        "title": "Verificação de dados (Data Scrub)"
+      },
+      "spare": {
+        "addSpare": {
+          "addSpareDisksTips": "Adicionar unidade de reserva ativa (Hot Spare)",
+          "hasSpareDisksTips": "Unidade de reserva ativa (Hot Spare)",
+          "multipleSpareDisksTips": "Dica: Quando estiverem disponíveis várias unidades de reserva ativa, a unidade de menor capacidade terá prioridade durante a reparação.",
+          "usageTips": "Em volumes com capacidades de cópia de segurança de dados, quando um disco rígido falha, a unidade de reserva ativa substitui automaticamente a unidade com falha, acelerando a reparação do volume."
+        },
+        "confirmRemoveSpare": "Remover unidade de reserva ativa (Hot Spare)",
+        "errorMessage": {
+          "noFreeDisk": "Sem unidades disponíveis para reserva ativa",
+          "syncAction": "O volume está atualmente em {label}. Não é possível adicionar disco rígido de reserva ativa."
+        },
+        "guidePanel": {
+          "title": "Nenhuma unidade de reserva ativa adicionada"
+        },
+        "title": "Unidade de reserva ativa (Hot Spare)"
+      },
+      "storageCapacityDetails": {
+        "app": {
+          "fileVersion": {
+            "desc1": "Aceda ao Centro de Aplicações para instalar e ativar a aplicação <Strong>Gestão de Versões de Ficheiros</Strong> para gerir versões de ficheiros na aplicação.",
+            "desc2": "<Link>Ver pasta @file_version no Gestor de ficheiros</Link>",
+            "title": "Aplicação Gestão de Versões de Ficheiros não ativada"
+          },
+          "goToAppStore": "Ir para o Centro de Aplicações",
+          "lun": {
+            "desc1": "Aceda ao Centro de Aplicações para instalar e ativar a aplicação <Strong>iSCSI</Strong> para gerir LUNs na aplicação.",
+            "desc2": "<Link>Ver pasta @iscsi no Gestor de ficheiros</Link>",
+            "title": "Aplicação iSCSI não ativada"
+          },
+          "snapshot": {
+            "desc1": "Aceda ao Centro de Aplicações para instalar e ativar a aplicação <Strong>Instantâneo de Ficheiros</Strong> para gerir instantâneos na aplicação.",
+            "desc2": "<Link>Ver pasta @snapshot no Gestor de ficheiros</Link>",
+            "title": "Aplicação Instantâneo de Ficheiros não ativada"
+          },
+          "vm": {
+            "desc1": "Aceda ao Centro de Aplicações para instalar e ativar a aplicação <Strong>Máquina Virtual</Strong> para gerir máquinas virtuais na aplicação.",
+            "desc2": "<Link>Ver pasta vm no Gestor de ficheiros</Link>",
+            "title": "Aplicação Máquina Virtual não ativada"
+          }
+        },
+        "category": {
+          "app": "Dados de aplicações",
+          "docker": "Docker",
+          "fileVersion": "Versão de ficheiro",
+          "lun": "LUN",
+          "other": "Outro",
+          "remainSize": "Tamanho restante",
+          "snapshot": "Instantâneo",
+          "team": "Pasta de equipa",
+          "timeMachine": "Time Machine",
+          "user": "Ficheiros pessoais",
+          "vm": "Máquina virtual"
+        },
+        "placeholder": {
+          "calculating": "A calcular...",
+          "openFolder": "Ver detalhes"
+        },
+        "refresh": "Atualizar",
+        "sizeTips": "Devido às funcionalidades de compressão e desduplicação de {fstype}, a capacidade física efetivamente ocupada é normalmente inferior ao tamanho lógico total do ficheiro.",
+        "table": {
+          "columnTitle": {
+            "action": "Ação",
+            "name": "Nome",
+            "quota": "Quota",
+            "team": "Pasta de equipa",
+            "trashbinSize": "Reciclagem",
+            "usedSize": "Utilizado",
+            "user": "Nome de utilizador"
+          },
+          "value": {
+            "exceedLimit": "Quota excedida {valueWithUnit}",
+            "noLimit": "Sem limite"
+          }
+        },
+        "tag": {
+          "overview": "Visão geral",
+          "personal": "Ficheiros pessoais",
+          "team": "Pasta de equipa"
+        },
+        "title": "Detalhes de capacidade - Volume {storId}"
+      },
+      "storageSettings": {
+        "content": {
+          "comment": {
+            "errorMessage": {
+              "maxLength": "A nota não pode exceder {maxLength} caracteres"
+            },
+            "title": "Descrição do volume"
+          },
+          "stripeCacheSize": {
+            "maxDesc": ", adequado para cenários de escrita de alta frequência e reserva mais memória do sistema para verificação de paridade",
+            "maxLabel": "Maior",
+            "minDesc": ", evita tempos limite ao escrever grandes quantidades de dados aleatórios em discos rígidos mecânicos, mas pode reduzir o desempenho de escrita",
+            "minLabel": "Menor",
+            "title": "Tamanho da cache Stripe"
+          },
+          "syncSpeed": {
+            "errorMessage": {
+              "maxGreaterThan0": "A velocidade máxima de ressincronização deve ser superior a 0",
+              "maxRequired": "Introduza a velocidade máxima de sincronização",
+              "minGreaterThan0": "A velocidade mínima de ressincronização deve ser superior a 0",
+              "minLessThanMax": "A velocidade mínima de ressincronização não pode ser superior à velocidade máxima de ressincronização",
+              "minRequired": "Introduza a velocidade mínima de sincronização"
+            },
+            "maxLabel": "Máximo",
+            "minLabel": "Mínimo",
+            "title": "Velocidade de ressincronização RAID"
+          },
+          "warnFreeSize": {
+            "errorMessage": {
+              "range": "A definição de notificação de baixa capacidade deve ser um número inteiro entre 1 e 99",
+              "required": "Introduza o valor para notificação de baixa capacidade"
+            },
+            "labelPart1": "Enviar notificação quando a capacidade disponível ficar abaixo de",
+            "labelPart2": "%.",
+            "title": "Notificação de baixa capacidade"
+          },
+          "zfsAutotrim": {
+            "content": "Recupera de forma inteligente blocos de dados eliminados em SSDs, liberta espaço não utilizado, otimiza o desempenho e prolonga a vida útil.",
+            "title": "ZFS Auto TRIM"
+          },
+          "zfsCompression": {
+            "content": "Comprime dados dinamicamente, poupando espaço de forma eficaz com impacto mínimo no desempenho. Particularmente adequado para dados compressíveis, como documentos e bases de dados.",
+            "title": "Compressão ZFS"
+          },
+          "zfsDedup": {
+            "content": "O reconhecimento inteligente evita a escrita de dados duplicados, poupa espaço, mas aumenta significativamente a utilização de memória e reduz o desempenho de escrita.",
+            "title": "Desduplicação ZFS"
+          },
+          "zfsRecordSize": {
+            "content": "Tamanho máximo de bloco, afetando o desempenho de leitura/escrita e a utilização de espaço. Um tamanho maior é adequado para ficheiros grandes e leitura/escrita sequencial (como vídeo); um tamanho menor é adequado para ficheiros pequenos e leitura/escrita aleatória (como máquinas virtuais).",
+            "options": {
+              "large": "Maior",
+              "moderate": "Moderado",
+              "small": "Menor"
+            },
+            "title": "Tamanho do registo (Record Size)"
+          },
+          "zfsSyncMode": {
+            "content": "A forma como o ZFS lida com pedidos de escrita síncrona, afetando a segurança dos dados e o desempenho de escrita.",
+            "options": {
+              "always": {
+                "desc": "Prioridade à segurança dos dados, o desempenho de escrita diminui, recomenda-se utilizar com SLOG",
+                "title": "Forçar síncrono"
+              },
+              "disabled": {
+                "desc": "Prioridade ao desempenho, os dados recentes poderão perder-se se o sistema falhar",
+                "title": "Forçar assíncrono"
+              },
+              "standard": {
+                "desc": "Assíncrono por predefinição; síncrono apenas a pedido da aplicação",
+                "title": "Predefinição"
+              }
+            },
+            "title": "Modo síncrono"
+          }
+        },
+        "title": "Definições do Volume {storId}"
+      },
+      "upgradeSyncMode": {
+        "confirm": "Atualizar",
+        "contentPrimary": "O sistema suporta um novo modo de sincronização de dados a partir da v1.2. Após a atualização, o volume terá um melhor desempenho de escrita.",
+        "contentSecondary": "Esta atualização só precisa de ser efetuada uma vez. Pode demorar algum tempo e o desempenho poderá ser temporariamente afetado até concluir.",
+        "title": "Atualizar modo de sincronização de dados"
+      },
+      "zfsAdvancedSettings": {
+        "arcMemoryUsageLimit": {
+          "desc": "Limita a memória máxima que o ZFS (ARC) pode utilizar, garantindo memória suficiente para outras aplicações no sistema.",
+          "options": {
+            "custom": "Personalizado",
+            "default": "Predefinição"
+          },
+          "placeholder": "1-{maxMemory}",
+          "title": "Limite de utilização de memória ARC",
+          "validate": {
+            "invalidValue": "Introduza 1-{maxMemory}"
+          }
+        },
+        "desc": "Seguem-se os parâmetros avançados de otimização para o módulo de kernel do sistema de ficheiros ZFS. Recomenda-se ajustar estes parâmetros apenas após uma compreensão aprofundada do mecanismo do sistema de ficheiros ZFS; manter as definições predefinidas ajudará a garantir a estabilidade do sistema.",
+        "maxWriteThreads": {
+          "desc": "Controla o número máximo de pedidos de E/S simultâneos que o ZFS pode enviar para o vdev ao descarregar dados sujos (dirty data). Aumentar este valor melhorará o débito em cenários de elevada concorrência, mas entra em vigor dinamicamente de acordo com o limite de dados sujos. Definições incorretas podem reduzir a eficiência de E/S.",
+          "options": {
+            "custom": "Personalizado",
+            "default": "Predefinição"
+          },
+          "placeholder": "1-{maxThreads}",
+          "title": "Máximo de escritas assíncronas ativas",
+          "validate": {
+            "invalidValue": "Introduza 1-{maxThreads}",
+            "outOfCpuThreads": "Excede o número de núcleos da CPU, o que pode afetar a utilização do sistema e de aplicações"
+          }
+        },
+        "queryFailed": "Falha ao consultar informações de definições",
+        "title": "Definições avançadas ZFS"
+      }
+    },
+    "ssdCache": {
+      "brand": "Cache SSD",
+      "cacheMode": {
+        "classic": {
+          "readonly": "Cache só de leitura",
+          "writeable": "Cache de leitura/escrita"
+        },
+        "zfs": {
+          "readonly": "Cache só de leitura (L2ARC)",
+          "writeable": "Cache de escrita (SLOG)"
+        }
+      },
+      "cacheModeDesc": {
+        "classic": {
+          "readonly": "Armazena em cache dados acedidos frequentemente para acelerar operações de leitura. Adequado para cenários com muita leitura e pouca escrita.",
+          "writeable": "Armazena em cache dados de leitura e escrita para melhorar o desempenho. Adequado para cenários de escrita de alta frequência."
+        },
+        "zfs": {
+          "readonly": "Armazena em cache ficheiros utilizados frequentemente para acelerar operações de leitura. Adequado para cenários com muita leitura e pouca escrita. Isto aumenta a utilização de memória.",
+          "writeable": "Acelera operações de escrita síncrona. Adequado para escritas frequentes ou cenários como virtualização que exijam elevada consistência de dados."
+        }
+      },
+      "list": {
+        "attribute": {
+          "diskProtocol": "Protocolo de interface"
+        },
+        "capacity": {
+          "label": "Capacidade",
+          "unAssigned": "Não atribuída"
+        },
+        "diskList": {
+          "faulty": "Disco rígido com falha",
+          "missing": "Unidade em falta",
+          "ssdTitle": "Utilizar SSD"
+        },
+        "empty": {
+          "desc1": "A cache SSD armazena dados em SSDs de alta velocidade para melhorar o desempenho de acesso.",
+          "desc2": "Para utilizar esta funcionalidade, deve estar instalado pelo menos um SSD no NAS.",
+          "title": "Utilize cache SSD para melhorar o desempenho"
+        },
+        "storageList": {
+          "assign": "Atribuir",
+          "hits": "Taxa de acertos",
+          "notEnoughCapacity": "Requer um mínimo de {size} GB",
+          "read": "Leitura",
+          "remove": "Remover",
+          "storTitle": "Atribuição de capacidade do volume",
+          "syncingData": "A sincronizar dados {syncPercent}%…",
+          "used": "Utilizado",
+          "write": "Escrita"
+        }
+      },
+      "menu": {
+        "createCache": "Criar cache SSD",
+        "createCacheOrAssign": "Criar ou atribuir cache SSD",
+        "delete": "Eliminar",
+        "repairCacheDev": "Reparar cache SSD"
+      },
+      "tabTitle": "Aceleração de cache SSD"
+    },
+    "storageSpace": {
+      "brand": "Volume",
+      "list": {
+        "attribute": {
+          "diskProtocol": "Protocolo de interface",
+          "diskType": "Tipo de unidade",
+          "fileSystem": "Sistema de ficheiros",
+          "notTrimACLv2": "Permissão não adaptada"
+        },
+        "capacity": {
+          "extend": "Nova capacidade disponível. ",
+          "extendButton": "Expandir",
+          "label": "Capacidade",
+          "remain": "Livre",
+          "resizing": "Expansão do sistema de ficheiros em curso... {percent}%"
+        },
+        "diskList": {
+          "enabled": "Ativa",
+          "faulty": "Disco rígido com falha",
+          "inSyncTitle": "Disco rígido",
+          "missing": "Unidade em falta",
+          "offline": "Offline",
+          "spareTitle": "Unidade de reserva ativa (Hot Spare)"
+        },
+        "empty": {
+          "noStorage": "Sem volume"
+        }
+      },
+      "menu": {
+        "capacityDetails": "Detalhes de capacidade do volume",
+        "changeMode": "Alterar modo de armazenamento",
+        "createStorage": "Criar volume",
+        "delete": "Eliminar",
+        "deleteAndUmount": "Desmontar/Eliminar",
+        "detachCacheAndActive": "Remover cache e ativar",
+        "export": "Exportar",
+        "exportAndDelete": "Exportar/Eliminar",
+        "importStorage": "Importar volume",
+        "removeCache": "Remover cache",
+        "repairStorage": "Reparar volume",
+        "replaceDisk": "Substituir unidade",
+        "resize": "Adicionar unidade",
+        "scrub": "Scrub",
+        "settings": "Definições",
+        "spare": "Reserva ativa",
+        "umount": "Desmontar",
+        "umountAndExport": "Desmontar e exportar",
+        "upgradeSyncMode": "Atualizar modo de sincronização de dados"
+      },
+      "menuDesc": {
+        "delete": "Limpar todos os dados",
+        "export": "Reter dados e permitir remontar e exportar",
+        "umount": "Reter dados e permitir remontar",
+        "umountAndExport": "Reter dados e permitir remontar e exportar"
+      },
+      "menuDisabledReason": {
+        "broken": "O estado danificado não permite {action}",
+        "cacheBroken": "A cache está danificada ao {action}",
+        "cacheDegraded": "A cache está degradada ao {action}",
+        "containSystemDisk": "O volume atual contém a unidade do sistema, não suporta {action}",
+        "degraded": "O estado degradado não permite {action}",
+        "inactive": "O estado inativo não permite {action}",
+        "notOperableSyncAction": "O estado não inativo não permite {action}",
+        "notSupported": "O modo de armazenamento atual não suporta {action}",
+        "removed": "O estado removido não permite {action}",
+        "scrubForbidden": "O estado de verificação (Scrubbing) não permite executar Scrub",
+        "unmounted": "O estado desmontado não permite {action}",
+        "zfsForbidden": "O sistema de ficheiros ZFS não suporta {action}",
+        "zfsStateForbidden": "O estado {status} não permite {action}"
+      },
+      "performance": {
+        "allowFailure": "{count, plural, =1 {permite {label} 1 unidade danificada} other {permite {label} # unidades danificadas}}",
+        "allowOneDiskFailure": "Permite 1 unidade danificada",
+        "atLeast": "Pelo menos",
+        "medium": "Médio",
+        "none": "Nenhum",
+        "poor": "Fraco",
+        "poorWithWarning": "(1 unidade danificada, tudo perdido)",
+        "readWriteDifferentValues": "{readN} Leitura / {writeN} Escrita",
+        "readWriteSameValue": "{n} Leitura/Escrita",
+        "strong": "Forte",
+        "unknown": "Desconhecido"
+      },
+      "storageMode": {
+        "basic": {
+          "advantage": "Utiliza totalmente o espaço do disco rígido.",
+          "shortcoming": "Sem proteção de dados, perda de dados no disco rígido caso este fique danificado."
+        },
+        "draid1": {
+          "advantage": "Equilibra desempenho e proteção de dados. Se 1 unidade ficar danificada, não se perderão dados. Recuperação rápida de dados durante a reconstrução por falha.",
+          "shortcoming": "Requisitos de hardware do sistema mais elevados."
+        },
+        "draid2": {
+          "advantage": "Elevada segurança de dados. Até 2 unidades podem ficar danificadas sem perda de dados. Recuperação rápida de dados durante a reconstrução por falha.",
+          "shortcoming": "Requisitos de hardware do sistema mais elevados."
+        },
+        "draid3": {
+          "advantage": "Segurança de dados extremamente elevada. Até 3 unidades podem ficar danificadas sem perda de dados. Recuperação rápida de dados durante a reconstrução por falha.",
+          "shortcoming": "Requisitos de hardware do sistema mais elevados."
+        },
+        "jbod": {
+          "advantage": "Utiliza totalmente a capacidade de armazenamento de vários discos rígidos. Adicionar unidades permite uma expansão rápida.",
+          "shortcoming": "Sem proteção de dados. Se 1 unidade ficar danificada, todos os dados em todo o volume serão perdidos."
+        },
+        "linear": {
+          "advantage": "Utiliza totalmente a capacidade de armazenamento de vários discos rígidos. Adicionar unidades permite uma expansão rápida.",
+          "shortcoming": "Sem proteção de dados. Se 1 unidade ficar danificada, todos os dados em todo o volume serão perdidos."
+        },
+        "mirror": {
+          "advantage": {
+            "base": "Com proteção de dados",
+            "dynamic": "{maxFaultCount, plural, =1 {{baseTips}, até 1 unidade pode ficar danificada sem perda de dados.} other {{baseTips}, até # unidades podem ficar danificadas sem perda de dados.}}"
+          },
+          "shortcoming": "Baixa utilização de espaço. Adequado para cópia de segurança de dados críticos, como fotografias e dados financeiros."
+        },
+        "raid0": {
+          "advantage": "Velocidade de leitura e escrita mais rápida.",
+          "shortcoming": "Pior segurança de dados. Se 1 unidade ficar danificada, todos os dados serão perdidos. Adequado para dados com elevados requisitos de desempenho e baixa importância, como recursos de vídeo. A capacidade não pode ser expandida após a criação."
+        },
+        "raid1": {
+          "advantage": {
+            "base": "Com proteção de dados",
+            "dynamic": "{maxFaultCount, plural, =1 {{baseTips}, até 1 unidade pode ficar danificada sem perda de dados.} other {{baseTips}, até # unidades podem ficar danificadas sem perda de dados.}}"
+          },
+          "shortcoming": "Baixa utilização de espaço. Adequado para cópia de segurança de dados críticos, como fotografias e dados financeiros."
+        },
+        "raid10": {
+          "advantage": {
+            "base": "Combina o elevado desempenho de leitura/escrita do RAID 0 com a elevada segurança de dados do RAID 1.",
+            "even": "Cada {diskCount} unidades formam um grupo de espelhamento (mirror). {baseTips} Até 1 unidade em cada grupo de espelhamento pode ficar danificada sem perda de dados.",
+            "odd": "{baseTips} Recomenda-se utilizar um número par de unidades para resultados ideais."
+          },
+          "shortcoming": "Menor utilização de espaço."
+        },
+        "raid5": {
+          "advantage": "Equilibra desempenho e proteção de dados. 1 unidade é utilizada para armazenar informações de paridade e não se perderão dados se 1 unidade falhar.",
+          "shortcoming": "Velocidades de escrita relativamente lentas e tempo de recuperação de dados mais longo quando as unidades falham."
+        },
+        "raid6": {
+          "advantage": "Elevada segurança de dados. 2 unidades são utilizadas para armazenar informações de paridade e não se perderão dados se 2 unidades falharem.",
+          "shortcoming": "Velocidades de escrita relativamente lentas e menor utilização de espaço."
+        },
+        "raidz1": {
+          "advantage": "Equilibra desempenho e proteção de dados. 1 disco é utilizado para armazenar informações de paridade, sem perda de dados se 1 disco ficar danificado.",
+          "shortcoming": "Velocidades de escrita relativamente lentas e tempo de recuperação de dados mais longo quando as unidades falham."
+        },
+        "raidz2": {
+          "advantage": "Elevada segurança de dados. Duas unidades são utilizadas para armazenar informações de paridade. Até 2 unidades podem ficar danificadas sem perda de dados.",
+          "shortcoming": "Velocidades de escrita relativamente lentas, menor utilização de espaço e tempo de recuperação de dados mais longo quando as unidades falham."
+        },
+        "raidz3": {
+          "advantage": "Segurança de dados extremamente elevada. 3 unidades são utilizadas para armazenar informações de paridade, sem perda de dados se 3 unidades ficarem danificadas.",
+          "shortcoming": "Velocidades de escrita relativamente lentas, menor utilização de espaço e tempo de recuperação de dados mais longo quando as unidades falham."
+        },
+        "stripe": {
+          "advantage": "Utiliza totalmente o espaço do disco rígido com as velocidades de leitura e escrita mais rápidas.",
+          "shortcoming": "Pior segurança de dados. Se 1 unidade ficar danificada, todos os dados serão perdidos. Adequado para dados com elevados requisitos de desempenho e baixa importância, como recursos de vídeo. A capacidade não pode ser expandida após a criação."
+        }
+      },
+      "tabTitle": "Volume"
+    },
+    "toastMessage": {
+      "activateFailed": "Falha ao ativar {name}",
+      "activateSuccess": "{name} ativado com sucesso",
+      "addDiskSuccess": "Unidade adicionada ao volume com sucesso.",
+      "addSpareSuccess": "Unidade de reserva ativa adicionada com sucesso.",
+      "cacheAssignSuccess": "Capacidade de cache atribuída",
+      "cacheRecordAbnormal": "Registo de cache anómalo, remova reiniciando o NAS",
+      "cacheStatusAbnormal": "Cache SSD anómala",
+      "changeStorageModeSuccess": "Modo de armazenamento alterado com sucesso.",
+      "createCacheAllStorageHasCache": "Todos os volumes já têm cache SSD atribuída",
+      "createCacheNoIdleDisk": "Não existe nenhuma unidade inativa disponível para criar cache SSD.",
+      "createCacheNoNormalStorage": "Confirme se o volume está normal antes de criar a cache SSD",
+      "createCacheNoStorage": "Crie primeiro um volume",
+      "createStorageNoIdleDisk": "Sem unidades inativas disponíveis para criar volume",
+      "extendSuccess": "Volume expandido com sucesso",
+      "getCapacityDetailsFailed": "Falha ao obter detalhes de capacidade do volume",
+      "importFailed": "Falha ao importar {name}",
+      "importSuccess": "{name} importado com sucesso",
+      "killProcessFailed": "Falha ao terminar o processo. Tente novamente mais tarde.",
+      "mountFailed": "Falha ao montar {name}",
+      "mountSuccess": "{name} montado com sucesso",
+      "noIdleDiskForChangeMode": "Sem unidades disponíveis para alterar o modo de armazenamento",
+      "noIdleDiskForRepairStorage": "Sem unidades disponíveis para reparar o volume",
+      "noIdleDiskForReplaceDisk": "Sem unidades disponíveis para substituição",
+      "noIdleDiskForResize": "Sem unidades disponíveis para expansão",
+      "otherStorageProcessing": "Já existe um volume em processamento. Aguarde um momento.",
+      "queryStorageConfigFailed": "Falha ao consultar a configuração do volume. Tente novamente.",
+      "removeDiskFailed": "Não é possível remover o disco rígido neste momento",
+      "removeSpareFailed": "Não é possível remover a unidade de reserva ativa neste momento",
+      "repairCacheDevNoDisk": "Sem unidades disponíveis para reparar a cache SSD",
+      "repairCacheDevSuccess": "Cache SSD reparada com sucesso",
+      "repairFailed": "Falha ao reparar",
+      "repairStorageFailed": "Falha ao reparar o volume. Tente novamente.",
+      "repairStorageSuccess": "Volume reparado com sucesso",
+      "repairSuccess": "Reparação concluída com sucesso",
+      "replaceDiskSuccess": "Unidade substituída com sucesso.",
+      "requestChangeModeFailed": "Falha ao alterar o modo de armazenamento. Tente novamente.",
+      "requestReplaceDiskFailed": "Falha ao substituir o disco rígido. Tente novamente.",
+      "requestResizeFailed": "Falha ao adicionar disco rígido. Tente novamente.",
+      "requestSpareFailed": "Falha ao gerir a unidade de reserva ativa. Tente novamente.",
+      "saveFailed": "Falha ao guardar",
+      "saveSuccess": "Guardado com sucesso",
+      "startInitializationFailed": "Falha ao iniciar a verificação e otimização de {name}",
+      "startInitializationSuccess": "{name} iniciou a verificação e otimização",
+      "storageSpaceStatusAbnormal": "Estado do volume anómalo",
+      "syncingDataNotSupportRemoveCache": "A sincronizar dados para o Volume {storId}, remoção de cache não suportada"
+    }
+  }
+}

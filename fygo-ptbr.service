@@ -1,0 +1,15 @@
+[Unit]
+Description=FygoOS Traducao PT-BR
+Wants=network-online.target
+After=network-online.target trim_nginx.service
+
+[Service]
+Type=simple
+User=Wesley
+WorkingDirectory=/opt/fygo-ptbr-proxy
+ExecStart=/usr/bin/python3 /opt/fygo-ptbr-proxy/fygo-proxy-ptbr-v3.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,202 @@
+{
+  "appAccess": {
+    "mySettingsTitle": "Permissões de acesso de aplicações - As minhas definições de autorização",
+    "noData": "Sem aplicações",
+    "noSearchResult": "Nenhum resultado de pesquisa",
+    "searchPlaceholder": "Pesquisar",
+    "title": "Permissões de acesso de aplicações"
+  },
+  "externalAuth": {
+    "adminOnlyTip": "Apenas os administradores podem modificar as seguintes definições",
+    "allUser": "Visível e ejetável por todos os utilizadores.",
+    "onlyAdmin": "Apenas os administradores podem ver e ejetar.",
+    "onlyUserVisible": "Visível para todos os utilizadores, mas apenas os administradores podem ejetar.",
+    "setFailed": "Falha na definição. Tente novamente",
+    "setSuccess": "Definições guardadas",
+    "title": "Armazenamento externo"
+  },
+  "fileSharingProtocol": {
+    "connectMode": {
+      "enableNfsService": "Ativar serviço NFS",
+      "hostname": "Nome do anfitrião",
+      "ipAddress": "Endereço IP",
+      "mac": "Mac",
+      "macSteps": {
+        "1": "Finder",
+        "2": "Ir",
+        "3": "Ligar ao servidor"
+      },
+      "otherConnectionMethods": "Outros métodos",
+      "port": "Porta",
+      "title": "Como ligar",
+      "windows": "Windows",
+      "windowsFileSteps": {
+        "1": "Explorador de ficheiros",
+        "2": "Introduza na barra de endereço"
+      },
+      "windowsNfsSteps": {
+        "1": "Ativar serviço NFS",
+        "2": "Este PC",
+        "3": "Botão direito do rato",
+        "4": "Adicionar uma localização de rede"
+      },
+      "windowsWebdavSteps": {
+        "1": "Este PC",
+        "2": "Botão direito do rato",
+        "3": "Adicionar uma localização de rede"
+      }
+    },
+    "directoryErrors": {
+      "nameContainsSpecialChars": "O nome não pode conter {symbols}",
+      "nameTooLong": "O nome excede 128 caracteres",
+      "noStorageSpace": "Sem volume"
+    },
+    "fileDel": {
+      "appFile": "Eliminar ficheiros de aplicações",
+      "appFileDesc": "Será eliminado permanentemente",
+      "deletePermanently": "Eliminar permanentemente",
+      "description": "Quando os ficheiros no Fygo são eliminados através de serviços de ficheiros por dispositivos cliente montados, processe a eliminação da seguinte forma:",
+      "externalStorageFile": "Eliminar ficheiros no armazenamento externo",
+      "externalStorageFileDesc": "Será eliminado permanentemente",
+      "moveToTrash": "Mover para a reciclagem",
+      "remoteMountFile": "Eliminar ficheiros na montagem remota",
+      "remoteMountFileDesc": "A possibilidade de recuperação depende de o dispositivo ligado ou serviço na nuvem disponibilizar Reciclagem",
+      "storageFile": "Eliminar ficheiros em \"Os meus ficheiros\" no Volume {id}",
+      "storageInsufficientError": "Espaço de armazenamento insuficiente; falha ao modificar",
+      "teamFile": "Eliminar pasta de equipa",
+      "teamFileDesc": "Será movido para a reciclagem",
+      "updateFailed": "Falha ao atualizar. Tente novamente"
+    },
+    "noDirectories": {
+      "appFile": "Sem ficheiros de aplicações disponíveis",
+      "externalStorage": "Sem armazenamento externo disponível",
+      "personalFolder": "Sem pastas disponíveis",
+      "remoteMount": "Sem montagens remotas disponíveis",
+      "team": "Sem pasta de equipa disponível"
+    },
+    "permit": {
+      "contactAdmin": "O serviço {protocol} não está ativado. Contacte o administrador para o ativar.",
+      "goEnable": "Ir para Definições >",
+      "serviceNotEnabled": "O serviço {protocol} não está ativado."
+    },
+    "selectVisibleFolder": {
+      "cancel": "Cancelar",
+      "noStorageSpace": "Sem volume",
+      "personalFolder": "Pasta",
+      "remoteMountTip": "Ao aceder a montagens remotas através de serviços de ficheiros, certifique-se de que a montagem permanece estável e evite montagens circulares/aninhadas. Se ocorrer lentidão ou problemas de ligação, aceda a [Ficheiros > Montagem remota] para verificar a configuração e o estado da ligação. Se detetar problemas, tente voltar a montar antes de reconfigurar as definições aqui.",
+      "save": "Confirmar",
+      "saveFailed": "Falha ao guardar; tente novamente",
+      "saveSuccess": "Guardado com sucesso",
+      "selectAll": "Selecionar tudo",
+      "selectVisibleTitle": "Selecionar {folderType} visíveis",
+      "selected": "Selecionado",
+      "setupFailed": "Falha na configuração",
+      "setupSuccess": "Guardado com sucesso",
+      "unsupportedProtocol": "Serviços de ficheiros não suportados"
+    },
+    "tabs": {
+      "fileDel": "Preferências de eliminação de ficheiros"
+    },
+    "tipsPanel": {
+      "cannotAccess": "inacessíveis",
+      "specialCharsFolder": "As pastas com nomes que contêm espaços ou os seguintes caracteres especiais são "
+    },
+    "visibleFolderRange": {
+      "allAccessForbidden": "Todas restritas",
+      "allFolders": "Todas permitidas",
+      "allFoldersAccessible": "Todas as pastas podem ser acedidas através de {protocol}, incluindo as existentes e as que forem adicionadas futuramente.",
+      "appFile": "Ficheiros de aplicações",
+      "cannotAccessFolders": "Nenhuma pasta pode ser acedida através de {protocol}",
+      "customFolders": "{count, plural, =0 {sem itens personalizados} =1 {1 item personalizado} other {# itens personalizados}}",
+      "externalStorage": "Armazenamento externo",
+      "items": "{count, plural, =0 {sem itens} =1 {1 item} other {# itens}}",
+      "nfsSecurityTip": "O acesso NFS não requer verificação de nome de utilizador ou palavra-passe. Certifique-se de que esta funcionalidade só está ativada num ambiente de rede seguro. ",
+      "noItems": "Nenhum",
+      "personalFolder": "Os meus ficheiros e Partilhado comigo",
+      "personalFolderNfs": "Os meus ficheiros",
+      "remoteMount": "Montagem remota",
+      "team": "Pasta de equipa",
+      "title": "Âmbito de pastas visíveis",
+      "tooltip": "Não é possível aceder a pastas cujos nomes contenham espaços ou qualquer um dos seguintes caracteres: !\"#%&'()*+,/:<=>?@[]^{}"
+    },
+    "visibleFolderType": {
+      "allowed": "Todas permitidas",
+      "disabled": "Todas restritas",
+      "partial": "Pastas personalizadas"
+    }
+  },
+  "namesake": {
+    "alwaysAsk": "Perguntar sempre",
+    "copy": {
+      "alwaysAskExtra": "Perguntar como tratar duplicados antes de cada cópia.",
+      "cover": "Copiar e substituir",
+      "coverExtra": "Copiar o novo ficheiro, eliminando o ficheiro existente. <Strong>Utilize com precaução.</Strong>",
+      "skipExtra": "Manter o ficheiro existente e ignorar o novo ficheiro."
+    },
+    "copyFile": "Copiar",
+    "copyFileDescription": "Ao copiar ficheiros, se já existir um ficheiro com o mesmo nome no destino, como pretende tratar o duplicado?",
+    "keepBoth": "Manter ambos",
+    "keepBothExtra": "Manter ambos os ficheiros e adicionar o sufixo <Strong>_1</Strong> ao nome do novo ficheiro.",
+    "move": {
+      "alwaysAskExtra": "Perguntar como tratar duplicados antes de cada movimentação.",
+      "cover": "Mover e substituir",
+      "coverExtra": "Mover o novo ficheiro, eliminando o ficheiro existente. <Strong>Utilize com precaução.</Strong>",
+      "skipExtra": "Manter o ficheiro existente e ignorar o novo ficheiro."
+    },
+    "moveFile": "Mover",
+    "moveFileDescription": "Ao mover ficheiros, se já existir um ficheiro com o mesmo nome no destino, como pretende tratar o duplicado?",
+    "skip": "Ignorar",
+    "updateFailed": "Falha na definição. Tente novamente",
+    "upload": {
+      "alwaysAskExtra": "Perguntar como tratar duplicados antes de cada carregamento.",
+      "cover": "Carregar e substituir",
+      "coverExtra": "Carregar o novo ficheiro, eliminando o ficheiro existente. <Strong>Utilize com precaução.</Strong>",
+      "skipExtra": "Manter o ficheiro existente e ignorar o novo ficheiro."
+    },
+    "uploadFile": "Carregar",
+    "uploadFileDescription": "Ao carregar ficheiros, se já existir um ficheiro com o mesmo nome no destino, como pretende tratar o duplicado?"
+  },
+  "remoteMount": {
+    "cacheStorage": {
+      "description": "Ao carregar ficheiros para dispositivos montados remotamente ou armazenamento na nuvem, os ficheiros de cache gerados serão guardados em:",
+      "noStorage": "Sem volume disponível",
+      "setFailed": "Falha na definição",
+      "setSuccess": "Guardado com sucesso",
+      "storageLabel": "Volume {id}",
+      "title": "Preferência de localização de cache de carregamento de ficheiros"
+    },
+    "title": "Definições de montagem remota"
+  },
+  "shareLink": {
+    "adminOnlyTip": "Apenas os administradores podem modificar as seguintes definições",
+    "fileCollectionPermissionMode": {
+      "adminOnly": "Apenas administradores",
+      "allUsers": "Todos os utilizadores",
+      "setFailed": "Falha ao guardar as definições",
+      "title": "Permissões de recolha de ficheiros"
+    },
+    "permissionMode": {
+      "adminOnly": "Apenas administradores",
+      "allUsers": "Todos os utilizadores",
+      "setFailed": "Falha ao guardar as definições",
+      "title": "Permissões de partilha por ligação"
+    },
+    "settingTip": {
+      "description": "Pode ir a",
+      "remoteAccess": "Acesso remoto",
+      "shareLink": "Gestão de ligações externas",
+      "suffix": "para definir o domínio da ligação de partilha, limites de velocidade, etc.",
+      "systemSetting": "Definições do sistema",
+      "title": "Definições de ligação"
+    },
+    "title": "Gestão de ligações externas"
+  },
+  "tabs": {
+    "appAccess": "Permissões de acesso de aplicações",
+    "externalAuth": "Armazenamento externo",
+    "fileSharingProtocol": "Serviços de ficheiros",
+    "namesake": "Ficheiro duplicado",
+    "remoteMount": "Montagem remota",
+    "shareLink": "Gestão de ligações externas"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "authorizeFile": {
+    "location": "Localização: ",
+    "requestFileAccess": "Pedir acesso ao seguinte ficheiro"
+  },
+  "common": {
+    "allow": "Permitir",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar"
+  },
+  "filePicker": {
+    "selectFile": "Selecionar ficheiro",
+    "selectFileForAccess": "Selecionar Ficheiro - Autorizar Acesso da Aplicação",
+    "selectFolder": "Selecionar pasta",
+    "selectFolderForAccess": "Selecionar Pasta - Autorizar Acesso da Aplicação"
+  },
+  "openFileGuard": {
+    "cancel": "Cancelar",
+    "download": "Transferir",
+    "gotIt": "Compreendi",
+    "noPermission": "Não foi possível abrir o ficheiro. Sem permissão para aceder.",
+    "pathLabel": "Caminho: {path}",
+    "pathNotFound": "Não foi possível abrir o ficheiro. O caminho não existe.",
+    "searchApp": "Pesquisar Aplicações",
+    "unsupportedPreview": "Não foi possível abrir o ficheiro."
+  },
+  "page": {
+    "invalidParams": "Parâmetros inválidos"
+  },
+  "userDropdown": {
+    "admin": "Administrador",
+    "switchAccount": "Mudar de conta"
+  }
+}

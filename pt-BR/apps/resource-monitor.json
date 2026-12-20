@@ -1,0 +1,162 @@
+{
+  "performance": {
+    "cpu": {
+      "averageLoad": "Carga média",
+      "cores": "núcleos",
+      "fanGear": "Nível da ventoinha",
+      "fanGearFormat": "Nível {gear}",
+      "fanSpeed": "Velocidade da ventoinha",
+      "ioWait": "Espera de E/S",
+      "per15Minutes": "/15min",
+      "per5Minutes": "/5min",
+      "perMinute": "/min",
+      "system": "Sistema",
+      "temperature": "Temperatura",
+      "temperatureWithIndex": "Temperatura CPU-{index}",
+      "threads": "threads",
+      "title": "CPU",
+      "user": "Utilizador",
+      "utilization": "Utilização",
+      "utilizationWithDetails": "Utilização (Utilizador: {user}% Sistema: {system}% Espera de E/S: {ioWait}%)"
+    },
+    "gpu": {
+      "busy": "Utilização da GPU",
+      "compute": "Computação",
+      "decoder": "Descodificador",
+      "encoder": "Codificador",
+      "free": "Livre",
+      "ram": "Utilização da memória da GPU",
+      "render": "Renderização",
+      "temp": "Temperatura",
+      "used": "Utilizada",
+      "video": "Vídeo"
+    },
+    "memory": {
+      "available": "Disponível",
+      "buffer": "Buffer",
+      "cached": "Em cache",
+      "free": "Livre",
+      "physicalMemory": "Memória física",
+      "swapMemory": "Memória virtual SWAP",
+      "systemReserved": "Reservada para o sistema",
+      "title": "Memória",
+      "totalSize": "Total",
+      "used": "Utilizada",
+      "utilization": "Utilização",
+      "zfsArc": "ZFS ARC"
+    },
+    "network": {
+      "networkSettings": "Definições de rede",
+      "portCount": "Total de interfaces de rede: {count}",
+      "receiveSpeed": "Receção",
+      "total": "Total da rede",
+      "totalWithUnit": "Total ({unit})",
+      "transmitSpeed": "Envio"
+    },
+    "npu": {
+      "average": "Média",
+      "averageBusy": "Utilização média",
+      "averageCoreBusy": "Utilização média do núcleo",
+      "cores": "Núcleos",
+      "max": "Pico",
+      "maxBusy": "Utilização de pico",
+      "maxCoreBusy": "Utilização de pico do núcleo",
+      "utilization": "Utilização"
+    },
+    "overview": {
+      "cpu": {
+        "temperature": "Temperatura",
+        "title": "CPU"
+      },
+      "disk": {
+        "busy": "Ocupado",
+        "diskInfo": "Informações da unidade",
+        "externalDisk": "Unidade externa",
+        "internalDisk": "Unidades internas",
+        "read": "Leitura",
+        "readSpeed": "Leitura",
+        "standby": "Em hibernação",
+        "temperature": "Temperatura",
+        "title": "Disco rígido",
+        "usage": "Utilizado em",
+        "write": "Escrita",
+        "writeSpeed": "Escrita"
+      },
+      "fan": {
+        "cpuFanTitle": "Ventoinha da CPU (RPM)",
+        "sysFanTitle": "Ventoinha do sistema (RPM)",
+        "title": "Velocidade da ventoinha"
+      },
+      "gpu": {
+        "temperature": "Temperatura",
+        "title": "GPU"
+      },
+      "memory": {
+        "available": "Disponível",
+        "title": "Memória",
+        "used": "Utilizada"
+      },
+      "network": {
+        "receive": "Receção",
+        "send": "Envio",
+        "title": "Rede"
+      },
+      "npu": {
+        "cores": "Núcleos",
+        "title": "NPU"
+      },
+      "system": {
+        "timeFormat": "{days} d {hours} h {minutes} min {seconds} s",
+        "title": "Tempo de atividade"
+      }
+    },
+    "tabs": {
+      "cpu": "CPU",
+      "gpu": "GPU",
+      "memory": "Memória",
+      "network": "Rede",
+      "npu": "NPU",
+      "overview": "Visão geral"
+    }
+  },
+  "processManager": {
+    "columns": {
+      "cpuTime": "Tempo de CPU",
+      "cpuUsage": "CPU (%)",
+      "diskRead": "Leitura do disco",
+      "diskWrite": "Escrita no disco",
+      "firewall": "Firewall",
+      "memory": "Memória",
+      "networkReceive": "Receção de rede",
+      "networkSend": "Envio de rede",
+      "port": "Porta de rede",
+      "processId": "ID do processo",
+      "processName": "Nome do processo",
+      "serviceName": "Nome do serviço",
+      "status": "Estado",
+      "user": "Utilizador"
+    },
+    "common": {
+      "defaultLabel": "-"
+    },
+    "errors": {
+      "taskFailed": "Falha no processamento da tarefa"
+    },
+    "status": {
+      "dead": "Zombie",
+      "idle": "Inativo",
+      "interruptibleSleep": "Suspensão interrompível",
+      "running": "Em execução",
+      "stopped": "Parado",
+      "uninterruptibleSleep": "Suspensão não interrompível"
+    },
+    "tabs": {
+      "process": "Processos",
+      "serve": "Serviços"
+    }
+  },
+  "tabs": {
+    "performance": "Desempenho",
+    "processManager": "Gestor de processos"
+  }
+}
