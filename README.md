@@ -4,13 +4,17 @@
 
 Projeto comunitário independente que disponibiliza o português brasileiro na interface web do FygoOS por meio de um proxy reverso em Python. O servidor web nativo, o firmware, os dados e os arquivos originais do sistema não precisam ser modificados.
 
-**Tradução:** v4.0.0-beta.1 · **Instalador:** v1.1.0 experimental
+**Tradução:** v4.0.0-beta.2 · **Instalador:** v1.1.0 experimental
 
 ## Novidade da v4 (pré-release)
 
-Além da interface principal e dos 19 identificadores de aplicativos da área de trabalho, a nova versão traduz os rótulos das categorias e fontes da Central de Apps, oito nomes de aplicativos oficiais e as descrições dos 14 aplicativos oficiais coletados. O teste manual do proxy v4 em uma porta separada foi confirmado pelo usuário do ambiente experimental.
+Além da interface principal e dos 19 identificadores de aplicativos da área de trabalho, a nova versão traduz os rótulos das categorias e fontes da Central de Apps, oito nomes de aplicativos oficiais e as descrições dos 14 aplicativos oficiais coletados. O teste manual do proxy v4 em uma porta separada e a atualização integrada pelo instalador v1.1.0 foram confirmados no NAS experimental.
 
 Os nomes comerciais dos aplicativos da comunidade e do Fygo foram preservados. As descrições da comunidade, banners com textos incorporados e demais áreas não cobertas ainda podem aparecer em inglês. A versão v3 anterior permanece disponível no histórico e nas releases instaladas; a nova instalação continua experimental.
+
+### Correção da Beta 2
+
+A tag beta.1 foi publicada apontando para a versão 3, antes do envio dos arquivos da v4 ao repositório principal. A Beta 2 corrige os metadados da publicação para que a nova tag possa apontar para o código v4 já testado. O proxy, o instalador e os 16 dicionários permanecem inalterados. Para instalar essa edição específica após a publicação da tag, escolha `v4.0.0-beta.2` na pergunta sobre a referência Git.
 
 ## Instalação rápida
 
@@ -58,7 +62,7 @@ git clone --depth 1 https://github.com/WesleyBarbosa1991/FygoNas-tradutor.git "$
 bash "$WORK/install.sh" --repo https://github.com/WesleyBarbosa1991/FygoNas-tradutor.git --check-only
 ```
 
-O modo `--check-only` clona os componentes em uma pasta temporária, valida os 16 JSON, os checksums, os dois bundles originais constrói os 18 recursos traduzidos em memória e verifica a tradução do catálogo por meio de exemplos JSON locais. Ele não inicia o proxy nem altera a instalação vigente. Revise o código antes de autorizar a validação, pois ela executa os scripts Python fornecidos pelo repositório.
+O modo `--check-only` clona os componentes em uma pasta temporária, valida os 16 JSON, os checksums, os dois bundles originais, constrói os 18 recursos traduzidos em memória e verifica a tradução do catálogo por meio de exemplos JSON locais. Ele não inicia o proxy nem altera a instalação vigente. Revise o código antes de autorizar a validação, pois ela executa os scripts Python fornecidos pelo repositório.
 
 ## Atualizar uma instalação existente
 
@@ -107,14 +111,15 @@ A documentação detalhada sobre a descoberta dos dicionários, as adaptações 
 | Teste | Resultado |
 |---|---|
 | Instalação limpa v1.0.0 (com ajuste temporário SHA-256) | Aprovado no NAS |
-| Logout/login mantendo PT-BR | Aprovado no NAS |
-| Reinício do NAS e inicialização do proxy | Aprovado no NAS |
+| Logout/login mantendo PT-BR (v3) | Aprovado no NAS |
+| Reinício do NAS e inicialização do proxy (v3) | Aprovado no NAS |
 | Negociação Git SHA-1/SHA-256 | Aprovada em laboratório; SHA-256 confirmado no NAS na v1.0.1 |
 | Atualização sobre instalação existente v1.0.1 | Aprovada no NAS com URL explícita |
 | v1.0.2: tratamento de espaços nas respostas interativas | Aprovado em laboratório; confirmação no NAS pendente |
 | Atualização do firmware/FygoOS para nova build | Ainda não testada |
 | v4 em porta experimental: Central de Apps | Funcionamento confirmado no NAS pelo usuário |
-| Instalador integrado v1.1.0 | Pré-validação aprovada em laboratório; atualização real pendente |
+| Instalador integrado v1.1.0 | Pré-validação em laboratório e atualização no NAS confirmadas; serviço v4 ativo e habilitado |
+| Reinício completo do NAS com v4 | Ainda não confirmado |
 | Descrições da comunidade e banners | Fora da cobertura atual |
 
 ### Histórico do instalador
@@ -122,7 +127,7 @@ A documentação detalhada sobre a descoberta dos dicionários, as adaptações 
 - **v1.0.0:** instalação guiada, validação, serviço, checagem HTTP e tentativa de recuperação da configuração anterior. Instalação real aprovada com um ajuste temporário do hash do Git.
 - **v1.0.1:** negociação automática do formato SHA-1/SHA-256; não precisa mais definir `GIT_DEFAULT_HASH`. Verificação e atualização confirmadas no NAS.
 - **v1.0.2:** remoção preventiva de espaços em branco nas extremidades das respostas interativas, mantendo a rejeição de credenciais, espaços internos e URLs inválidas. Validação em laboratório aprovada.
-- **v1.1.0:** integração do proxy v4 e validação adicional dos três endpoints JSON do catálogo. A execução da instalação integrada no NAS ainda precisa ser confirmada.
+- **v1.1.0:** integração do proxy v4 e validação adicional dos três endpoints JSON do catálogo. Atualização integrada confirmada no NAS; serviço v4 ativo e habilitado.
 
 ## Diagnóstico e acesso original
 

@@ -4,13 +4,17 @@
 
 An independent community project that adds Brazilian Portuguese to the FygoOS web interface through a Python-based reverse proxy. The native web server, firmware, data, and original system files do not need to be modified.
 
-**Translation:** v4.0.0-beta.1 · **Installer:** v1.1.0 experimental
+**Translation:** v4.0.0-beta.2 · **Installer:** v1.1.0 experimental
 
 ## What's new in v4 (pre-release)
 
-In addition to the main interface and 19 localized desktop app identifiers, v4 translates the App Center category and source labels, eight official app display names, and descriptions for all 14 collected official apps. The user confirmed the manual v4 proxy test on a separate port in the experimental environment.
+In addition to the main interface and 19 localized desktop app identifiers, v4 translates the App Center category and source labels, eight official app display names, and descriptions for all 14 collected official apps. The user confirmed both the manual v4 proxy test on a separate port and the integrated update with installer v1.1.0 on the experimental NAS.
 
 Community application brands and Fygo product names remain unchanged. Community descriptions, promotional banners with embedded text, and other uncovered areas may still appear in English. The previous v3 remains available through repository history and installed releases; this new release is experimental.
+
+### Beta 2 release correction
+
+The beta.1 tag was published against version 3 before the v4 files were committed to the main repository. Beta 2 corrects the release metadata so the new tag can point to the already tested v4 code. The proxy, installer and 16 dictionaries remain unchanged. To install this specific edition after the tag is published, choose `v4.0.0-beta.2` when prompted for the Git reference.
 
 ## Quick installation
 
@@ -109,14 +113,15 @@ The detailed discovery process, JavaScript changes, language persistence mechani
 | Test | Result |
 |---|---|
 | Clean v1.0.0 installation (with temporary SHA-256 workaround) | Passed on the NAS |
-| Logout/login retaining PT-BR | Passed on the NAS |
-| NAS reboot and automatic proxy startup | Passed on the NAS |
+| Logout/login retaining PT-BR (v3) | Passed on the NAS |
+| NAS reboot and automatic proxy startup (v3) | Passed on the NAS |
 | Git SHA-1/SHA-256 negotiation | Passed in lab; SHA-256 confirmed on the NAS in v1.0.1 |
 | v1.0.1 update over an existing installation | Passed on the NAS using an explicit URL |
 | v1.0.2: whitespace handling for interactive input | Passed in lab; NAS confirmation pending |
 | FygoOS firmware/build upgrade | Not yet tested |
 | v4 on a separate experimental port: App Center | User confirmed functionality on the NAS |
-| Integrated v1.1.0 installer | Lab pre-validation passed; real upgrade pending |
+| Integrated v1.1.0 installer | Lab pre-validation and NAS update confirmed; v4 service active and enabled |
+| Full NAS reboot with v4 | Not yet confirmed |
 | Community descriptions and banners | Outside current coverage |
 
 ### Installer changelog
@@ -124,7 +129,7 @@ The detailed discovery process, JavaScript changes, language persistence mechani
 - **v1.0.0:** guided installation, validation, service setup, HTTP checks, and attempted recovery of the previous configuration. Real installation passed with a temporary Git hash workaround.
 - **v1.0.1:** automatic SHA-1/SHA-256 negotiation; setting `GIT_DEFAULT_HASH` is no longer necessary. Validation and update confirmed on the NAS.
 - **v1.0.2:** preventive trimming of whitespace at the edges of interactive inputs, while retaining rejection of credentials, internal spaces, and invalid URLs. Lab validation passed.
-- **v1.1.0:** integration of the v4 proxy and additional validation of the three catalog JSON routes. Integrated installation on the real NAS remains to be confirmed.
+- **v1.1.0:** integration of the v4 proxy and additional validation of the three catalog JSON routes. Integrated update confirmed on the NAS; v4 service active and enabled.
 
 ## Troubleshooting and the original interface
 

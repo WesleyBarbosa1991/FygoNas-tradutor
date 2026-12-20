@@ -2,9 +2,9 @@
 
 [Instalação e README em português](README.md) | [English README](README.en.md)
 
-**Versão documentada:** tradução/proxy v4.0.0-beta.1; instalador v1.1.0 experimental  
+**Versão documentada:** tradução/proxy v4.0.0-beta.2; instalador v1.1.0 experimental  
 **Ambiente:** NAS experimental, inicialmente virtualizado  
-**Status:** instalação limpa, persistência após logout/login, reinício do NAS e atualização do instalador v1.0.1 confirmados no ambiente real. A negociação SHA-256 foi confirmada no NAS. A revisão v1.0.2 recebeu validação em laboratório. O proxy v4 foi testado manualmente em uma porta separada e seu funcionamento confirmado pelo usuário; a integração v1.1.0 foi pré-validada em laboratório. A atualização integrada no NAS, atualização do próprio FygoOS e cobertura de descrições da comunidade e banners seguem pendentes.
+**Status:** instalação limpa, persistência após logout/login e reinício do NAS com v3, e atualização do instalador v1.0.1 confirmados no ambiente real. A negociação SHA-256 foi confirmada no NAS. A revisão v1.0.2 recebeu validação em laboratório. O proxy v4 foi confirmado em uma porta separada e a atualização integrada com o instalador v1.1.0 foi confirmada no NAS, com serviço ativo e habilitado. Reinício completo com v4, atualização do próprio FygoOS e cobertura de descrições da comunidade e banners seguem pendentes. A Beta 2 corrige os metadados da publicação porque a tag beta.1 apontava para v3; preserva os componentes da v4 já testados.
 
 > Este projeto é uma adaptação local e não oficial da interface web. Não altera o firmware, serviços de armazenamento, permissões dos usuários, mecanismos de autenticação ou idioma global do FygoOS. O proxy monta recursos traduzidos em memória e encaminha as demais requisições ao servidor web original. Para uma instalação ou atualização, use o procedimento do [README.md](README.md). Os testes históricos deste documento descrevem a evolução técnica e não são instruções para modificar o frontend original.
 
@@ -477,13 +477,14 @@ No teste real, a instalação foi aprovada, o serviço ficou ativo e habilitado,
 | Versão 3 ativa como serviço | Confirmada pelo status e journal no NAS. |
 | Persistência de idioma após logout/login | Confirmada pelo usuário. |
 | Reinício da instância do proxy em teste isolado | Aprovado. |
-| Reinício completo do NAS | Confirmado no NAS: proxy e idioma preservados. |
+| Reinício completo do NAS (v3) | Confirmado no NAS: proxy e idioma preservados. |
 | Instalação limpa automatizada (v1.0.0) | Aprovada no NAS com ajuste temporário SHA-256. |
 | Negociação SHA-1/SHA-256 (v1.0.1) | Aprovada em laboratório; SHA-256 confirmada no NAS. |
 | Atualização da instalação (v1.0.1) | Aprovada no NAS com URL explícita. |
 | Tratamento de espaços nas respostas (v1.0.2) | Aprovado em laboratório; teste no NAS pendente. |
 | Catálogo oficial v4 em porta separada | Funcionamento confirmado no NAS pelo usuário; testes locais das 14 descrições e lista de 160 apps aprovados. |
-| Instalador integrado v1.1.0 | Pré-validação em laboratório aprovada; atualização no NAS pendente. |
+| Instalador integrado v1.1.0 | Pré-validação em laboratório e atualização no NAS confirmadas; serviço v4 ativo e habilitado, ExecStart aponta para fygo-proxy-ptbr-v4.py. |
+| Reinício completo do NAS (v4) | Ainda não confirmado. |
 | Exportação do ZIP funcional | Criado e validado no NAS, com `Done testing`. |
 | Atualização real do FygoOS | Não testada. |
 | Todos os aplicativos, arquivos grandes e todos os fluxos | Não houve bateria de testes completa no ambiente real. |

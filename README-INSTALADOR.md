@@ -1,12 +1,16 @@
 # Instalador automático FygoNAS PT-BR — v1.1.0 experimental
 
-Este pacote complementa o repositório da tradução proxy v4 (pré-release 4.0.0-beta.1). Não contém o
+Este pacote complementa o repositório da tradução proxy v4 (pré-release 4.0.0-beta.2). Não contém o
 frontend original do FygoOS, dados do NAS, nome de conta particular ou IP do
 ambiente de desenvolvimento.
 
+## Correção da publicação Beta 2
+
+A tag beta.1 apontava para o código v3. A Beta 2 atualiza somente os metadados e os documentos; não altera os componentes que já funcionam no NAS. Para atualizar um repositório que já contém o proxy v4, copie os cinco arquivos deste pacote para a raiz da branch principal, faça o commit e só então crie a tag `v4.0.0-beta.2` sobre esse commit. Preserve a licença existente. O ZIP de código-fonte gerado pelo GitHub para a nova tag incluirá os componentes completos do repositório.
+
 ## Atualização v1.1.0 — integração do proxy v4
 
-Copie o conteúdo do pacote de atualização v4 para a raiz do repositório existente.
+Na atualização original para a v4, copie o conteúdo do pacote de atualização v4 para a raiz do repositório existente.
 O pacote atualiza o instalador, o manifesto, os checksums, a unidade de exemplo
 e os READMEs, e adiciona `fygo-proxy-ptbr-v4.py`. Não remova o arquivo v3 do
 repositório ou as releases anteriormente instaladas. A pasta pt-BR e o validador
@@ -15,7 +19,7 @@ continuam iguais.
 A pré-validação agora verifica exemplos JSON das três rotas do catálogo em
 memória, sem acessar endpoints autenticados. A v4 foi testada manualmente no
 NAS em uma porta separada; a instalação integrada v1.1.0 foi pré-validada em
-laboratório e deve ser confirmada com `--check-only` e instalação real.
+laboratório e posteriormente confirmada em atualização real no NAS, com o serviço v4 ativo e habilitado.
 
 ## Histórico da atualização v1.0.2
 
@@ -149,4 +153,4 @@ modifica os mecanismos de integridade do FygoOS.
   espaços, tabulação, CR e NBSP nas bordas aprovada; URLs com credenciais,
   parâmetros ou espaços internos rejeitadas. Resta testar no NAS real.
 
-- v1.1.0: oito pré-validações HTTPS locais dos formatos/ref do Git aprovadas, incluindo a validação do catálogo, entrada interativa e rejeição de referência inválida. O proxy v4 isolado foi confirmado no NAS. A instalação integrada permanece pendente de teste real.
+- v1.1.0: oito pré-validações HTTPS locais dos formatos/ref do Git aprovadas, incluindo a validação do catálogo, entrada interativa e rejeição de referência inválida. O proxy v4 isolado foi confirmado no NAS. A atualização integrada também foi confirmada no NAS: serviço ativo, habilitado e executando fygo-proxy-ptbr-v4.py. O reinício completo do NAS com v4 permanece pendente.
