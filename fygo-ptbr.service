@@ -1,13 +1,15 @@
+# EXEMPLO: install.sh gera a unidade definitiva automaticamente.
+# Não instale este arquivo sem substituir os marcadores e validar o IP.
 [Unit]
-Description=FygoOS Traducao PT-BR
+Description=FygoNAS Traducao PT-BR
 Wants=network-online.target
 After=network-online.target trim_nginx.service
 
 [Service]
 Type=simple
-User=Wesley
-WorkingDirectory=/opt/fygo-ptbr-proxy
-ExecStart=/usr/bin/python3 /opt/fygo-ptbr-proxy/fygo-proxy-ptbr-v3.py
+User=USUARIO_DO_SERVICO
+WorkingDirectory=/opt/fygo-ptbr-proxy/current
+ExecStart=/usr/bin/python3 /opt/fygo-ptbr-proxy/current/fygo-proxy-ptbr-v3.py --bind IP_DO_NAS --port 5680 --upstream-port 5666
 Restart=on-failure
 RestartSec=5
 

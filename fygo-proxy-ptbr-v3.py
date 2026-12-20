@@ -352,7 +352,7 @@ def main():
     a.add_argument("--root",default="/usr/trim/www")
     a.add_argument("--installer",default=str(base/"fygo-pt-br-v2.py"))
     a.add_argument("--locale",default=str(base/"pt-BR-corrigido.zip"))
-    a.add_argument("--bind",default="192.168.1.15")
+    a.add_argument("--bind",default="127.0.0.1",help="IPv4 privado do NAS (informe explicitamente para acesso pela LAN)")
     a.add_argument("--port",default=5680,type=int)
     a.add_argument("--public-host",help="Host:porta externo, quando diferente do bind")
     a.add_argument("--upstream-host",default="127.0.0.1")

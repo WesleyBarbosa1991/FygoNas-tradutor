@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "project": "fygonas-tradutor",
+  "translation_version": "3.0.0",
+  "installer_version": "1.0.0-experimental",
+  "locale": "pt-BR",
+  "components": {
+    "validator": "fygo-pt-br-v2.py",
+    "proxy": "fygo-proxy-ptbr-v3.py",
+    "translations": "pt-BR/"
+  },
+  "supported_frontend": {
+    "index": "assets/index-BRdeLagq.js",
+    "account": "assets/MyAccount-rf8AwaEs.js",
+    "json_count": 16
+  }
+}
