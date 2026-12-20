@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# FygoNAS PT-BR — instalador interativo, release inicial.
+# FygoNAS PT-BR — instalador interativo v1.0.1-experimental.
 # Executar como usuário SSH administrador (sem sudo bash).
 set -Eeuo pipefail
 umask 077
@@ -80,7 +80,7 @@ confirm() {
   [[ $answer == [sS] || $answer == [sS][iI][mM] ]]
 }
 
-say "FygoNAS PT-BR | Instalador experimental"
+say "FygoNAS PT-BR | Instalador v1.0.1-experimental"
 say "O servidor web original será preservado. Use apenas em uma LAN confiável."
 
 # Ler opções explícitas ou pedir a configuração real, sem fixar IP ou usuário.
@@ -170,16 +170,36 @@ PY
   mkdir -m 700 "$source_dir"
   # Sem hooks, submódulos, protocolos locais ou configuração Git global/injetada.
   git_safe() {
-    env -u GIT_SSL_NO_VERIFY -u GIT_CONFIG_COUNT -u GIT_CONFIG_PARAMETERS -u GIT_DIR -u GIT_WORK_TREE \
+    env -u GIT_SSL_NO_VERIFY -u GIT_CONFIG_COUNT -u GIT_CONFIG_PARAMETERS -u GIT_DIR -u GIT_WORK_TREE -u GIT_DEFAULT_HASH \
       GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null GIT_TERMINAL_PROMPT=0 \
       git -c core.hooksPath=/dev/null -c protocol.ext.allow=never -c protocol.file.allow=never \
       -c http.sslVerify=true -c submodule.recurse=false -C "$source_dir" "$@"
   }
-  git_safe init -q
-  git_safe fetch --no-tags --depth=1 -- "$repo" "$ref" || die "Não foi possível obter o repositório. Verifique rede, URL e referência; não desative a validação TLS."
-  git_safe checkout --detach -q FETCH_HEAD
+  # O clone negocia o formato de objetos (SHA-1 ou SHA-256) com o remoto.
+  # Um git init anterior ao fetch escolheria o formato local e poderia falhar
+  # com "mismatched algorithms". A configuração global do Git não é alterada.
+  # Não há checkout nem execução de código do projeto durante a negociação.
+  git_safe clone --no-checkout --no-tags --depth=1 --no-recurse-submodules -- "$repo" . \
+    || die "Não foi possível obter o repositório. Verifique rede e URL; não desative a validação TLS."
+  format=$(git_safe rev-parse --show-object-format)
+  case "$format" in
+    sha1|sha256) say "Formato Git negociado: $format";;
+    *) die "Formato de objetos Git não suportado: $format";;
+  esac
+  if [[ $ref == HEAD ]]; then
+    git_safe checkout --detach -q HEAD || die "HEAD remoto não disponível."
+  else
+    # Branches, tags e commits explícitos continuam aceitos. O fetch agora
+    # usa um repositório criado no mesmo formato do servidor.
+    git_safe fetch --no-tags --depth=1 -- "$repo" "$ref" \
+      || die "Não foi possível obter a referência solicitada. Verifique branch, tag ou commit."
+    git_safe checkout --detach -q FETCH_HEAD || die "A referência não aponta para um commit utilizável."
+  fi
   commit=$(git_safe rev-parse HEAD)
-  [[ $commit =~ ^[0-9a-f]{40,64}$ ]] || die "Commit inválido."
+  case "$format" in
+    sha1) [[ $commit =~ ^[0-9a-f]{40}$ ]] || die "Commit SHA-1 inválido.";;
+    sha256) [[ $commit =~ ^[0-9a-f]{64}$ ]] || die "Commit SHA-256 inválido.";;
+  esac
   say "Repositório: $repo"
   say "Referência: $ref"
   say "Commit: $commit"

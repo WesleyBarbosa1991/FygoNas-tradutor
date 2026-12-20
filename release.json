@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "fygonas-tradutor",
   "translation_version": "3.0.0",
-  "installer_version": "1.0.0-experimental",
+  "installer_version": "1.0.1-experimental",
   "locale": "pt-BR",
   "components": {
     "validator": "fygo-pt-br-v2.py",

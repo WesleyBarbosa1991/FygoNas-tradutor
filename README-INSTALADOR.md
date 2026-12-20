@@ -1,10 +1,27 @@
-# Instalador automático FygoNAS PT-BR — v1 experimental
+# Instalador automático FygoNAS PT-BR — v1.0.1 experimental
 
 Este pacote complementa o repositório da tradução proxy v3. Não contém o
 frontend original do FygoOS, dados do NAS, nome de conta particular ou IP do
 ambiente de desenvolvimento.
 
-## Preparar o repositório
+## Atualização v1.0.1
+
+Se o repositório já contém a release 3.0.0 da tradução e o instalador v1,
+substitua somente `install.sh`, `release.json` e `README-INSTALADOR.md` pelos
+arquivos do ZIP de atualização v1.0.1. Os demais arquivos, incluindo SHA256SUMS,
+não mudaram. Não é necessário desinstalar o proxy que já funciona.
+
+- Corrige o erro `mismatched algorithms: client sha1; server sha256`.
+- Negocia o formato do repositório remoto automaticamente por meio de
+  `git clone --no-checkout`. Aceita tanto SHA-1 quanto SHA-256.
+- Continua permitindo HEAD, branches, tags e commits; não altera a configuração
+  global do Git, nem desativa TLS, checksums, validação ou confirmações.
+- Não é necessário definir `GIT_DEFAULT_HASH` para executar o instalador.
+
+Para conferir a versão antes de instalar ou atualizar, execute
+`bash install.sh --check-only` depois de baixar a nova versão do arquivo.
+
+## Preparar o repositório (pacote completo inicial)
 
 Extraia este ZIP e copie seus arquivos **para a raiz do repositório Git**, não
 para uma subpasta e não como um ZIP externo único. Preserve o README.md e a
@@ -104,9 +121,12 @@ modifica os mecanismos de integridade do FygoOS.
 - Transação de implantação em ambiente isolado com systemd simulado e proxy
   real: primeira instalação, repetição com a mesma release, falha de ativação e
   restauração do proxy anterior aprovadas.
-- Git remoto: a estrutura publicada foi conferida na interface do GitHub, mas o
-  clone HTTPS direto no ambiente de desenvolvimento apresentou erro de
-  certificado. Não foi desativada a validação TLS. O download pelo instalador
-  ainda precisa ser testado no NAS real.
-- Instalação real em NAS novo e reinicialização completa: pendentes do teste
-  experimental. O instalador está em primeira versão, não em release estável.
+- Instalação real da v1.0.0 em FygoOS limpo: aprovada após usar temporariamente
+  GIT_DEFAULT_HASH=sha256. Proxy iniciado, verificações HTTP aprovadas,
+  persistência de idioma após logout/login e reinicialização confirmadas.
+- v1.0.1: validação completa (--check-only) em laboratório com Git 2.47.3 e
+  repositórios HTTPS locais SHA-1 e SHA-256, para HEAD, branch, tag e commit:
+  oito testes aprovados. A configuração global não foi modificada. Referência
+  inexistente rejeitada e arquivos originais da build de teste preservados.
+- A nova negociação automática v1.0.1 ainda precisa ser confirmada no NAS real
+  com Git 2.39.5 e o GitHub público. O instalador segue experimental.
