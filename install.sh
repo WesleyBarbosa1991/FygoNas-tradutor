@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# FygoNAS PT-BR — instalador interativo v1.0.1-experimental.
+# FygoNAS PT-BR — instalador interativo v1.0.2-experimental.
 # Executar como usuário SSH administrador (sem sudo bash).
 set -Eeuo pipefail
 umask 077
@@ -72,6 +72,9 @@ ask() {
   [[ -z $default ]] || printf ' [%s]' "$default" >&2
   printf ': ' >&2
   IFS= read -r answer || die "Entrada encerrada."
+  # Colar texto no terminal pode trazer espaços, tabulações ou CR nas bordas.
+  # Apenas os extremos são aparados; a validação dos valores continua intacta.
+  answer=$("$py" -I -B -c 'import sys; sys.stdout.write(sys.argv[1].strip())' "$answer")
   printf '%s' "${answer:-$default}"
 }
 confirm() {
@@ -80,7 +83,7 @@ confirm() {
   [[ $answer == [sS] || $answer == [sS][iI][mM] ]]
 }
 
-say "FygoNAS PT-BR | Instalador v1.0.1-experimental"
+say "FygoNAS PT-BR | Instalador v1.0.2-experimental"
 say "O servidor web original será preservado. Use apenas em uma LAN confiável."
 
 # Ler opções explícitas ou pedir a configuração real, sem fixar IP ou usuário.

@@ -1,14 +1,24 @@
-# Instalador automático FygoNAS PT-BR — v1.0.1 experimental
+# Instalador automático FygoNAS PT-BR — v1.0.2 experimental
 
 Este pacote complementa o repositório da tradução proxy v3. Não contém o
 frontend original do FygoOS, dados do NAS, nome de conta particular ou IP do
 ambiente de desenvolvimento.
 
-## Atualização v1.0.1
+## Atualização v1.0.2
+
+- As respostas interativas agora removem espaços e caracteres de espaço em
+  branco apenas nas extremidades (incluindo tabulação, CR e espaços Unicode).
+- Endereços com espaços internos, credenciais, parâmetros ou outros caracteres
+  inválidos continuam rejeitados. Argumentos explícitos mantêm validação estrita.
+- A v1.0.1 teve negociação SHA-256 confirmada no NAS real, seguida por
+  atualização bem-sucedida com a URL explícita. A v1.0.2 trata preventivamente
+  possíveis caracteres de espaço em branco inseridos na colagem.
+
+## Correção Git da v1.0.1 (incluída na v1.0.2)
 
 Se o repositório já contém a release 3.0.0 da tradução e o instalador v1,
 substitua somente `install.sh`, `release.json` e `README-INSTALADOR.md` pelos
-arquivos do ZIP de atualização v1.0.1. Os demais arquivos, incluindo SHA256SUMS,
+arquivos do ZIP de atualização v1.0.2. Os demais arquivos, incluindo SHA256SUMS,
 não mudaram. Não é necessário desinstalar o proxy que já funciona.
 
 - Corrige o erro `mismatched algorithms: client sha1; server sha256`.
@@ -128,5 +138,8 @@ modifica os mecanismos de integridade do FygoOS.
   repositórios HTTPS locais SHA-1 e SHA-256, para HEAD, branch, tag e commit:
   oito testes aprovados. A configuração global não foi modificada. Referência
   inexistente rejeitada e arquivos originais da build de teste preservados.
-- A nova negociação automática v1.0.1 ainda precisa ser confirmada no NAS real
-  com Git 2.39.5 e o GitHub público. O instalador segue experimental.
+- A negociação automática v1.0.1 foi confirmada no NAS com Git 2.39.5,
+  seguida de atualização sobre uma instalação existente. O instalador segue experimental.
+- v1.0.2: oito testes de Git repetidos e aprovados. Entrada interativa com
+  espaços, tabulação, CR e NBSP nas bordas aprovada; URLs com credenciais,
+  parâmetros ou espaços internos rejeitadas. Resta testar no NAS real.
