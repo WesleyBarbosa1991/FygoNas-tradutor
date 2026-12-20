@@ -2,9 +2,9 @@
 
 [Instalação e README em português](README.md) | [English README](README.en.md)
 
-**Versão documentada:** tradução/proxy v3.0.0; instalador v1.0.2 experimental  
+**Versão documentada:** tradução/proxy v4.0.0-beta.1; instalador v1.1.0 experimental  
 **Ambiente:** NAS experimental, inicialmente virtualizado  
-**Status:** instalação limpa, persistência após logout/login, reinício do NAS e atualização do instalador v1.0.1 confirmados no ambiente real. A negociação SHA-256 foi confirmada no NAS. A revisão v1.0.2 recebeu validação em laboratório; teste no NAS pendente. Atualização do próprio FygoOS para outra build e tradução completa da loja de aplicativos ainda não testadas/concluídas.
+**Status:** instalação limpa, persistência após logout/login, reinício do NAS e atualização do instalador v1.0.1 confirmados no ambiente real. A negociação SHA-256 foi confirmada no NAS. A revisão v1.0.2 recebeu validação em laboratório. O proxy v4 foi testado manualmente em uma porta separada e seu funcionamento confirmado pelo usuário; a integração v1.1.0 foi pré-validada em laboratório. A atualização integrada no NAS, atualização do próprio FygoOS e cobertura de descrições da comunidade e banners seguem pendentes.
 
 > Este projeto é uma adaptação local e não oficial da interface web. Não altera o firmware, serviços de armazenamento, permissões dos usuários, mecanismos de autenticação ou idioma global do FygoOS. O proxy monta recursos traduzidos em memória e encaminha as demais requisições ao servidor web original. Para uma instalação ou atualização, use o procedimento do [README.md](README.md). Os testes históricos deste documento descrevem a evolução técnica e não são instruções para modificar o frontend original.
 
@@ -245,7 +245,7 @@ Navegador do usuário
   http://IP_DO_NAS:5680/
               |
               v
-  fygo-proxy-ptbr-v3.py
+  fygo-proxy-ptbr-v4.py
   /opt/fygo-ptbr-proxy/
          |             |
          |             +------------------+
@@ -368,6 +368,26 @@ O dado de localStorage pertence à origem do navegador (protocolo, host e porta)
 
 Os testes isolados usaram o detector extraído da própria build; simularam cookie apagado, cookie redefinido, recuperação em nova instância, mudança de idioma e novo navegador. Os testes do proxy também simularam dois arranques com o mesmo frontend original. A sintaxe do bundle final foi validada com Node.js. O teste no ambiente experimental confirmou logout/login bem-sucedido no ambiente experimental real com a versão 3.
 
+### Versão 4 — tradução seletiva da Central de Apps
+
+A interface da loja já enviava language=pt-BR, mas alguns rótulos e as descrições vinham em inglês nas respostas JSON da API. As consultas de leitura permitiram mapear os seguintes endpoints exatos:
+
+| Caminho da API | Campos traduzidos |
+|---|---|
+| /app-center/v2/config/base-data | data.tags[].value, data.sidebars[].value, data.sources[].value |
+| /app-center/v1/app/list | data.list[].name (somente nomes oficiais conhecidos) |
+| /app-center/v1/app/detail | data.name e data.appDetail.desc (somente apps oficiais conhecidos) |
+
+O catálogo observado continha 160 aplicativos, sendo 14 oficiais e 146 da comunidade. A v4 reconhece os dez identificadores de categorias (o termo técnico Drivers é preservado), dois rótulos de fonte, oito nomes oficiais e as 14 descrições oficiais coletadas. Marcas e nomes de produtos da comunidade não são traduzidos. As tags HTML e os atributos de links das descrições coletadas são preservados.
+
+A tradução é aplicada apenas a requisições GET com language=pt-BR, sem Range ou corpo. Respostas HTTP 200 do tipo JSON são tratadas de forma limitada: gzip e identity são aceitos, com limites de 2 MiB de entrada compactada e 8 MiB de JSON decodificado. Caso haja formato desconhecido, JSON inválido, texto alterado na origem ou corpo excessivo, os bytes originais são devolvidos. Quando existe alteração, o proxy recalcula Content-Length, remove os metadados de integridade/cache da representação anterior e devolve application/json em UTF-8, sem cache.
+
+Campos key, appName, tags, source, identificadores, versões, flags, assinaturas, dependências e demais metadados operacionais não são alterados. O proxy não traduz nomes de produtos nem intercepta requisições de instalação ou atualizações de aplicativos. Outros idiomas, métodos e endpoints continuam usando o comportamento original.
+
+A v4 foi testada localmente com o catálogo real capturado, exemplos de detalhes dos 14 aplicativos, gzip, identity, chunked, cabeçalhos de cache, respostas malformadas e limites de tamanho. O funcionamento manual no NAS via uma porta experimental foi confirmado pelo usuário. Os banners promocionais com texto incorporado, descrições da comunidade e endpoints não reconhecidos permanecem fora do escopo.
+
+O instalador v1.1.0 adiciona verificações em memória dos três endpoints, sem autenticar no catálogo durante a instalação. A versão v3 mantém seu lugar no histórico e no diretório de releases; a nova implantação escreve somente uma release própria.
+
 ## 8. Pacotes funcional e público
 
 O backup histórico `FygoOS-PTBR-v3.zip` foi exportado do NAS, com resultado `Done testing`. Ele contém quatro arquivos: `pt-BR-corrigido.zip`, `fygo-pt-br-v2.py`, `fygo-proxy-ptbr-v3.py` e `fygo-ptbr.service`. Esses arquivos eram mantidos diretamente em `/opt/fygo-ptbr-proxy/` durante o teste inicial. A unidade exportada continha a configuração específica do ambiente.
@@ -379,12 +399,12 @@ A distribuição pública atual utiliza a pasta `pt-BR/`, os dois scripts Python
 O procedimento abaixo adapta a exportação anterior à estrutura criada pelo instalador. Não é necessário para instalar uma tradução nova.
 
 ```bash
-sudo python3 -m zipfile -c /tmp/FygoOS-PTBR-v3.zip \
+sudo python3 -m zipfile -c /tmp/FygoOS-PTBR-v4.zip \
   /opt/fygo-ptbr-proxy/current/pt-BR-corrigido.zip \
   /opt/fygo-ptbr-proxy/current/fygo-pt-br-v2.py \
-  /opt/fygo-ptbr-proxy/current/fygo-proxy-ptbr-v3.py \
+  /opt/fygo-ptbr-proxy/current/fygo-proxy-ptbr-v4.py \
   /etc/systemd/system/fygo-ptbr.service
-sudo python3 -m zipfile -t /tmp/FygoOS-PTBR-v3.zip
+sudo python3 -m zipfile -t /tmp/FygoOS-PTBR-v4.zip
 ```
 
 Guarde uma cópia em outro dispositivo. O diretório /tmp é temporário e pode ser limpo após o reboot.
@@ -395,7 +415,7 @@ A unidade do serviço pode conter IP e conta local; não publique a exportação
 
 A instalação manual dos primeiros testes foi substituída pelo instalador Bash. Para instalar ou atualizar, execute o bloco da seção de [instalação rápida do README](README.md#instalação-rápida) como conta administrativa normal via SSH. Não use `sudo bash`.
 
-O instalador v1.0.2 aceita uma URL Git HTTPS, uma referência (HEAD, branch, tag ou commit), IPv4 privado, portas e conta de serviço. Ele:
+O instalador v1.1.0 aceita uma URL Git HTTPS, uma referência (HEAD, branch, tag ou commit), IPv4 privado, portas e conta de serviço. Ele:
 
 1. Confere dependências e resposta HTTP do servidor original.
 2. Clona o repositório sem checkout para negociar SHA-1 ou SHA-256; resolve a referência solicitada e registra o commit. A validação TLS é preservada.
@@ -405,7 +425,7 @@ O instalador v1.0.2 aceita uma URL Git HTTPS, uma referência (HEAD, branch, tag
 6. Testa a resposta HTTP do proxy, os bundles modificados, o dicionário e o encaminhamento à interface original.
 7. Registra o estado da instalação. Em falha durante a ativação, tenta restaurar a configuração anterior.
 
-O modo `--check-only` executa somente as etapas de obtenção, validação e construção dos recursos, sem instalar o serviço. A correção v1.0.1 negociou automaticamente SHA-256 no NAS real, removendo a necessidade de definir GIT_DEFAULT_HASH. A v1.0.2 mantém essa correção e apara espaços em branco nas bordas das respostas interativas; essa última mudança foi validada em laboratório.
+O modo `--check-only` executa somente as etapas de obtenção, validação e construção dos recursos, sem instalar o serviço. A correção v1.0.1 negociou automaticamente SHA-256 no NAS real, removendo a necessidade de definir GIT_DEFAULT_HASH. A v1.0.2 mantém essa correção e apara espaços em branco nas bordas das respostas interativas; essa mudança foi validada em laboratório. A v1.1.0 acrescenta a validação em memória das categorias, listagem e detalhes da v4.
 
 As traduções, scripts de proxy e hashes dos componentes permanecem iguais às versões testadas. Os modos históricos `--install` e `--restore` do validador Python não são utilizados.
 
@@ -419,7 +439,7 @@ O instalador gera automaticamente a unidade `/etc/systemd/system/fygo-ptbr.servi
 ├── releases/
 │   └── <release>/
 │       ├── fygo-pt-br-v2.py
-│       ├── fygo-proxy-ptbr-v3.py
+│       ├── fygo-proxy-ptbr-v4.py
 │       └── pt-BR-corrigido.zip
 ├── backups/
 │   └── backup.<identificador>/
@@ -462,6 +482,8 @@ No teste real, a instalação foi aprovada, o serviço ficou ativo e habilitado,
 | Negociação SHA-1/SHA-256 (v1.0.1) | Aprovada em laboratório; SHA-256 confirmada no NAS. |
 | Atualização da instalação (v1.0.1) | Aprovada no NAS com URL explícita. |
 | Tratamento de espaços nas respostas (v1.0.2) | Aprovado em laboratório; teste no NAS pendente. |
+| Catálogo oficial v4 em porta separada | Funcionamento confirmado no NAS pelo usuário; testes locais das 14 descrições e lista de 160 apps aprovados. |
+| Instalador integrado v1.1.0 | Pré-validação em laboratório aprovada; atualização no NAS pendente. |
 | Exportação do ZIP funcional | Criado e validado no NAS, com `Done testing`. |
 | Atualização real do FygoOS | Não testada. |
 | Todos os aplicativos, arquivos grandes e todos os fluxos | Não houve bateria de testes completa no ambiente real. |
@@ -570,7 +592,7 @@ Não restaure backups de bundles antigos diretamente na raiz web, especialmente 
 - **Backend preservado.** Todos os dados e operações continuam no sistema original. Não alteramos banco de dados, API de idioma global, mecanismo de autenticação ou monitoramento de integridade do nginx.
 - **Preferência local.** O idioma é um dado do navegador, não uma configuração persistida por conta no FygoOS. O teste de reboot completo no NAS foi aprovado; a persistência depende de conservar o mesmo endereço e os dados do navegador.
 - **Compatibilidade específica.** Bundles minificados e seus hashes são específicos da versão analisada. O proxy bloqueia arquivos incompatíveis; não existe suporte automático a uma build futura.
-- **Cobertura parcial possível.** Foram traduzidos 16 dicionários e os trechos selecionados do frontend. Aplicações externas, outros bundles, mensagens produzidas pelo backend ou o aplicativo móvel podem não usar o locale. A loja de aplicativos ainda mostra textos em inglês; a origem destes textos está em investigação. Nenhum compromisso de tradução integral de todos os recursos foi verificado.
+- **Cobertura parcial possível.** Foram traduzidos 16 dicionários e os trechos selecionados do frontend. Aplicações externas, outros bundles, mensagens produzidas pelo backend ou o aplicativo móvel podem não usar o locale. A v4 trata as categorias, fontes, nomes oficiais selecionados e descrições oficiais conhecidas da loja; descrições da comunidade e banners podem continuar em inglês. Nenhum compromisso de tradução integral de todos os recursos foi verificado.
 - **Qualidade linguística.** A comparação de estrutura e marcadores não prova que todas as frases foram traduzidas corretamente. Deve-se revisar especialmente mensagens que envolvam ações destrutivas, armazenamento, RAID, permissões e validações, confrontando-as com o inglês original.
 - **Desempenho/compatibilidade.** O proxy usa a biblioteca padrão Python e foi testado em cenários isolados, mas não é um servidor web de produção auditado. Uploads grandes, sessões, HTTPS, integração remota, conexões simultâneas e todos os aplicativos exigem ensaios específicos. Preserve o caminho nativo como alternativa.
 - **Portabilidade.** O pacote exportado é completo para o mecanismo de tradução desta build, não um backup integral do NAS. A exportação privada pode conter endereço e usuário de serviço; o instalador público solicita os dados do ambiente de destino.
@@ -585,7 +607,8 @@ As informações deste documento foram extraídas do histórico de testes, dos a
 - `fygo-configuracoes.tar.gz`: bundles de configurações e conta.
 - `pt-BR-corrigido.zip`: dicionários corrigidos e validados.
 - `fygo-pt-br-v2.py`: manifesto completo e funções de validação/patch.
-- `fygo-proxy-ptbr-v3.py`: implementação final funcional, utilizada pelo serviço.
+- `fygo-proxy-ptbr-v3.py`: versão anterior funcional, utilizada durante os testes de instalação.
+- `fygo-proxy-ptbr-v4.py`: nova versão com tradução seletiva das respostas do catálogo.
 - `FygoOS-PTBR-v3.zip`: pacote exportado pelo usuário diretamente do NAS.
 - Logs de SSH e systemd do ambiente de testes: instalação direta restaurada pelo servidor web, inicialização do proxy, serviço v3 ativo, persistência após logout/login e teste de integridade do ZIP.
 

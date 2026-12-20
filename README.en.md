@@ -4,7 +4,13 @@
 
 An independent community project that adds Brazilian Portuguese to the FygoOS web interface through a Python-based reverse proxy. The native web server, firmware, data, and original system files do not need to be modified.
 
-**Translation:** v3.0.0 · **Installer:** v1.0.2 experimental
+**Translation:** v4.0.0-beta.1 · **Installer:** v1.1.0 experimental
+
+## What's new in v4 (pre-release)
+
+In addition to the main interface and 19 localized desktop app identifiers, v4 translates the App Center category and source labels, eight official app display names, and descriptions for all 14 collected official apps. The user confirmed the manual v4 proxy test on a separate port in the experimental environment.
+
+Community application brands and Fygo product names remain unchanged. Community descriptions, promotional banners with embedded text, and other uncovered areas may still appear in English. The previous v3 remains available through repository history and installed releases; this new release is experimental.
 
 ## Quick installation
 
@@ -54,7 +60,7 @@ git clone --depth 1 https://github.com/WesleyBarbosa1991/FygoNas-tradutor.git "$
 bash "$WORK/install.sh" --repo https://github.com/WesleyBarbosa1991/FygoNas-tradutor.git --check-only
 ```
 
-The `--check-only` mode downloads the components into a temporary directory, validates the 16 JSON files, checksums, and two original bundles, and builds the 18 translated resources in memory. It does not start the proxy or modify the existing installation. Review the code before authorizing validation because it executes the Python scripts supplied by the repository.
+The `--check-only` mode downloads the components into a temporary directory, validates the 16 JSON files, checksums, and two original bundles, builds the 18 translated resources in memory, and checks catalog localization using local JSON fixtures. It does not start the proxy or modify the existing installation. Review the code before authorizing validation because it executes the Python scripts supplied by the repository.
 
 ## Update an existing installation
 
@@ -72,11 +78,14 @@ An update of **FygoOS itself** is different from a translator update. A new buil
 | Text entries processed | 6,824 |
 | Entries differing from English | 6,486 |
 | Translated native application identifiers | 19 |
-| HTTP resources modified in memory | 18 (16 JSON + 2 JS bundles) |
+| Static HTTP resources modified in memory | 18 (16 JSON + 2 JS bundles) |
+| Read-only store JSON routes | 3 |
+| Official store app display names translated | 8 |
+| Official app descriptions translated | 14 |
 | Persistent language preference | Browser (same origin) |
 | Automatic startup | systemd service |
 
-The translation covers the resources handled by this version. The app store still displays some English content; text provided by catalogs, external services, the backend, other bundles, or mobile apps may not use PT-BR. Complete coverage of every screen and workflow has not been demonstrated.
+The translation covers the resources handled by this version. In the app store, only recognized presentation fields are changed, and only for GET requests with language=pt-BR. Identifiers, filters, internal tags, versions, dependencies, signatures and other installation metadata remain unchanged. Unknown or changed upstream text stays in English. Not every workflow has been tested.
 
 ## How it works
 
@@ -87,6 +96,7 @@ Browser
    |
    +-- translated port (5680) --> PT-BR proxy
                                  |-- 18 translated resources in memory
+                                 +-- 3 store JSON routes: selective response localization
                                  +-- other requests --> 127.0.0.1:5666
 ```
 
@@ -105,13 +115,16 @@ The detailed discovery process, JavaScript changes, language persistence mechani
 | v1.0.1 update over an existing installation | Passed on the NAS using an explicit URL |
 | v1.0.2: whitespace handling for interactive input | Passed in lab; NAS confirmation pending |
 | FygoOS firmware/build upgrade | Not yet tested |
-| Complete app store catalog translation | Under investigation |
+| v4 on a separate experimental port: App Center | User confirmed functionality on the NAS |
+| Integrated v1.1.0 installer | Lab pre-validation passed; real upgrade pending |
+| Community descriptions and banners | Outside current coverage |
 
 ### Installer changelog
 
 - **v1.0.0:** guided installation, validation, service setup, HTTP checks, and attempted recovery of the previous configuration. Real installation passed with a temporary Git hash workaround.
 - **v1.0.1:** automatic SHA-1/SHA-256 negotiation; setting `GIT_DEFAULT_HASH` is no longer necessary. Validation and update confirmed on the NAS.
 - **v1.0.2:** preventive trimming of whitespace at the edges of interactive inputs, while retaining rejection of credentials, internal spaces, and invalid URLs. Lab validation passed.
+- **v1.1.0:** integration of the v4 proxy and additional validation of the three catalog JSON routes. Integrated installation on the real NAS remains to be confirmed.
 
 ## Troubleshooting and the original interface
 
@@ -139,7 +152,7 @@ Do not use the installer to alter original FygoOS files or bypass compatibility 
 
 ## Roadmap and contributions
 
-- Investigate English descriptions and other text in the app store.
+- Investigate localization of community descriptions, promotional banners, and other remaining app store text.
 - Improve translation quality and coverage of other interface components.
 - Develop tests for new builds and a translation migration workflow.
 - Make the mechanism easier to adapt to additional languages.

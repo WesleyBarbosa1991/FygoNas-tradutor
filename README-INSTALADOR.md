@@ -1,10 +1,23 @@
-# Instalador automático FygoNAS PT-BR — v1.0.2 experimental
+# Instalador automático FygoNAS PT-BR — v1.1.0 experimental
 
-Este pacote complementa o repositório da tradução proxy v3. Não contém o
+Este pacote complementa o repositório da tradução proxy v4 (pré-release 4.0.0-beta.1). Não contém o
 frontend original do FygoOS, dados do NAS, nome de conta particular ou IP do
 ambiente de desenvolvimento.
 
-## Atualização v1.0.2
+## Atualização v1.1.0 — integração do proxy v4
+
+Copie o conteúdo do pacote de atualização v4 para a raiz do repositório existente.
+O pacote atualiza o instalador, o manifesto, os checksums, a unidade de exemplo
+e os READMEs, e adiciona `fygo-proxy-ptbr-v4.py`. Não remova o arquivo v3 do
+repositório ou as releases anteriormente instaladas. A pasta pt-BR e o validador
+continuam iguais.
+
+A pré-validação agora verifica exemplos JSON das três rotas do catálogo em
+memória, sem acessar endpoints autenticados. A v4 foi testada manualmente no
+NAS em uma porta separada; a instalação integrada v1.1.0 foi pré-validada em
+laboratório e deve ser confirmada com `--check-only` e instalação real.
+
+## Histórico da atualização v1.0.2
 
 - As respostas interativas agora removem espaços e caracteres de espaço em
   branco apenas nas extremidades (incluindo tabulação, CR e espaços Unicode).
@@ -16,10 +29,7 @@ ambiente de desenvolvimento.
 
 ## Correção Git da v1.0.1 (incluída na v1.0.2)
 
-Se o repositório já contém a release 3.0.0 da tradução e o instalador v1,
-substitua somente `install.sh`, `release.json` e `README-INSTALADOR.md` pelos
-arquivos do ZIP de atualização v1.0.2. Os demais arquivos, incluindo SHA256SUMS,
-não mudaram. Não é necessário desinstalar o proxy que já funciona.
+Na atualização histórica v1.0.2 para a tradução 3.0.0, apenas os três arquivos do instalador foram substituídos. Para a v4, utilize o pacote de atualização v1.1.0 descrito acima, que inclui o novo manifesto e checksums.
 
 - Corrige o erro `mismatched algorithms: client sha1; server sha256`.
 - Negocia o formato do repositório remoto automaticamente por meio de
@@ -31,15 +41,13 @@ não mudaram. Não é necessário desinstalar o proxy que já funciona.
 Para conferir a versão antes de instalar ou atualizar, execute
 `bash install.sh --check-only` depois de baixar a nova versão do arquivo.
 
-## Preparar o repositório (pacote completo inicial)
+## Estrutura do repositório (após aplicar o pacote de atualização)
 
-Extraia este ZIP e copie seus arquivos **para a raiz do repositório Git**, não
-para uma subpasta e não como um ZIP externo único. Preserve o README.md e a
-licença existentes. O pacote contém:
+A atualização deve ser extraída na raiz do repositório Git, nunca em uma subpasta ou mantida apenas como ZIP. Preserve a licença e os arquivos de tradução existentes. O repositório deve conter:
 
 - `install.sh`: instalador Bash interativo.
 - `fygo-pt-br-v2.py`: validador e gerador do patch em memória.
-- `fygo-proxy-ptbr-v3.py`: versão do proxy com bind padrão em loopback;
+- `fygo-proxy-ptbr-v4.py`: versão do proxy com bind padrão em loopback;
   o Bash passa o IP real do NAS.
 - `pt-BR/`: os 16 JSON corrigidos.
 - `fygo-ptbr.service`: exemplo genérico, **não** instalar manualmente.
@@ -48,10 +56,7 @@ licença existentes. O pacote contém:
   dos 18 componentes e configuração de finais de linha.
 - Este guia.
 
-Substitua as versões particulares dos dois scripts, da pasta pt-BR e da
-unidade do serviço pelas cópias deste pacote. Os hashes de SHA256SUMS foram
-gerados para estes bytes; se alterar as traduções, gere novos hashes somente
-depois de validar o pacote. Não inclua dados pessoais, tokens ou ZIP privado do
+O pacote de atualização preserva o validador e a pasta pt-BR existentes. Os hashes de SHA256SUMS foram gerados para estes componentes; se alterar as traduções, gere novos hashes somente depois de validar o pacote. Não inclua dados pessoais, tokens ou ZIP privado do
 NAS no repositório. Substituir arquivos em um repositório público não remove
 informações que já constam de commits antigos.
 
@@ -143,3 +148,5 @@ modifica os mecanismos de integridade do FygoOS.
 - v1.0.2: oito testes de Git repetidos e aprovados. Entrada interativa com
   espaços, tabulação, CR e NBSP nas bordas aprovada; URLs com credenciais,
   parâmetros ou espaços internos rejeitadas. Resta testar no NAS real.
+
+- v1.1.0: oito pré-validações HTTPS locais dos formatos/ref do Git aprovadas, incluindo a validação do catálogo, entrada interativa e rejeição de referência inválida. O proxy v4 isolado foi confirmado no NAS. A instalação integrada permanece pendente de teste real.

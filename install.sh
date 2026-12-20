@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# FygoNAS PT-BR — instalador interativo v1.0.2-experimental.
+# FygoNAS PT-BR — instalador interativo v1.1.0-experimental.
 # Executar como usuário SSH administrador (sem sudo bash).
 set -Eeuo pipefail
 umask 077
@@ -83,7 +83,7 @@ confirm() {
   [[ $answer == [sS] || $answer == [sS][iI][mM] ]]
 }
 
-say "FygoNAS PT-BR | Instalador v1.0.2-experimental"
+say "FygoNAS PT-BR | Instalador v1.1.0-experimental"
 say "O servidor web original será preservado. Use apenas em uma LAN confiável."
 
 # Ler opções explícitas ou pedir a configuração real, sem fixar IP ou usuário.
@@ -216,7 +216,7 @@ mkdir -m 700 "$stage"
 "$py" -I -B - "$source_dir" "$stage" <<'PY'
 import hashlib, json, pathlib, re, shutil, stat, sys, zipfile
 src,dst=map(pathlib.Path,sys.argv[1:])
-names=("fygo-pt-br-v2.py","fygo-proxy-ptbr-v3.py")
+names=("fygo-pt-br-v2.py","fygo-proxy-ptbr-v4.py")
 expected=set("""apps/account.json
 apps/app-center.json
 apps/assistance.json
@@ -322,7 +322,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import runpy,sys,json
 s=Path(sys.argv[1]); root,bind,port,up=sys.argv[2:]
-m=runpy.run_path(str(s/"fygo-proxy-ptbr-v3.py"))
+m=runpy.run_path(str(s/"fygo-proxy-ptbr-v4.py"))
 a=m["App"](SimpleNamespace(root=root,installer=str(s/"fygo-pt-br-v2.py"),
  locale=str(s/"pt-BR-corrigido.zip"),bind=bind,port=int(port),
  upstream_host="127.0.0.1",upstream_port=int(up),public_host=None,timeout=180))
@@ -333,6 +333,35 @@ if "Português (Brasil)" not in a.static["/assets/MyAccount-rf8AwaEs.js"][0].dec
 assert "app" in json.loads(a.static["/locales/pt-BR/os.json"][0])
 assert a.originals_ok()
 print("OK: construção dos 18 recursos verificada sem alterar o frontend.")
+# Exercita os três pontos do catálogo sem autenticação nem chamadas externas.
+import gzip,copy
+def check_catalog(path,app,payload,expected):
+    wire=gzip.compress(json.dumps(payload,ensure_ascii=False).encode("utf-8"))
+    result=m["catalog_rewrite"]((path,app),wire,"gzip")
+    if result is None or json.loads(result)!=expected:
+        sys.exit("ERRO: tradução do catálogo incompatível.")
+base={"code":0,"msg":"","data":{"tags":[{"key":"Backup Sync","value":"Backup & Sync"}],
+      "sidebars":[{"key":"AI","value":"AI","icon":"https://example.invalid/ai.svg"}],
+      "sources":[{"key":"official","value":"Official"}]}}
+expected=copy.deepcopy(base)
+expected["data"]["tags"][0]["value"]="Backup e sincronização"
+expected["data"]["sidebars"][0]["value"]="IA"
+expected["data"]["sources"][0]["value"]="Oficial"
+check_catalog(m["CATALOG_BASE"],None,base,expected)
+record={"source":"official","appName":"trim.fileversion","name":"File Versioning","tags":["Backup Sync"],"versionID":580}
+listing={"code":0,"msg":"","data":{"list":[record]}}
+expected=copy.deepcopy(listing)
+expected["data"]["list"][0]["name"]="Versionamento de arquivos"
+check_catalog(m["CATALOG_LIST"],None,listing,expected)
+detail={"code":0,"msg":"","data":dict(record,appDetail={"desc":m["CATALOG_DESCRIPTIONS"]["trim.fileversion"][0],"installSize":13166080})}
+expected=copy.deepcopy(detail)
+expected["data"]["name"]="Versionamento de arquivos"
+expected["data"]["appDetail"]["desc"]=m["CATALOG_DESCRIPTIONS"]["trim.fileversion"][1]
+check_catalog(m["CATALOG_DETAIL"],"trim.fileversion",detail,expected)
+assert len(m["CATALOG_DESCRIPTIONS"])==14
+assert m["catalog_target"]("GET",m["CATALOG_LIST"]+"?language=en-US",{}) is None
+assert m["catalog_target"]("POST",m["CATALOG_LIST"]+"?language=pt-BR",{}) is None
+print("OK: categorias, listagem e detalhes PT-BR validados sem alterar identificadores do catálogo.")
 PY
 
 say "Origem: $repo | Commit: $commit"
@@ -361,7 +390,7 @@ say "A instalação criará/atualizará /opt/fygo-ptbr-proxy e fygo-ptbr.service
 say "O serviço próprio anterior, se houver, será preservado para rollback."
 confirm "Instalar e iniciar automaticamente?" || die "Cancelado."
 sudo -v || die "Não foi possível obter autorização administrativa."
-digest=$(cd "$stage" && sha256sum fygo-pt-br-v2.py fygo-proxy-ptbr-v3.py pt-BR-corrigido.zip | sha256sum | awk '{print $1}')
+digest=$(cd "$stage" && sha256sum fygo-pt-br-v2.py fygo-proxy-ptbr-v4.py pt-BR-corrigido.zip | sha256sum | awk '{print $1}')
 release_id="${commit:0:12}-${digest:0:12}"
 
 # Única etapa privilegiada. O código do repositório roda apenas como a conta
@@ -435,7 +464,7 @@ printf 'previous_link=%s\nprevious_enabled=%s\nprevious_active=%s\n' "$old_link"
 say "[4/7] Copiando release para diretório próprio"
 if [[ -e $target || -L $target ]]; then
   safe_dir "$target"
-  for f in fygo-pt-br-v2.py fygo-proxy-ptbr-v3.py pt-BR-corrigido.zip; do
+  for f in fygo-pt-br-v2.py fygo-proxy-ptbr-v4.py pt-BR-corrigido.zip; do
     [[ -f "$target/$f" && ! -L "$target/$f" && $(stat -c %u "$target/$f") == 0 ]] || die "Arquivo de release inválido: $f"
     mode=$(stat -c %a "$target/$f")
     (( (8#$mode & 0022) == 0 )) || die "Arquivo de release gravável por terceiros: $f"
@@ -444,15 +473,15 @@ if [[ -e $target || -L $target ]]; then
 else
   newdir=$(mktemp -d "$releases/.staging.XXXXXXXX")
   chmod 755 "$newdir"
-  for f in fygo-pt-br-v2.py fygo-proxy-ptbr-v3.py pt-BR-corrigido.zip; do
+  for f in fygo-pt-br-v2.py fygo-proxy-ptbr-v4.py pt-BR-corrigido.zip; do
     [[ -f "$stage/$f" && ! -L "$stage/$f" ]] || die "Componente inválido: $f"
     install -m 0644 -o root -g root "$stage/$f" "$newdir/$f"
   done
-  copied=$(cd "$newdir" && sha256sum fygo-pt-br-v2.py fygo-proxy-ptbr-v3.py pt-BR-corrigido.zip | sha256sum | awk '{print $1}')
+  copied=$(cd "$newdir" && sha256sum fygo-pt-br-v2.py fygo-proxy-ptbr-v4.py pt-BR-corrigido.zip | sha256sum | awk '{print $1}')
   [[ $copied == "$digest" ]] || die "Cópia privilegiada diverge do pacote validado."
   mv -- "$newdir" "$target"
 fi
-installed_digest=$(cd "$target" && sha256sum fygo-pt-br-v2.py fygo-proxy-ptbr-v3.py pt-BR-corrigido.zip | sha256sum | awk '{print $1}')
+installed_digest=$(cd "$target" && sha256sum fygo-pt-br-v2.py fygo-proxy-ptbr-v4.py pt-BR-corrigido.zip | sha256sum | awk '{print $1}')
 [[ $installed_digest == "$digest" ]] || die "Release instalada diverge do pacote pré-validado."
 # Revalidar permissões e os recursos sob a conta real antes de parar a anterior.
 runuser -u "$account" -- "$py" -I -B "$target/fygo-pt-br-v2.py" --check "$target/pt-BR-corrigido.zip"
@@ -461,7 +490,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import runpy,sys
 p=Path(sys.argv[1]); bind,port,up=sys.argv[2:]
-m=runpy.run_path(str(p/"fygo-proxy-ptbr-v3.py"))
+m=runpy.run_path(str(p/"fygo-proxy-ptbr-v4.py"))
 a=m["App"](SimpleNamespace(root="/usr/trim/www",installer=str(p/"fygo-pt-br-v2.py"),locale=str(p/"pt-BR-corrigido.zip"),
  bind=bind,port=int(port),upstream_host="127.0.0.1",upstream_port=int(up),public_host=None,timeout=180))
 assert len(a.static)==18 and a.originals_ok()
@@ -526,7 +555,7 @@ After=network-online.target trim_nginx.service
 Type=simple
 User=$account
 WorkingDirectory=$current
-ExecStart=$py $current/fygo-proxy-ptbr-v3.py --root /usr/trim/www --installer $current/fygo-pt-br-v2.py --locale $current/pt-BR-corrigido.zip --bind $bind --port $port --upstream-host 127.0.0.1 --upstream-port $upstream
+ExecStart=$py $current/fygo-proxy-ptbr-v4.py --root /usr/trim/www --installer $current/fygo-pt-br-v2.py --locale $current/pt-BR-corrigido.zip --bind $bind --port $port --upstream-host 127.0.0.1 --upstream-port $upstream
 Restart=on-failure
 RestartSec=5
 

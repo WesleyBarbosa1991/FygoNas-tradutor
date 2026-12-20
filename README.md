@@ -4,7 +4,13 @@
 
 Projeto comunitário independente que disponibiliza o português brasileiro na interface web do FygoOS por meio de um proxy reverso em Python. O servidor web nativo, o firmware, os dados e os arquivos originais do sistema não precisam ser modificados.
 
-**Tradução:** v3.0.0 · **Instalador:** v1.0.2 experimental
+**Tradução:** v4.0.0-beta.1 · **Instalador:** v1.1.0 experimental
+
+## Novidade da v4 (pré-release)
+
+Além da interface principal e dos 19 identificadores de aplicativos da área de trabalho, a nova versão traduz os rótulos das categorias e fontes da Central de Apps, oito nomes de aplicativos oficiais e as descrições dos 14 aplicativos oficiais coletados. O teste manual do proxy v4 em uma porta separada foi confirmado pelo usuário do ambiente experimental.
+
+Os nomes comerciais dos aplicativos da comunidade e do Fygo foram preservados. As descrições da comunidade, banners com textos incorporados e demais áreas não cobertas ainda podem aparecer em inglês. A versão v3 anterior permanece disponível no histórico e nas releases instaladas; a nova instalação continua experimental.
 
 ## Instalação rápida
 
@@ -52,7 +58,7 @@ git clone --depth 1 https://github.com/WesleyBarbosa1991/FygoNas-tradutor.git "$
 bash "$WORK/install.sh" --repo https://github.com/WesleyBarbosa1991/FygoNas-tradutor.git --check-only
 ```
 
-O modo `--check-only` clona os componentes em uma pasta temporária, valida os 16 JSON, os checksums, os dois bundles originais e constrói os 18 recursos traduzidos em memória. Ele não inicia o proxy nem altera a instalação vigente. Revise o código antes de autorizar a validação, pois ela executa os scripts Python fornecidos pelo repositório.
+O modo `--check-only` clona os componentes em uma pasta temporária, valida os 16 JSON, os checksums, os dois bundles originais constrói os 18 recursos traduzidos em memória e verifica a tradução do catálogo por meio de exemplos JSON locais. Ele não inicia o proxy nem altera a instalação vigente. Revise o código antes de autorizar a validação, pois ela executa os scripts Python fornecidos pelo repositório.
 
 ## Atualizar uma instalação existente
 
@@ -70,11 +76,14 @@ Uma atualização **do próprio FygoOS** é diferente de uma atualização do tr
 | Entradas de texto processadas | 6.824 |
 | Entradas diferentes do inglês | 6.486 |
 | Identificadores de aplicativos nativos traduzidos | 19 |
-| Recursos HTTP modificados em memória | 18 (16 JSON + 2 bundles JS) |
+| Recursos HTTP estáticos modificados em memória | 18 (16 JSON + 2 bundles JS) |
+| Rotas JSON de leitura da loja | 3 |
+| Nomes oficiais traduzidos na loja | 8 |
+| Descrições oficiais traduzidas na loja | 14 |
 | Persistência do idioma | Navegador (mesma origem) |
 | Inicialização automática | Serviço systemd |
 
-A tradução cobre os recursos tratados pela versão atual. A loja de aplicativos ainda apresenta conteúdo em inglês; textos vindos de catálogos, serviços externos, backend, outros bundles ou aplicativos móveis podem não utilizar o PT-BR. A cobertura de toda a interface e de todos os fluxos não foi demonstrada.
+A tradução cobre os recursos tratados pela versão atual. Na loja, somente campos de apresentação conhecidos são alterados, e apenas em requisições GET com language=pt-BR. Identificadores, filtros, tags internas, versões, dependências, assinaturas e demais dados de instalação são preservados. Textos não reconhecidos ou alterados na origem permanecem em inglês. Não houve teste de todos os fluxos.
 
 ## Como funciona
 
@@ -85,6 +94,7 @@ Navegador
    |
    +-- porta traduzida (5680) --> proxy PT-BR
                                   |-- 18 recursos traduzidos em memória
+                                  +-- 3 rotas JSON da loja: tradução seletiva das respostas
                                   +-- demais requisições --> 127.0.0.1:5666
 ```
 
@@ -103,13 +113,16 @@ A documentação detalhada sobre a descoberta dos dicionários, as adaptações 
 | Atualização sobre instalação existente v1.0.1 | Aprovada no NAS com URL explícita |
 | v1.0.2: tratamento de espaços nas respostas interativas | Aprovado em laboratório; confirmação no NAS pendente |
 | Atualização do firmware/FygoOS para nova build | Ainda não testada |
-| Tradução integral do catálogo de aplicativos | Em investigação |
+| v4 em porta experimental: Central de Apps | Funcionamento confirmado no NAS pelo usuário |
+| Instalador integrado v1.1.0 | Pré-validação aprovada em laboratório; atualização real pendente |
+| Descrições da comunidade e banners | Fora da cobertura atual |
 
 ### Histórico do instalador
 
 - **v1.0.0:** instalação guiada, validação, serviço, checagem HTTP e tentativa de recuperação da configuração anterior. Instalação real aprovada com um ajuste temporário do hash do Git.
 - **v1.0.1:** negociação automática do formato SHA-1/SHA-256; não precisa mais definir `GIT_DEFAULT_HASH`. Verificação e atualização confirmadas no NAS.
 - **v1.0.2:** remoção preventiva de espaços em branco nas extremidades das respostas interativas, mantendo a rejeição de credenciais, espaços internos e URLs inválidas. Validação em laboratório aprovada.
+- **v1.1.0:** integração do proxy v4 e validação adicional dos três endpoints JSON do catálogo. A execução da instalação integrada no NAS ainda precisa ser confirmada.
 
 ## Diagnóstico e acesso original
 
@@ -137,7 +150,7 @@ O instalador não deve ser usado para modificar os arquivos originais do FygoOS 
 
 ## Próximas etapas e contribuições
 
-- Investigar as descrições e outros textos em inglês na loja de aplicativos.
+- Investigar traduções das descrições da comunidade, dos banners e de outros textos remanescentes da loja.
 - Melhorar a revisão linguística e a cobertura de outros componentes da interface.
 - Preparar testes para novas builds e um processo de migração de traduções.
 - Facilitar a adaptação do mecanismo para outros idiomas.

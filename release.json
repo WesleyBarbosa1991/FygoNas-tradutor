@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "fygonas-tradutor",
-  "translation_version": "3.0.0",
-  "installer_version": "1.0.2-experimental",
+  "translation_version": "4.0.0-beta.1",
+  "installer_version": "1.1.0-experimental",
   "locale": "pt-BR",
   "components": {
     "validator": "fygo-pt-br-v2.py",
-    "proxy": "fygo-proxy-ptbr-v3.py",
+    "proxy": "fygo-proxy-ptbr-v4.py",
     "translations": "pt-BR/"
   },
   "supported_frontend": {

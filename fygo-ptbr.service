@@ -9,7 +9,7 @@ After=network-online.target trim_nginx.service
 Type=simple
 User=USUARIO_DO_SERVICO
 WorkingDirectory=/opt/fygo-ptbr-proxy/current
-ExecStart=/usr/bin/python3 /opt/fygo-ptbr-proxy/current/fygo-proxy-ptbr-v3.py --bind IP_DO_NAS --port 5680 --upstream-port 5666
+ExecStart=/usr/bin/python3 /opt/fygo-ptbr-proxy/current/fygo-proxy-ptbr-v4.py --bind IP_DO_NAS --port 5680 --upstream-port 5666
 Restart=on-failure
 RestartSec=5
 
