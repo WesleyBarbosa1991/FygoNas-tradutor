@@ -1,0 +1,72 @@
+{
+  "web": {
+    "license": {
+      "international": {
+        "alwaysEnabled": "Sempre habilitado",
+        "cardActions": {
+          "free": "Grátis",
+          "renew": "Renovar o Plano",
+          "upgrade": "Plano de atualização",
+          "viewFeatures": "Ver as Características"
+        },
+        "cardBenefits": {
+          "ai": "Busca visual de IA local",
+          "branding": "Marca personalizada",
+          "commentExports": "Comente anexos e exportações",
+          "commentVisibility": "Comente os controles de visibilidade",
+          "comments": "Texto, Desenho e Comentários Ancorados",
+          "enterpriseUsers": "Planos para <tiers>{small}, {medium}, {large}</tiers>, ou <action> mais usuários </action>",
+          "limits": "2 Coleções / 2 Compartilhar Links",
+          "metadata": "Marcas, classificações e status personalizado",
+          "preview": "Pré-visualização de vários formatos e gerenciamento de arquivos",
+          "sharing": "Permissões avançadas de compartilhamento",
+          "storage": "Armazenamento baseado na capacidade do NAS",
+          "support": "Bilhetes de apoio",
+          "unlimited": "Projetos ilimitados, Coleções e links de compartilhamento",
+          "users": "Até os usuários do {limit}",
+          "usersAndProjects": "Usuário {users} / projeto {projects}",
+          "versionComparison": "Comparação de versões",
+          "visibleWatermark": "Marca d'água visível"
+        },
+        "community": "Comunidade & Fórum",
+        "customFields": "Campos personalizados",
+        "editionTitle": "{productName} {plan}",
+        "limitsDescription": "Este plano suporta até usuários {users}, e o limite do projeto é {projects}.",
+        "limitsTitle": "Usuário e Limites do Projeto",
+        "plans": {
+          "enterprise": {
+            "description": "Para empresas que gerenciam recursos de mídia em equipes com marca personalizada e proteção de conteúdo aprimorada.",
+            "intro": "Tudo na Equipe, mais",
+            "name": "Enterprise"
+          },
+          "free": {
+            "description": "Para criadores individuais organizando, pré-visualizando e compartilhando mídia em seu próprio NAS.",
+            "intro": "Incluindo o pessoal",
+            "name": "Pessoal"
+          },
+          "team": {
+            "description": "Para pequenas equipes criativas gerenciando, revisando e entregando mídia juntos.",
+            "intro": "Tudo em Personal, mais",
+            "name": "Equipe"
+          },
+          "trial": {
+            "name": "Julgamento da Enterprise"
+          }
+        },
+        "prioritySupportDescription": "Para perguntas ou comentários, envie um bilhete para o {brandName}.",
+        "projects": "Projetos: {limit}",
+        "supportDescription": "Para ajuda ou feedback, envie um ticket de suporte para o {brandName}.",
+        "trialHighlight": "30 dias de julgamento da Enterprise",
+        "trialNotice": "Depois de instalar o {productName}, você pode reivindicar um julgamento de 30 dias de recursos da Enterprise.",
+        "users": "Usuários: {limit}"
+      }
+    },
+    "sidebar": {
+      "about": {
+        "links": {
+          "reddit": "Reddit"
+        }
+      }
+    }
+  }
+}

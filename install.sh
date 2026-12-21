@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# FygoNAS PT-BR — instalador interativo v1.1.0-experimental.
+# FygoNAS PT-BR — instalador interativo v1.2.0-experimental.
 # Executar como usuário SSH administrador (sem sudo bash).
 set -Eeuo pipefail
 umask 077
@@ -83,7 +83,7 @@ confirm() {
   [[ $answer == [sS] || $answer == [sS][iI][mM] ]]
 }
 
-say "FygoNAS PT-BR | Instalador v1.1.0-experimental"
+say "FygoNAS PT-BR | Instalador v1.2.0-experimental"
 say "O servidor web original será preservado. Use apenas em uma LAN confiável."
 
 # Ler opções explícitas ou pedir a configuração real, sem fixar IP ou usuário.
@@ -216,7 +216,7 @@ mkdir -m 700 "$stage"
 "$py" -I -B - "$source_dir" "$stage" <<'PY'
 import hashlib, json, pathlib, re, shutil, stat, sys, zipfile
 src,dst=map(pathlib.Path,sys.argv[1:])
-names=("fygo-pt-br-v2.py","fygo-proxy-ptbr-v4.py")
+names=["fygo-pt-br-v2.py","fygo-proxy-ptbr-v4.py"]
 expected=set("""apps/account.json
 apps/app-center.json
 apps/assistance.json
@@ -245,18 +245,41 @@ def file(rel,max_size=20*1024*1024):
     return p
 for n in names: file(n)
 manifest=src/"release.json"
+components={}
 if manifest.exists() or manifest.is_symlink():
     info=json.loads(file("release.json",1024*1024).read_text(encoding="utf-8"))
     if info.get("schema_version")!=1 or info.get("locale")!="pt-BR":
         fail("manifesto da release incompatível")
     if info.get("components",{}).get("validator")!=names[0] or info.get("components",{}).get("proxy")!=names[1]:
         fail("componentes declarados incompatíveis")
+    components=info.get("components",{})
     version=info.get("translation_version","")
     if not isinstance(version,str) or not re.fullmatch(r"[A-Za-z0-9._-]{1,80}",version):
         fail("versão declarada inválida")
     print("Release declarada:",version)
+extra_expected={"trim.media/media.json","trim.media/international.json","trim.photos/photos.json",
+                "trim.seek/app-web.json","trim.seek/app-web-international.json","trim.seek/app-web-mainland.json"}
+extra_module=src/"fygo-extra-apps.py"
+extra_folder=src/"app-locales"
+extra_enabled=bool(components.get("extra_apps") or components.get("extra_locales") or
+                   extra_module.exists() or extra_module.is_symlink() or extra_folder.exists() or extra_folder.is_symlink())
+extra_data={}
+if extra_enabled:
+    if components and (components.get("extra_apps")!="fygo-extra-apps.py" or components.get("extra_locales")!="app-locales/"):
+        fail("componentes de aplicativos declarados incompatíveis")
+    file("fygo-extra-apps.py")
+    names.append("fygo-extra-apps.py")
+    if not extra_folder.is_dir() or extra_folder.is_symlink(): fail("pasta app-locales inválida")
+    actual=set()
+    for p in extra_folder.rglob("*"):
+        if p.is_symlink(): fail("link simbólico na tradução de aplicativos")
+        if p.is_file() and p.suffix==".json": actual.add(p.relative_to(extra_folder).as_posix())
+    if actual!=extra_expected: fail("estrutura de aplicativos diferente dos seis JSON esperados")
+    for rel in sorted(extra_expected):
+        extra_data[rel]=file("app-locales/"+rel,5*1024*1024).read_bytes()
 folder=src/"pt-BR"; archive=src/"pt-BR-corrigido.zip"
 required=set(names)
+required.update("app-locales/"+rel for rel in extra_data)
 data={}
 if folder.exists() or folder.is_symlink():
     if not folder.is_dir() or folder.is_symlink(): fail("pasta pt-BR inválida")
@@ -312,6 +335,17 @@ with zipfile.ZipFile(dst/"pt-BR-corrigido.zip","w",compression=zipfile.ZIP_DEFLA
 with zipfile.ZipFile(dst/"pt-BR-corrigido.zip") as z:
     if z.testzip() is not None: fail("ZIP gerado incompatível")
 print("OK: 16 JSON em pt-BR-corrigido.zip.")
+if extra_enabled:
+    with zipfile.ZipFile(dst/"apps-ptbr.zip","w",compression=zipfile.ZIP_DEFLATED) as z:
+        for rel,raw in sorted(extra_data.items()):
+            json.loads(raw.decode("utf-8-sig"))
+            info=zipfile.ZipInfo(rel)
+            info.compress_type=zipfile.ZIP_DEFLATED
+            info.external_attr=0o644<<16
+            z.writestr(info,raw)
+    with zipfile.ZipFile(dst/"apps-ptbr.zip") as z:
+        if z.testzip() is not None: fail("ZIP de aplicativos incompatível")
+    print("OK: seis JSON de Fygo TV, Fotos e Fygo Seek em apps-ptbr.zip.")
 PY
 
 say "[3/7] Validando a build original e os patches adicionais"
@@ -333,6 +367,12 @@ if "Português (Brasil)" not in a.static["/assets/MyAccount-rf8AwaEs.js"][0].dec
 assert "app" in json.loads(a.static["/locales/pt-BR/os.json"][0])
 assert a.originals_ok()
 print("OK: construção dos 18 recursos verificada sem alterar o frontend.")
+if getattr(a,"docker_static",None):
+    assert len(a.docker_static)==2 and a.docker_ok()
+    print("OK: Docker compatível, 640 textos validados.")
+if getattr(a,"extra_apps",None):
+    for label,status in a.extra_apps.status().items():
+        print("Aplicativo opcional:",label,"-", "compatível" if status["active"] else "ausente ou build diferente")
 # Exercita os três pontos do catálogo sem autenticação nem chamadas externas.
 import gzip,copy
 def check_catalog(path,app,payload,expected):
@@ -390,7 +430,12 @@ say "A instalação criará/atualizará /opt/fygo-ptbr-proxy e fygo-ptbr.service
 say "O serviço próprio anterior, se houver, será preservado para rollback."
 confirm "Instalar e iniciar automaticamente?" || die "Cancelado."
 sudo -v || die "Não foi possível obter autorização administrativa."
-digest=$(cd "$stage" && sha256sum fygo-pt-br-v2.py fygo-proxy-ptbr-v4.py pt-BR-corrigido.zip | sha256sum | awk '{print $1}')
+components=(fygo-pt-br-v2.py fygo-proxy-ptbr-v4.py pt-BR-corrigido.zip)
+if [[ -f $stage/fygo-extra-apps.py || -f $stage/apps-ptbr.zip ]]; then
+  [[ -f $stage/fygo-extra-apps.py && -f $stage/apps-ptbr.zip ]] || die "Pacote de aplicativos incompleto."
+  components+=(fygo-extra-apps.py apps-ptbr.zip)
+fi
+digest=$(cd "$stage" && sha256sum "${components[@]}" | sha256sum | awk '{print $1}')
 release_id="${commit:0:12}-${digest:0:12}"
 
 # Única etapa privilegiada. O código do repositório roda apenas como a conta
@@ -410,6 +455,11 @@ target=$releases/$release_id
 py=/usr/bin/python3
 die() { printf 'ERRO: %s\n' "$*" >&2; exit 1; }
 say() { printf '%s\n' "$*"; }
+components=(fygo-pt-br-v2.py fygo-proxy-ptbr-v4.py pt-BR-corrigido.zip)
+if [[ -f $stage/fygo-extra-apps.py || -f $stage/apps-ptbr.zip ]]; then
+  [[ -f $stage/fygo-extra-apps.py && -f $stage/apps-ptbr.zip ]] || die "Pacote de aplicativos incompleto."
+  components+=(fygo-extra-apps.py apps-ptbr.zip)
+fi
 [[ $release_id =~ ^[0-9a-f]{12}-[0-9a-f]{12}$ && $digest =~ ^[0-9a-f]{64}$ ]] || die "Identificação inválida da release."
 [[ $account =~ ^[a-zA-Z_][a-zA-Z0-9_.-]*$ && $(id -u "$account") != 0 ]] || die "Conta inválida."
 [[ $bind =~ ^[0-9.]+$ && $port =~ ^[0-9]+$ && $upstream =~ ^[0-9]+$ ]] || die "Configuração de rede inválida."
@@ -464,7 +514,7 @@ printf 'previous_link=%s\nprevious_enabled=%s\nprevious_active=%s\n' "$old_link"
 say "[4/7] Copiando release para diretório próprio"
 if [[ -e $target || -L $target ]]; then
   safe_dir "$target"
-  for f in fygo-pt-br-v2.py fygo-proxy-ptbr-v4.py pt-BR-corrigido.zip; do
+  for f in "${components[@]}"; do
     [[ -f "$target/$f" && ! -L "$target/$f" && $(stat -c %u "$target/$f") == 0 ]] || die "Arquivo de release inválido: $f"
     mode=$(stat -c %a "$target/$f")
     (( (8#$mode & 0022) == 0 )) || die "Arquivo de release gravável por terceiros: $f"
@@ -473,15 +523,15 @@ if [[ -e $target || -L $target ]]; then
 else
   newdir=$(mktemp -d "$releases/.staging.XXXXXXXX")
   chmod 755 "$newdir"
-  for f in fygo-pt-br-v2.py fygo-proxy-ptbr-v4.py pt-BR-corrigido.zip; do
+  for f in "${components[@]}"; do
     [[ -f "$stage/$f" && ! -L "$stage/$f" ]] || die "Componente inválido: $f"
     install -m 0644 -o root -g root "$stage/$f" "$newdir/$f"
   done
-  copied=$(cd "$newdir" && sha256sum fygo-pt-br-v2.py fygo-proxy-ptbr-v4.py pt-BR-corrigido.zip | sha256sum | awk '{print $1}')
+  copied=$(cd "$newdir" && sha256sum "${components[@]}" | sha256sum | awk '{print $1}')
   [[ $copied == "$digest" ]] || die "Cópia privilegiada diverge do pacote validado."
   mv -- "$newdir" "$target"
 fi
-installed_digest=$(cd "$target" && sha256sum fygo-pt-br-v2.py fygo-proxy-ptbr-v4.py pt-BR-corrigido.zip | sha256sum | awk '{print $1}')
+installed_digest=$(cd "$target" && sha256sum "${components[@]}" | sha256sum | awk '{print $1}')
 [[ $installed_digest == "$digest" ]] || die "Release instalada diverge do pacote pré-validado."
 # Revalidar permissões e os recursos sob a conta real antes de parar a anterior.
 runuser -u "$account" -- "$py" -I -B "$target/fygo-pt-br-v2.py" --check "$target/pt-BR-corrigido.zip"
@@ -569,8 +619,9 @@ systemctl enable "$service"
 systemctl restart "$service"
 
 say "[6/7] Verificando processo e recursos HTTP"
-"$py" -I -B - "$bind" "$port" <<'PY'
+"$py" -I -B - "$bind" "$port" "$target" <<'PY'
 import http.client,json,time,sys
+from pathlib import Path
 ip,port=sys.argv[1],int(sys.argv[2])
 def get(path,limit=8*1024*1024):
     c=http.client.HTTPConnection(ip,port,timeout=4)
@@ -599,6 +650,20 @@ assert st==200 and "app" in json.loads(b)
 st,_=get("/")
 if not (200<=st<400 or st in (401,403)): sys.exit("ERRO: encaminhamento ao frontend original HTTP "+str(st))
 print("OK: health, bundles PT-BR, dicionário e encaminhamento HTTP.")
+if (Path(sys.argv[3])/"apps-ptbr.zip").is_file():
+    st,b=get("/__fygo_ptbr_apps")
+    assert st==200
+    applications=json.loads(b)
+    for label,info in applications.items():
+        if not info["active"]:
+            print("Aplicativo opcional não ativado:",label)
+            continue
+        for route in info["resources"]:
+            st,body=get(route)
+            assert st==200
+            if route.endswith(".json"): assert isinstance(json.loads(body),dict)
+            else: assert b"pt-BR" in body
+        print("OK:",label,"-",info["strings"],"textos.")
 PY
 systemctl is-active --quiet "$service" || die "Serviço não está ativo."
 [[ $(systemctl is-enabled "$service") == enabled ]] || die "Serviço não está habilitado."

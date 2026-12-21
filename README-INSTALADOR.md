@@ -1,10 +1,16 @@
-# Instalador automático FygoNAS PT-BR — v1.1.0 experimental
+# Instalador automático FygoNAS PT-BR — v1.2.0 experimental
 
-Este pacote complementa o repositório da tradução proxy v4 (pré-release 4.0.0-beta.2). Não contém o
+Este pacote complementa o repositório da tradução proxy v4 (pré-release 4.0.0-beta.3). Não contém o
 frontend original do FygoOS, dados do NAS, nome de conta particular ou IP do
 ambiente de desenvolvimento.
 
-## Correção da publicação Beta 2
+## Atualização Beta 3
+
+Extraia o pacote na raiz do repositório existente, substituindo os arquivos correspondentes e mantendo a estrutura `pt-BR/` e `app-locales/`. O instalador valida os checksums e empacota as traduções dos aplicativos opcionais em `apps-ptbr.zip`. As builds incompatíveis são ignoradas individualmente e a tradução principal permanece disponível.
+
+Após revisar e fazer commit de todos os arquivos, crie a tag `v4.0.0-beta.3` apontando para esse commit. Para testar em outro NAS, execute primeiro o instalador com `--check-only`, usando a nova tag quando publicada. Depois da aprovação, execute a instalação normalmente e confira `http://IP_DO_NAS:5680/__fygo_ptbr_apps`.
+
+## Histórico da publicação Beta 2
 
 A tag beta.1 apontava para o código v3. A Beta 2 atualiza somente os metadados e os documentos; não altera os componentes que já funcionam no NAS. Para atualizar um repositório que já contém o proxy v4, copie os cinco arquivos deste pacote para a raiz da branch principal, faça o commit e só então crie a tag `v4.0.0-beta.2` sobre esse commit. Preserve a licença existente. O ZIP de código-fonte gerado pelo GitHub para a nova tag incluirá os componentes completos do repositório.
 

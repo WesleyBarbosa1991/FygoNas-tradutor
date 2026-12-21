@@ -1,0 +1,30 @@
+{
+  "brand": {
+    "media": "Fygo TV",
+    "name": "Fygo"
+  },
+  "legal": {
+    "copyright": "Copyright © AXISSTORE TECHNOLOGY PTE, LTD."
+  },
+  "product": {
+    "aboutMedia": {
+      "appStore": {
+        "desc": "Baixe na",
+        "title": "App Store"
+      },
+      "appleTvUsage": "Uso da Apple TV",
+      "downloadTv": "Baixe o aplicativo de TV",
+      "forumFeedback": "Relate uma questão no fórum",
+      "googlePlay": {
+        "desc": "DISPONÍVEL NO",
+        "title": "Google Play"
+      },
+      "joinGroup": "Junte-se ao Grupo Oficial",
+      "mobileAppTitle": "Aplicativo móvel",
+      "title": "Sobre o Fygo TV",
+      "tvAppTitle": "Aplicativo de TV",
+      "versionInfo": "Versão de serviço {mediasrvVersion}"
+    },
+    "appName": "Aplicativo Fygo TV"
+  }
+}

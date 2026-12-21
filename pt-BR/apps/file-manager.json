@@ -13,17 +13,17 @@
   "action": {
     "addShortcutToDesktop": "Adicionar atalho ao ambiente de trabalho",
     "cancelFavorite": "Remover dos favoritos",
-    "completelyDelete": "Eliminar permanentemente",
+    "completelyDelete": "Excluir permanentemente",
     "compress": "Comprimir",
     "copy": "Copiar",
     "copyTo": "Copiar para",
     "copyToAndMoveTo": "Copiar para / Mover para",
     "cut": "Cortar",
-    "delete": "Eliminar",
+    "delete": "Excluir",
     "diskInfo": "Informações da unidade",
-    "download": "Transferir",
+    "download": "Baixar",
     "dragToLocal": "Arrastar para o computador",
-    "empty": "Esvaziar reciclagem",
+    "empty": "Esvaziar lixeira",
     "emptyRecentRecord": "Limpar todos os registos de acesso",
     "extract": "Extrair",
     "favorite": "Adicionar aos favoritos",
@@ -42,7 +42,7 @@
     "newFolder": "Nova pasta",
     "newWindow": "Abrir numa nova janela",
     "open": "Abrir",
-    "openFolder": "Abrir localização do ficheiro",
+    "openFolder": "Abrir local do arquivo",
     "openLocalFile": "Abrir com uma aplicação local",
     "openWith": "Abrir com",
     "openWithApp": "Abrir com {appName}",
@@ -54,16 +54,16 @@
     "remoteEdit": "Alterar definições de ligação",
     "remoteRemove": "Remover montagem remota",
     "removeRecentRecord": "Remover dos recentes",
-    "rename": "Mudar nome",
+    "rename": "Renomear",
     "restore": "Restaurar",
     "searchAppForExt": "Procurar aplicação",
     "share": "Partilhar neste dispositivo",
     "shareLink": "Partilhar através de ligação",
     "shareSettings": "Definições de partilha",
     "storageInfo": "Detalhes do volume",
-    "teamSettings": "Definições",
+    "teamSettings": "Configurações",
     "teamSettingsPerm": "Permissões",
-    "trash": "Reciclagem",
+    "trash": "Lixeira",
     "umount": "Ejetar",
     "upload": "Carregar",
     "uploadFile": "Carregar ficheiro",
@@ -71,8 +71,8 @@
     "viewHistory": "Ver histórico de versões"
   },
   "admin": {
-    "adminView": "Vista de administrador",
-    "setting": "Definição"
+    "adminView": "Visão do administrador",
+    "setting": "Configuração"
   },
   "appShareFiles": {
     "searchPlaceholder": "nome da pasta"
@@ -80,8 +80,8 @@
   "bin": {
     "details": {
       "bytes": "{count, number, #,##0} bytes",
-      "calculatingSimple": "A calcular",
-      "fileCount": "{fileCount, plural, =0 {sem ficheiros, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}} =1 {1 ficheiro, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}} other {# ficheiros, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}}}"
+      "calculatingSimple": "Calculando",
+      "fileCount": "{fileCount, plural, =0 {sem arquivos, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}} =1 {1 arquivo, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}} other {# arquivos, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}}}"
     },
     "info": "Detalhes",
     "owner": "Proprietário",
@@ -90,11 +90,11 @@
     "totalContains": "Contém"
   },
   "common": {
-    "fileOrFolderNotExist": "O ficheiro ou pasta não existe",
+    "fileOrFolderNotExist": "O arquivo ou a pasta não existe",
     "insufficientPermission": "Permissões insuficientes",
-    "loadingFiles": "A carregar",
-    "noData": "Nada aqui",
-    "noSearchResult": "Nenhum ficheiro encontrado",
+    "loadingFiles": "Carregando",
+    "noData": "Nenhum item",
+    "noSearchResult": "Nenhum arquivo encontrado",
     "search": "Pesquisar"
   },
   "components": {
@@ -106,21 +106,21 @@
     },
     "footer": {
       "item": "{count, plural, one {item} other {itens}}",
-      "selectedTotalText": "{count} selecionado(s) ({totalText})",
-      "sharedToDeviceAccount": "Partilhado no dispositivo",
+      "selectedTotalText": "Selecionados: {count} ({totalText})",
+      "sharedToDeviceAccount": "Compartilhado no dispositivo",
       "totalText": "{total, plural, =0 {sem itens} one {1 item} other {# itens}}"
     },
     "header": {
       "clearHistory": "Limpar",
-      "deleteHistory": "Eliminar registo",
+      "deleteHistory": "Excluir registro",
       "navigation": "Navegação",
       "placeholder": "Pesquisar",
       "searchHistory": "Histórico de pesquisa",
       "searchIn": "Pesquisar em \"<Destination>{path}</Destination>\""
     },
     "pathInput": {
-      "cannotAccessPath": "Não é possível aceder a este caminho de ficheiro",
-      "pathNotExist": "O caminho do ficheiro não existe"
+      "cannotAccessPath": "Não é possível acessar este caminho de arquivo",
+      "pathNotExist": "O caminho do arquivo não existe"
     },
     "selectAll": "Selecionar tudo"
   },
@@ -172,7 +172,7 @@
   "field": {
     "btim": "Data de criação",
     "datetime": "Data de acesso",
-    "linkName": "Nome da partilha",
+    "linkName": "Nome do compartilhamento",
     "location": "Localização",
     "moreFields": "Mais campos",
     "mtim": "Data de modificação",
@@ -180,19 +180,19 @@
     "oriName": "Nome",
     "oriPath": "Localização original",
     "owner": "Proprietário",
-    "path": "Caminho do ficheiro",
+    "path": "Caminho do arquivo",
     "pathName": "Pasta original",
-    "rmTime": "Data de eliminação",
+    "rmTime": "Data de exclusão",
     "size": "Tamanho",
     "type": "Tipo",
     "username": "Proprietário",
     "v": "Localização"
   },
   "fileDetails": {
-    "allTypes": "Todos ",
+    "allTypes": "Todos os tipos ",
     "bytes": "{count, plural, =0 {0 bytes} one {1 byte} other {{count, number, #,##0} bytes}}",
-    "calculatingCount": "A calcular contagem...",
-    "calculatingSize": "A calcular tamanho...",
+    "calculatingCount": "Calculando quantidade...",
+    "calculatingSize": "Calculando tamanho...",
     "copyOriginalPath": "Copiar caminho original",
     "copyOriginalPathSuccess": "Copiado",
     "createTime": "Data de criação",
@@ -247,16 +247,16 @@
       "title": "Informações EXIF",
       "unknown": "Desconhecido"
     },
-    "fileCountCalculationFailed": "Falha ao calcular o número de ficheiros",
-    "fileSizeCalculationFailed": "Falha ao calcular o tamanho dos ficheiros",
-    "fileType": "Ficheiro {ext} (.{extension})",
-    "files": "{count, plural, =0 {sem ficheiros, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}} =1 {1 ficheiro, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}} other {# ficheiros, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}}}",
+    "fileCountCalculationFailed": "Falha ao calcular a quantidade de arquivos",
+    "fileSizeCalculationFailed": "Falha ao calcular o tamanho dos arquivos",
+    "fileType": "Arquivo {ext} (.{extension})",
+    "files": "{count, plural, =0 {sem arquivos, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}} =1 {1 arquivo, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}} other {# arquivos, {folderCount, plural, =0 {sem pastas} =1 {1 pasta} other {# pastas}}}}",
     "filmingLocation": "Local de gravação",
     "filmingTime": "Data/hora de captura",
     "folder": "Pasta",
     "folderContains": "Contém",
     "general": "Geral",
-    "gettingInfo": "A obter informações...",
+    "gettingInfo": "Obtendo informações...",
     "modifyTime": "Data de modificação",
     "moreInfo": "Mais informações",
     "multipleTypes": "Vários tipos",
@@ -265,12 +265,12 @@
     "permission": "Permissão",
     "position": "Localização",
     "queryDetailsFailed": "Falha ao consultar detalhes",
-    "queryingFileInfo": "A consultar informações do ficheiro...",
+    "queryingFileInfo": "Consultando informações do arquivo...",
     "resolution": "Resolução",
     "size": "Tamanho",
-    "spaceUsed": "Armazenamento utilizado",
-    "teamSpace": "Pasta de equipa",
-    "totalContains": "Total contém",
+    "spaceUsed": "Espaço utilizado",
+    "teamSpace": "Pasta de equipe",
+    "totalContains": "Conteúdo total",
     "type": "Tipo",
     "unknown": "Desconhecido",
     "videoInfo": "Informações de vídeo",
@@ -351,30 +351,30 @@
     },
     "delete": {
       "cancel": "Cancelar",
-      "cannotDelete": "Não é possível eliminar",
-      "completelyDelete": "Eliminar permanentemente",
-      "confirmPassword": "Introduza a <strong>palavra-passe de administrador</strong> para confirmar a operação",
-      "confirmPasswordError": "Falha na verificação da palavra-passe",
-      "delete": "Eliminar",
-      "deleteDescription": "Eliminar {description}",
-      "deleteFailed": "Falha ao eliminar",
-      "deleteSuccess": "Eliminado",
-      "directlyDeleteTip": "Tem a certeza de que pretende eliminar permanentemente? Não será possível recuperar após a eliminação.",
-      "mountDirError": "A pasta selecionada contém os seguintes diretórios de montagem e não pode ser movida ou eliminada.\n",
-      "moveToRecycleBin": "Mover para a reciclagem",
-      "recycleTip": "Tem a certeza de que pretende eliminar os ficheiros selecionados? Poderão ser recuperados a partir da reciclagem após a eliminação.",
-      "remoteFilesTip": "Tem a certeza de que pretende eliminar os ficheiros selecionados? A possibilidade de recuperação depende de o dispositivo ligado ou serviço na nuvem disponibilizar uma funcionalidade de reciclagem.",
-      "teamSpaceRecycleAdminTip": "Tem a certeza de que pretende eliminar os ficheiros selecionados? Poderão ser recuperados da reciclagem pelo administrador após a eliminação.",
-      "teamSpaceRecycleTip": "Tem a certeza de que pretende eliminar os ficheiros selecionados? Após a eliminação, todos os membros desta pasta de equipa poderão vê-los e geri-los na reciclagem.",
-      "teamSpaceTip": "Tem a certeza de que pretende eliminar permanentemente a pasta de equipa selecionada? Todos os ficheiros nela contidos serão eliminados e não poderão ser recuperados."
+      "cannotDelete": "Não é possível excluir",
+      "completelyDelete": "Excluir permanentemente",
+      "confirmPassword": "Digite a <strong>senha do administrador</strong> para confirmar a operação",
+      "confirmPasswordError": "Falha na verificação da senha",
+      "delete": "Excluir",
+      "deleteDescription": "Excluir {description}",
+      "deleteFailed": "Falha ao excluir",
+      "deleteSuccess": "Exclusão concluída",
+      "directlyDeleteTip": "Tem certeza de que deseja excluir permanentemente? Os itens não poderão ser recuperados após a exclusão.",
+      "mountDirError": "A pasta selecionada contém os seguintes diretórios de montagem e não pode ser movida nem excluída.\n",
+      "moveToRecycleBin": "Mover para a lixeira",
+      "recycleTip": "Tem certeza de que deseja excluir os arquivos selecionados? Eles poderão ser recuperados da lixeira após a exclusão.",
+      "remoteFilesTip": "Tem certeza de que deseja excluir os arquivos selecionados? A recuperação depende de o dispositivo conectado ou o serviço de nuvem oferecer uma lixeira.",
+      "teamSpaceRecycleAdminTip": "Tem certeza de que deseja excluir os arquivos selecionados? Após a exclusão, o administrador poderá recuperá-los da lixeira.",
+      "teamSpaceRecycleTip": "Tem certeza de que deseja excluir os arquivos selecionados? Após a exclusão, todos os membros desta pasta de equipe poderão visualizá-los e gerenciá-los na lixeira.",
+      "teamSpaceTip": "Tem certeza de que deseja excluir permanentemente a pasta de equipe selecionada? Todos os arquivos dessa pasta serão excluídos e não poderão ser recuperados."
     },
     "empty": {
       "cancelText": "Cancelar",
-      "clearFailed": "Falha ao esvaziar a reciclagem",
-      "clearSuccess": "Reciclagem esvaziada com sucesso",
-      "content": "Tem a certeza de que pretende eliminar permanentemente todos os ficheiros? Esta ação não pode ser revertida. ",
-      "okText": "Esvaziar reciclagem",
-      "title": "Esvaziar reciclagem"
+      "clearFailed": "Falha ao esvaziar a lixeira",
+      "clearSuccess": "Lixeira esvaziada com sucesso",
+      "content": "Tem certeza de que deseja excluir permanentemente todos os arquivos? Esta ação não pode ser desfeita. ",
+      "okText": "Esvaziar lixeira",
+      "title": "Esvaziar lixeira"
     },
     "favorite": {
       "addFailed": "Falha ao adicionar aos favoritos",
@@ -506,39 +506,39 @@
     },
     "namesake": {
       "description": {
-        "compress": "Durante a compressão, se já existir um ficheiro com o mesmo nome no destino, como pretende tratar o duplicado?",
-        "copy": "Durante a cópia, se já existir um ficheiro com o mesmo nome no destino, como pretende tratar o duplicado?",
-        "extract": "Durante a extração, se já existir um ficheiro com o mesmo nome no destino, como pretende tratar o duplicado?",
-        "move": "Ao mover, se já existir um ficheiro com o mesmo nome no destino, como pretende tratar o duplicado?",
-        "restore": "Durante o restauro, se já existir um ficheiro com o mesmo nome no destino, como pretende tratar o duplicado?",
-        "upload": "Durante o carregamento, se já existir um ficheiro com o mesmo nome no destino, como pretende tratar o duplicado?"
+        "compress": "Durante a compactação, se já existir um arquivo com o mesmo nome no destino, como deseja tratar o arquivo duplicado?",
+        "copy": "Durante a cópia, se já existir um arquivo com o mesmo nome no destino, como deseja tratar o arquivo duplicado?",
+        "extract": "Durante a extração, se já existir um arquivo com o mesmo nome no destino, como deseja tratar o arquivo duplicado?",
+        "move": "Ao mover, se já existir um arquivo com o mesmo nome no destino, como deseja tratar o arquivo duplicado?",
+        "restore": "Durante a restauração, se já existir um arquivo com o mesmo nome no destino, como deseja tratar o arquivo duplicado?",
+        "upload": "Durante o envio, se já existir um arquivo com o mesmo nome no destino, como deseja tratar o arquivo duplicado?"
       },
       "keepBoth": "Manter ambos",
       "replaceAndOverwrite": {
-        "compress": "Comprimir e substituir",
+        "compress": "Compactar e substituir",
         "copy": "Copiar e substituir",
         "extract": "Extrair e substituir",
         "move": "Mover e substituir",
         "restore": "Restaurar e substituir",
-        "upload": "Carregar e substituir"
+        "upload": "Enviar e substituir"
       },
       "settingTips": {
-        "compress": "A compressão de ficheiros efetua esta operação por predefinição (pode ser alterada em Gestor de ficheiros > Definições)",
-        "copy": "A cópia de ficheiros efetua esta operação por predefinição (pode ser alterada em Gestor de ficheiros > Definições)",
-        "extract": "A extração de ficheiros efetua esta operação por predefinição (pode ser alterada em Gestor de ficheiros > Definições)",
-        "move": "A movimentação de ficheiros efetua esta operação por predefinição (pode ser alterada em Gestor de ficheiros > Definições)",
-        "restore": "O restauro de ficheiros efetua esta operação por predefinição (pode ser alterada em Gestor de ficheiros > Definições)",
-        "upload": "O carregamento de ficheiros efetua esta operação por predefinição (pode ser alterada em Gestor de ficheiros > Definições)"
+        "compress": "Esta é a operação padrão para compactar arquivos. É possível alterá-la em Arquivos > Configurações.",
+        "copy": "Esta é a operação padrão para copiar arquivos. É possível alterá-la em Arquivos > Configurações.",
+        "extract": "Esta é a operação padrão para extrair arquivos. É possível alterá-la em Arquivos > Configurações.",
+        "move": "Esta é a operação padrão para mover arquivos. É possível alterá-la em Arquivos > Configurações.",
+        "restore": "Esta é a operação padrão para restaurar arquivos. É possível alterá-la em Arquivos > Configurações.",
+        "upload": "Esta é a operação padrão para enviar arquivos. É possível alterá-la em Arquivos > Configurações."
       },
       "skip": {
-        "compress": "Ignorar compressão",
+        "compress": "Ignorar compactação",
         "copy": "Ignorar cópia",
         "extract": "Ignorar extração",
         "move": "Ignorar movimentação",
-        "restore": "Ignorar restauro",
-        "upload": "Ignorar carregamento"
+        "restore": "Ignorar restauração",
+        "upload": "Ignorar envio"
       },
-      "title": "Tratamento de ficheiros duplicados"
+      "title": "Tratamento de arquivos duplicados"
     },
     "newTeamSpace": {
       "title": "Nova pasta de equipa"
@@ -570,7 +570,7 @@
     },
     "restore": {
       "restoreFailed": "Falha ao restaurar",
-      "restoreSuccess": "Restaurado com sucesso"
+      "restoreSuccess": "Restauração concluída com sucesso"
     },
     "shareLink": {
       "clipboard": {
@@ -875,32 +875,32 @@
     "userFiles": "Ficheiros de {username}"
   },
   "tabs": {
-    "allFiles": "Todos os ficheiros",
-    "appShareFiles": "Ficheiros de aplicações",
+    "allFiles": "Todos os arquivos",
+    "appShareFiles": "Arquivos de aplicativos",
     "externalStorage": "Armazenamento externo",
     "favorite": "Favoritos",
-    "linkShare": "Gestão de ligações externas",
-    "linkShareManage": "Gestão de ligações externas",
-    "myFiles": "Os meus ficheiros",
-    "myShare": "Partilhado por mim",
-    "otherShare": "Partilhado comigo",
-    "personalTrashManage": "Ficheiros pessoais",
+    "linkShare": "Gerenciamento de links externos",
+    "linkShareManage": "Gerenciamento de links externos",
+    "myFiles": "Meus arquivos",
+    "myShare": "Compartilhados por mim",
+    "otherShare": "Compartilhados comigo",
+    "personalTrashManage": "Arquivos pessoais",
     "recentRecord": "Recentes",
-    "recycleBin": "Reciclagem",
-    "recycleBinManage": "Toda a reciclagem",
+    "recycleBin": "Lixeira",
+    "recycleBinManage": "Todas as lixeiras",
     "remoteConnection": "Montagem remota",
-    "shareFiles": "Ficheiros partilhados",
-    "teamSpace": "Pasta de equipa",
-    "teamTrashManage": "Pasta de equipa"
+    "shareFiles": "Arquivos compartilhados",
+    "teamSpace": "Pasta de equipe",
+    "teamTrashManage": "Pasta de equipe"
   },
   "team": {
     "field": {
       "name": "Nome"
     },
-    "noSearchResult": "Nenhuma pasta de equipa encontrada",
-    "noTeam": "Nenhuma pasta de equipa acessível. Contacte o seu administrador.",
+    "noSearchResult": "Nenhuma pasta de equipe encontrada",
+    "noTeam": "Nenhuma pasta de equipe acessível. Entre em contato com o administrador.",
     "searchPlaceholder": "nome da pasta",
-    "searchTeamPlaceholder": "pasta de equipa",
+    "searchTeamPlaceholder": "pasta de equipe",
     "settings": {
       "buttons": {
         "cancel": "Cancelar",
@@ -923,10 +923,10 @@
         "quotaPlaceholder": "Introduza a capacidade",
         "storageLocation": "Localização de armazenamento",
         "storageLocationPlaceholder": "Selecione a localização de armazenamento",
-        "trashbinAccess": "Permissão de acesso à reciclagem",
-        "trashbinAccessTooltip": "As permissões na reciclagem dependem das permissões da pasta de equipa",
+        "trashbinAccess": "Permissão de acesso à lixeira",
+        "trashbinAccessTooltip": "As permissões da lixeira dependem das permissões da pasta de equipe",
         "used": "Utilizado {value} {unit}",
-        "viewTrashbin": "Ver reciclagem"
+        "viewTrashbin": "Ver lixeira"
       },
       "messages": {
         "createSuccess": "Pasta de equipa criada",
@@ -961,7 +961,7 @@
     }
   },
   "trash": {
-    "teamTrash": "Reciclagem da pasta de equipa {name}",
-    "userTrash": "Reciclagem de {username}"
+    "teamTrash": "Lixeira da pasta de equipe {name}",
+    "userTrash": "Lixeira de {username}"
   }
 }

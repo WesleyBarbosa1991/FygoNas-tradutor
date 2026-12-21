@@ -1,0 +1,173 @@
+{
+  "web": {
+    "dialogs": {
+      "shareLink": {
+        "copyMiniAppCode": "Copie a imagem do código do mini programa",
+        "copyMiniAppCodeFailure": "Não foi possível copiar o código do mini programa.",
+        "copyMiniAppCodeToast": "Mini programa de imagem de código copiado",
+        "fnConnectHelp": "Veja a ajuda do {serviceName}",
+        "fnConnectRequired": "Active o {serviceName} para compartilhar através do mini programa WeChat",
+        "miniAppCodeAlt": "Código do mini programa WeChat",
+        "miniAppCodeDownloadFailure": "Não foi possível baixar o código do mini programa",
+        "miniAppCodeGenerateFailure": "Não foi possível gerar o código do mini programa",
+        "miniAppCodeLoading": "Gerando mini-código de programa...",
+        "miniAppCodeRetry": "Tentar novamente",
+        "miniAppCodeRetryHint": "Verifique sua conexão e tente novamente.",
+        "miniAppLabel": "Miniaplicativo"
+      }
+    },
+    "i18nAudit": {
+      "license": {
+        "editionName": {
+          "enterpriseUltimate": "Enterprise Ultimate",
+          "team": "Equipe",
+          "trial": "Julgamento"
+        },
+        "editionTitle": {
+          "enterprise": "{productName} Enterprise",
+          "enterpriseUltimate": "{productName} Enterprise Final",
+          "free": "{productName} Pessoal",
+          "team": "Equipe {productName}"
+        }
+      },
+      "licenseConfig": {
+        "benefits": {
+          "cloudCache": {
+            "storage": "Armazenamento de cache na nuvem",
+            "title": "Nuvem Cache",
+            "video": "Reproduções de vídeo em nuvem"
+          },
+          "support": {
+            "community": "Comunidade WeCom e fórum"
+          }
+        },
+        "edition": {
+          "awareness": {
+            "ai": {
+              "description": "O plano pessoal não inclui busca de IA, então busca visual baseada em texto e imagem não está mais disponível.",
+              "title": "A pesquisa da IA foi desativada"
+            },
+            "brand": {
+              "description": "O plano pessoal não inclui marca ou marca d'água.",
+              "title": "Marcas e marcas d'água foram desativadas"
+            },
+            "comment": {
+              "description": "O plano pessoal não inclui comentários de anexos, exportações de comentários, controles de visibilidade, ou outras características avançadas de comentários.",
+              "title": "O comentário avançado foi desativado"
+            },
+            "share": {
+              "description": "O plano pessoal mantém apenas 2 links ativos, e qualquer link adicional será desativado.",
+              "title": "Compartilhamento externo tem sido limitado"
+            }
+          },
+          "expired": {
+            "collaboration": "Multi-usuário e colaboração projeto é limitado"
+          },
+          "trial": {
+            "collaboration": {
+              "description": "Os membros da equipe podem gerenciar a mídia e colaborar em revisões juntos, ajudando os ativos a fluir suavemente em toda a organização.",
+              "title": "Equipe multiusuário e colaboração de projeto"
+            },
+            "highlight": "Um julgamento de 30 dias na Enterprise"
+          },
+          "upgrade": {
+            "enterprise": {
+              "assetWatermark": {
+                "description": "Crie cópias marcadas com água de imagens e vídeos compartilhados mantendo os arquivos originais inalterados.",
+                "title": "Proteção de marcas d'água de ativos"
+              },
+              "brand": {
+                "description": "Personalize a marca, logotipo e outros elementos para apresentar uma identidade consistente interna e externamente.",
+                "title": "Marca personalizada"
+              },
+              "support": {
+                "description": "{operatingSystemName} prioriza os tickets de suporte da Enterprise e fornece um serviço pós-venda mais abrangente.",
+                "title": "Mais rápido, mais atenciosa"
+              },
+              "users": {
+                "description": "Adicione mais usuários em sua organização para que eles possam gerenciar a mídia e colaborar em avaliações com ativos fluindo suavemente entre as equipes.",
+                "title": "Traga mais usuários para o fluxo de trabalho"
+              },
+              "visibleWatermark": {
+                "description": "Mostrar marcas de água visíveis no aplicativo interno e páginas de compartilhamento externas para reduzir o risco de imagens e gravações serem redistribuídas.",
+                "title": "Mostrar marcas de água visíveis da Enterprise"
+              }
+            },
+            "team": {
+              "ai": {
+                "description": "Desbloqueie a busca de IA para encontrar conteúdo visual usando texto ou screenshots e rapidamente localize imagens similares, imagens de referência e mídias passadas.",
+                "title": "Encontre Visuals Exatos com AI Search"
+              },
+              "collaboration": {
+                "title": "Equipe multiusuário e colaboração de projeto"
+              },
+              "share": {
+                "description": "Crie links ilimitados de compartilhamento e controle se os convidados externos podem ver ou editar campos como avaliações, etiquetas e status.",
+                "title": "Mais poderoso compartilhamento externo"
+              }
+            }
+          }
+        },
+        "plan": {
+          "enterprise": {
+            "assetWatermark": "Marcas de nível de arquivo para entrega segura",
+            "brand": "Marcas personalizadas para um visual consistente",
+            "cloudCacheAmount": "100 GB",
+            "cloudCacheSuffix": " de cache de vídeo em nuvem para comentários mais suaves",
+            "description": "Para estúdios e empresas gerenciando mídia centralmente, reutilizando ativos e entregando conteúdo de marca com segurança.",
+            "includes": "Tudo na Equipe, mais",
+            "prioritySupport": "Suporte de ticket prioritário",
+            "title": "Enterprise",
+            "users": "<tiers>{sizes}</tiers> usuários. <action> contato vendas</action> para mais usuários.",
+            "visibleWatermark": "Marcas de água visíveis em páginas internas e compartilhadas"
+          },
+          "free": {
+            "comments": "Texto, desenho e comentários ancorados",
+            "description": "Para criadores individuais que querem organizar a mídia local, revejam o trabalho e compartilhem facilmente.",
+            "includes": "Incluindo o pessoal",
+            "limits": "2 coleções e 2 links compartilhados",
+            "metadata": "Tags, classificações e gerenciamento de status",
+            "preview": "Pré-visualização de vários formatos e gerenciamento de arquivos",
+            "storage": "Armazenamento ilimitado, baseado na capacidade do NAS",
+            "title": "Pessoal"
+          },
+          "team": {
+            "aiSearch": "Encontre o quadro certo com busca de IA local.",
+            "cloudCacheAmount": "20 GB",
+            "cloudCacheSuffix": " de cache de vídeo em nuvem para reprodução remota mais suave",
+            "comments": "Comente anexos, exportações e controles de visibilidade",
+            "description": "Para pequenas equipes criativas compartilhando mídia de projetos, encontrando ativos, revisando trabalho e entregando projetos.",
+            "includes": "Tudo em Personal, mais",
+            "members": "{count, plural, one {membro} other {membros}}, projetos ilimitados",
+            "sharing": "Controle as permissões de compartilhamento e desative os downloads",
+            "support": "Bilhetes de apoio",
+            "title": "Equipe",
+            "unlimited": "Coleções ilimitadas e links compartilhados",
+            "versionComparison": "Compare versões para detectar mudanças rapidamente"
+          },
+          "units": {
+            "projectsSuffix": "{count, plural, one { projeto} other { projetos}}",
+            "upTo": "Até lá ",
+            "users": "{count, plural, one { usuário} other { usuários}}",
+            "usersSeparator": "{count, plural, one { usuário / } other { usuários / }}"
+          }
+        }
+      },
+      "plan": {
+        "enterpriseSupportDescription": "Se você tiver uma pergunta ou feedback, envie um ticket de suporte. {brandName} Dá prioridade ao tratamento de bilhetes da Enterprise.",
+        "learnBenefits": "Ver todas as características",
+        "limitedFree": "Grátis",
+        "supportDescription": "Se você tiver uma pergunta ou feedback, envie um ticket de suporte e {brandName} irá revê-lo cuidadosamente.",
+        "trialNotice": "Um teste de 30 dias da Enterprise é automaticamente emitido após a instalação do {productName} pela primeira vez."
+      }
+    },
+    "sidebar": {
+      "about": {
+        "qrCodes": {
+          "userGroup": "{productName} WeChat Group",
+          "wechat": "Conta oficial do WeChat"
+        }
+      }
+    }
+  }
+}

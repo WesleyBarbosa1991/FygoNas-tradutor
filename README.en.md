@@ -4,9 +4,23 @@
 
 An independent community project that adds Brazilian Portuguese to the FygoOS web interface through a Python-based reverse proxy. The native web server, firmware, data, and original system files do not need to be modified.
 
-**Translation:** v4.0.0-beta.2 · **Installer:** v1.1.0 experimental
+**Translation:** v4.0.0-beta.3 · **Installer:** v1.2.0 experimental
 
-## What's new in v4 (pre-release)
+## What's new in Beta 3
+
+- Brazilian Portuguese Docker interface (640 entries), including Compose, networks, images and containers.
+- Brazilian Portuguese wording improvements for the recycle bin, deletion and restoration dialogs.
+- Fygo TV (1,086 entries), Photos (1,417 entries) and Fygo Seek (3,913 entries), with dedicated proxy-served locale resources.
+- The Photos desktop alias `trim.photos.main` now displays Fotos in Brazilian Portuguese.
+- Installer v1.2.0 validates the six new dictionaries, compatible application builds and active HTTP resources.
+
+The new dictionaries use local machine translation and translation memory, with manual review of the main menus and messages. This pre-release requires additional environment testing. Optional application patches are enabled only when the original files match the reference build. Missing or incompatible applications do not prevent the primary translation from working. Restart `fygo-ptbr` after installing a compatible application to detect its translation.
+
+On the first visit through the translated port, applications inherit Brazilian Portuguese from the main interface when selected. Subsequent per-application language preferences are respected. The Photos language is client-side. External media metadata, AI results, Docker registry descriptions and backend responses may retain their original languages. Check active applications at `http://NAS_IP:5680/__fygo_ptbr_apps`.
+
+Reference-build validation: installer `--check-only` and HTTP checks passed for all four optional applications after activation. The desktop displayed Fotos, the Photos home and recycle bin rendered in Brazilian Portuguese, and the Fygo TV sign-in screen rendered in Brazilian Portuguese. Authenticated Fygo TV flows, visual Fygo Seek flows and installation on a second NAS remain pending further testing.
+
+## v4 history
 
 In addition to the main interface and 19 localized desktop app identifiers, v4 translates the App Center category and source labels, eight official app display names, and descriptions for all 14 collected official apps. The user confirmed both the manual v4 proxy test on a separate port and the integrated update with installer v1.1.0 on the experimental NAS.
 
@@ -81,7 +95,8 @@ An update of **FygoOS itself** is different from a translator update. A new buil
 | Localization files | 16 JSON files |
 | Text entries processed | 6,824 |
 | Entries differing from English | 6,486 |
-| Translated native application identifiers | 19 |
+| Translated native application identifiers (including Photos alias) | 20 |
+| Optional Docker, Fygo TV, Photos and Fygo Seek entries | 7,056 |
 | Static HTTP resources modified in memory | 18 (16 JSON + 2 JS bundles) |
 | Read-only store JSON routes | 3 |
 | Official store app display names translated | 8 |

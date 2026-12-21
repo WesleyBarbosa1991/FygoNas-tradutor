@@ -4,17 +4,33 @@
 
 Projeto comunitário independente que disponibiliza o português brasileiro na interface web do FygoOS por meio de um proxy reverso em Python. O servidor web nativo, o firmware, os dados e os arquivos originais do sistema não precisam ser modificados.
 
-**Tradução:** v4.0.0-beta.2 · **Instalador:** v1.1.0 experimental
+**Tradução:** v4.0.0-beta.3 · **Instalador:** v1.2.0 experimental
 
-## Novidade da v4 (pré-release)
+## Novidades da Beta 3
 
-Além da interface principal e dos 19 identificadores de aplicativos da área de trabalho, a nova versão traduz os rótulos das categorias e fontes da Central de Apps, oito nomes de aplicativos oficiais e as descrições dos 14 aplicativos oficiais coletados. O teste manual do proxy v4 em uma porta separada e a atualização integrada pelo instalador v1.1.0 foram confirmados no NAS experimental.
+- Docker em português brasileiro, com 640 entradas de interface, incluindo Compose, redes, imagens e contêineres.
+- Revisão do português brasileiro da Lixeira e das mensagens de exclusão e restauração.
+- Fygo TV (1.086 entradas), Fotos (1.417 entradas) e Fygo Seek (3.913 entradas), com suporte de idioma próprio no proxy.
+- Correção do nome Fotos na área de trabalho, inclusive para o identificador `trim.photos.main`.
+- O instalador v1.2.0 confere os seis novos dicionários, as versões compatíveis dos aplicativos e os recursos ativados via HTTP.
+
+Os novos dicionários foram gerados com tradução automática local e memória de tradução, com revisão dos principais menus e mensagens. Esta pré-release precisa de testes em ambientes adicionais. Cada aplicativo opcional é traduzido somente quando os arquivos originais coincidem com a build de referência. Se estiver ausente ou incompatível, a interface principal continua disponível. Após instalar um aplicativo compatível, reinicie o serviço `fygo-ptbr` para detectar sua tradução.
+
+Os aplicativos adotam Português (Brasil) da interface principal na primeira abertura pela porta traduzida. Depois disso, a preferência de idioma individual é preservada. O idioma do Fotos é aplicado no navegador; recursos de IA, informações de mídia externas, nomes de arquivos, descrições de imagens do registro Docker e respostas do backend podem continuar em seu idioma original.
+
+Para verificar os aplicativos ativados, abra `http://IP_DO_NAS:5680/__fygo_ptbr_apps` (ajuste o IP e a porta).
+
+Validação na build de referência: o instalador passou em `--check-only` e os recursos HTTP dos quatro aplicativos opcionais foram validados após ativação. A área de trabalho exibiu Fotos, a página inicial e a lixeira do Fotos foram verificadas visualmente em PT-BR, e a tela de entrada do Fygo TV foi verificada em PT-BR. Os fluxos autenticados do Fygo TV e os fluxos visuais do Fygo Seek, além de uma segunda instalação em outro NAS, ainda requerem teste.
+
+## Histórico da v4
+
+Além da interface principal e dos identificadores de aplicativos da área de trabalho, a v4 traduz os rótulos das categorias e fontes da Central de Apps, oito nomes de aplicativos oficiais e as descrições dos 14 aplicativos oficiais coletados. O teste manual do proxy v4 em uma porta separada e a atualização integrada pelo instalador v1.1.0 foram confirmados no NAS experimental.
 
 Os nomes comerciais dos aplicativos da comunidade e do Fygo foram preservados. As descrições da comunidade, banners com textos incorporados e demais áreas não cobertas ainda podem aparecer em inglês. A versão v3 anterior permanece disponível no histórico e nas releases instaladas; a nova instalação continua experimental.
 
 ### Correção da Beta 2
 
-A tag beta.1 foi publicada apontando para a versão 3, antes do envio dos arquivos da v4 ao repositório principal. A Beta 2 corrige os metadados da publicação para que a nova tag possa apontar para o código v4 já testado. O proxy, o instalador e os 16 dicionários permanecem inalterados. Para instalar essa edição específica após a publicação da tag, escolha `v4.0.0-beta.2` na pergunta sobre a referência Git.
+A tag beta.1 foi publicada apontando para a versão 3, antes do envio dos arquivos da v4 ao repositório principal. A Beta 2 corrigiu os metadados da publicação mantendo os componentes testados naquela edição.
 
 ## Instalação rápida
 
@@ -62,7 +78,7 @@ git clone --depth 1 https://github.com/WesleyBarbosa1991/FygoNas-tradutor.git "$
 bash "$WORK/install.sh" --repo https://github.com/WesleyBarbosa1991/FygoNas-tradutor.git --check-only
 ```
 
-O modo `--check-only` clona os componentes em uma pasta temporária, valida os 16 JSON, os checksums, os dois bundles originais, constrói os 18 recursos traduzidos em memória e verifica a tradução do catálogo por meio de exemplos JSON locais. Ele não inicia o proxy nem altera a instalação vigente. Revise o código antes de autorizar a validação, pois ela executa os scripts Python fornecidos pelo repositório.
+O modo `--check-only` valida o pacote principal, os checksums, os dois bundles originais, o catálogo e a compatibilidade dos aplicativos opcionais. Ele não inicia o proxy nem altera a instalação vigente. Revise o código antes de autorizar a validação, pois ela executa os scripts Python fornecidos pelo repositório.
 
 ## Atualizar uma instalação existente
 
@@ -79,7 +95,8 @@ Uma atualização **do próprio FygoOS** é diferente de uma atualização do tr
 | Arquivos de idioma | 16 JSON |
 | Entradas de texto processadas | 6.824 |
 | Entradas diferentes do inglês | 6.486 |
-| Identificadores de aplicativos nativos traduzidos | 19 |
+| Identificadores de aplicativos nativos traduzidos (incluindo alias de Fotos) | 20 |
+| Entradas opcionais Docker, Fygo TV, Fotos e Fygo Seek | 7.056 |
 | Recursos HTTP estáticos modificados em memória | 18 (16 JSON + 2 bundles JS) |
 | Rotas JSON de leitura da loja | 3 |
 | Nomes oficiais traduzidos na loja | 8 |

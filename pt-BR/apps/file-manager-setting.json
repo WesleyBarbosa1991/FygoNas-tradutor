@@ -52,20 +52,20 @@
       "noStorageSpace": "Sem volume"
     },
     "fileDel": {
-      "appFile": "Eliminar ficheiros de aplicações",
-      "appFileDesc": "Será eliminado permanentemente",
-      "deletePermanently": "Eliminar permanentemente",
-      "description": "Quando os ficheiros no Fygo são eliminados através de serviços de ficheiros por dispositivos cliente montados, processe a eliminação da seguinte forma:",
-      "externalStorageFile": "Eliminar ficheiros no armazenamento externo",
-      "externalStorageFileDesc": "Será eliminado permanentemente",
-      "moveToTrash": "Mover para a reciclagem",
-      "remoteMountFile": "Eliminar ficheiros na montagem remota",
-      "remoteMountFileDesc": "A possibilidade de recuperação depende de o dispositivo ligado ou serviço na nuvem disponibilizar Reciclagem",
-      "storageFile": "Eliminar ficheiros em \"Os meus ficheiros\" no Volume {id}",
-      "storageInsufficientError": "Espaço de armazenamento insuficiente; falha ao modificar",
-      "teamFile": "Eliminar pasta de equipa",
-      "teamFileDesc": "Será movido para a reciclagem",
-      "updateFailed": "Falha ao atualizar. Tente novamente"
+      "appFile": "Excluir arquivos de aplicativos",
+      "appFileDesc": "Os arquivos serão excluídos permanentemente",
+      "deletePermanently": "Excluir permanentemente",
+      "description": "Ao excluir arquivos no Fygo por meio de serviços de arquivos em dispositivos clientes conectados, escolha como a exclusão será tratada:",
+      "externalStorageFile": "Excluir arquivos do armazenamento externo",
+      "externalStorageFileDesc": "Os arquivos serão excluídos permanentemente",
+      "moveToTrash": "Mover para a lixeira",
+      "remoteMountFile": "Excluir arquivos na montagem remota",
+      "remoteMountFileDesc": "A recuperação depende de o dispositivo conectado ou o serviço de nuvem oferecer uma lixeira",
+      "storageFile": "Excluir arquivos em \"Meus arquivos\" no Volume {id}",
+      "storageInsufficientError": "Espaço de armazenamento insuficiente. Falha ao modificar.",
+      "teamFile": "Excluir arquivos da pasta de equipe",
+      "teamFileDesc": "Os arquivos serão movidos para a lixeira",
+      "updateFailed": "Falha ao atualizar. Tente novamente."
     },
     "noDirectories": {
       "appFile": "Sem ficheiros de aplicações disponíveis",
@@ -95,7 +95,7 @@
       "unsupportedProtocol": "Serviços de ficheiros não suportados"
     },
     "tabs": {
-      "fileDel": "Preferências de eliminação de ficheiros"
+      "fileDel": "Preferências de exclusão de arquivos"
     },
     "tipsPanel": {
       "cannotAccess": "inacessíveis",
@@ -194,8 +194,8 @@
   "tabs": {
     "appAccess": "Permissões de acesso de aplicações",
     "externalAuth": "Armazenamento externo",
-    "fileSharingProtocol": "Serviços de ficheiros",
-    "namesake": "Ficheiro duplicado",
+    "fileSharingProtocol": "Serviços de arquivos",
+    "namesake": "Arquivo duplicado",
     "remoteMount": "Montagem remota",
     "shareLink": "Gestão de ligações externas"
   }

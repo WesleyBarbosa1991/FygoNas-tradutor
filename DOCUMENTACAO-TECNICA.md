@@ -2,7 +2,13 @@
 
 [Instalação e README em português](README.md) | [English README](README.en.md)
 
-**Versão documentada:** tradução/proxy v4.0.0-beta.2; instalador v1.1.0 experimental  
+**Versão documentada:** tradução/proxy v4.0.0-beta.3; instalador v1.2.0 experimental  
+
+## Complemento técnico da Beta 3
+
+A tradução principal mantém 16 JSON e 18 recursos HTTP modificados. Docker adiciona dois recursos opcionais. `fygo-extra-apps.py` acrescenta os seis dicionários em `app-locales/` e quatro bundles opcionais para Fygo TV, Fotos e Fygo Seek. Os arquivos originais são lidos por meio de `/var/apps/<aplicativo>/target/static`; eles não são gravados. Cada aplicação tem hashes independentes para os assets e dicionários de origem. O proxy só fornece um recurso adicional se a build correspondente estiver íntegra. O endpoint `/__fygo_ptbr_apps` mostra a cobertura ativa. A preferência de idioma é migrada uma vez a partir do locale da interface principal, preservando escolhas posteriores por aplicativo.
+
+O instalador v1.2.0 prepara `apps-ptbr.zip` de forma determinística, valida o pacote, preserva a release anterior e verifica os recursos HTTP ativos após iniciar o serviço. Os aplicativos que não estiverem instalados ou apresentarem uma build diferente são sinalizados como opcionais. As traduções foram produzidas por modelo local de inglês para português brasileiro, reaproveitamento dos dicionários existentes e revisão manual dos principais fluxos. Conteúdo produzido externamente, páginas compartilhadas e traduções automáticas de mensagens incomuns requerem validação adicional.
 **Ambiente:** NAS experimental, inicialmente virtualizado  
 **Status:** instalação limpa, persistência após logout/login e reinício do NAS com v3, e atualização do instalador v1.0.1 confirmados no ambiente real. A negociação SHA-256 foi confirmada no NAS. A revisão v1.0.2 recebeu validação em laboratório. O proxy v4 foi confirmado em uma porta separada e a atualização integrada com o instalador v1.1.0 foi confirmada no NAS, com serviço ativo e habilitado. Reinício completo com v4, atualização do próprio FygoOS e cobertura de descrições da comunidade e banners seguem pendentes. A Beta 2 corrige os metadados da publicação porque a tag beta.1 apontava para v3; preserva os componentes da v4 já testados.
 

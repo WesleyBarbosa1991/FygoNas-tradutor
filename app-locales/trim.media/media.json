@@ -1,0 +1,1636 @@
+{
+  "auth": {
+    "exit": {
+      "content": "Tem certeza que quer sair da conta corrente?",
+      "title": "Sair"
+    },
+    "forbidden": {
+      "title": "Sem permissão de acesso",
+      "toast": "Você não tem permissão de acesso"
+    },
+    "init": {
+      "accountSetting": {
+        "associateNasAdminAccount": "Conta de Administração Associada do NAS",
+        "confirmPassword": "Confirmar senha",
+        "confirmPasswordPlaceholder": "Digite a senha novamente",
+        "title": "Criar Conta de Administração"
+      },
+      "errors": {
+        "noPermissionToInit": "Por favor, contate o administrador do NAS para completar a inicialização."
+      },
+      "serviceSetting": {
+        "serverDescription": "Usado para identificar seu servidor de mídia na rede.",
+        "serverFmonitor": "Monitoramento de arquivos de mídia em tempo real",
+        "serverLan": "Linguagem do Servidor",
+        "serverLanPlaceholder": "Por favor, selecione o idioma preferido",
+        "serverName": "Nome do servidor",
+        "serverNamePlaceholder": "Digite o nome do servidor",
+        "title": "Configuração do Servidor"
+      }
+    },
+    "login": {
+      "failureBanHint": {
+        "content1": "Nome de usuário ou senha está incorreto.",
+        "content2": "Se você tem certeza que a entrada está correta, sua conta pode ter sido temporariamente bloqueada devido a várias tentativas incorretas de senha.",
+        "okText": "Compreendido",
+        "title": "Falha ao iniciar sessão"
+      },
+      "forgotPassword": "Esqueceu a senha?",
+      "forgotPasswordTips": {
+        "defaultTips": "Por favor, contate o administrador para mudar a senha.",
+        "oauthTips1": "1. Se você é um usuário do NAS, por favor, tente fazer login com a conta do NAS;",
+        "oauthTips2": "Por favor, entre em contato com o administrador para mudar a senha."
+      },
+      "loggingIn": "Acessando...",
+      "loggingWithEllipsis": "Acessando...",
+      "login": "Entrar",
+      "loginWithNas": "Entre no NAS",
+      "remember": "Lembre-se da conta",
+      "serviceError": "Erro de serviço",
+      "usernameOrPasswordError": "Nome de usuário ou senha está incorreto.",
+      "validationFailed": "Falha na validação"
+    },
+    "loginStatusExpired": "O status de login expirou, por favor, entre novamente.",
+    "notFound": {
+      "title": "Página Não Encontrada"
+    },
+    "oauth": {
+      "getUserInfoFailed": "Não consegui obter informações do usuário, por favor tente novamente.",
+      "parameterError": "Erro de parâmetro, por favor tente novamente"
+    },
+    "welcome": {
+      "features": {
+        "autoOrganizeMediaLibrary": "Organize automaticamente sua biblioteca",
+        "runMediaServer": "Transforme seu NAS em um servidor de mídia",
+        "shareWithFriends": "Compartilhe com amigos",
+        "watchOnMultipleDevices": "Assista a qualquer hora, em qualquer dispositivo"
+      },
+      "startUsing": "Começar"
+    }
+  },
+  "common": {
+    "actions": {
+      "cancel": {
+        "default": "Cancelar",
+        "failed": "Falha ao cancelar",
+        "success": "Cancelado com sucesso"
+      },
+      "default": {
+        "cancel": "Cancelar",
+        "close": "Desativado",
+        "default": "Confirmar",
+        "doing": "Processando",
+        "exit": "Sair do processo",
+        "failed": "Falha na operação. Tente novamente.",
+        "gotIt": "Compreendido",
+        "nextStep": "Avançar",
+        "prevStep": "Voltar",
+        "success": "Operação concluída com sucesso"
+      },
+      "delete": {
+        "default": "Excluir",
+        "deleting": "Excluindo...",
+        "failed": "Falha ao excluir",
+        "success": "Excluído com sucesso"
+      },
+      "edit": {
+        "success": "Alterações salvas"
+      },
+      "favorite": {
+        "favorite": "Adicionar aos favoritos",
+        "favoriteFailed": "Falha ao adicionar aos favoritos",
+        "favorited": "Adicionado aos favoritos",
+        "notFavorited": "Fora dos favoritos",
+        "unfavorite": "Remover dos favoritos",
+        "unfavoriteFailed": "Falha ao remover dos favoritos"
+      },
+      "refresh": {
+        "failed": "Falha ao atualizar. Tente novamente.",
+        "success": "Atualizado com sucesso"
+      },
+      "remove": {
+        "failed": "Falha ao remover",
+        "removing": "Removendo",
+        "success": "Removido"
+      },
+      "save": {
+        "default": "Salvar",
+        "saveFailed": "Falha ao salvar",
+        "saveSuccess": "Salvo com sucesso"
+      },
+      "upload": {
+        "failed": "Falha ao enviar. Tente novamente.",
+        "imageDimensions": {
+          "exact": "deve ser",
+          "maxSize": "não pode exceder",
+          "minSize": "Não pode ser menor que"
+        },
+        "success": "Enviado com sucesso",
+        "supportFormat": "Suporte ao formato {extensionLabel}, tamanho ≤ {maxFileMbSize}MB",
+        "supportFormatAndDimensions": "Suporte ao formato {extensionLabel}, tamanho ≤ {maxFileMbSize}MB, proporção de aspecto {aspectRatio}",
+        "supportFormatWithoutPrefix": "{extensionLabel}, tamanho ≤ {maxFileMbSize}MB",
+        "uploadImage": "Enviar imagem",
+        "validation": {
+          "fileExtensionNotSupported": "Apenas suporte o formato {extensionLabel}",
+          "fileGetFailed": "Se o arquivo falhar, por favor tente novamente",
+          "fileNameGetFailed": "O nome do arquivo falhou, por favor tente novamente",
+          "fileRequired": "Por favor, selecione um arquivo primeiro",
+          "fileSizeTooLarge": "O tamanho do arquivo não pode exceder {maxFileMbSize}MB",
+          "imageDimensionsMismatch": "Tamanho da imagem {compareLabel} {width}×{height}",
+          "imageDimensionsMismatchSwappable": "Tamanho da imagem {compareLabel} {width}×{height} ou {height}×{width}"
+        }
+      },
+      "watched": {
+        "markedAsUnwatched": "Marcado como Não Observado",
+        "markedAsUnwatchedFailed": "Marcado como Unwatched falhou",
+        "markedAsWatched": "Marcado como vigiado",
+        "markedAsWatchedFailed": "Marcado como Watched falhou"
+      }
+    },
+    "apiLanguage": {
+      "any": "Qualquer linguagem",
+      "en": "Inglês",
+      "zh-CN": "Chinês simplificado",
+      "zhShortName": "Chinês"
+    },
+    "boolean": {
+      "no": "Não",
+      "yes": "Sim"
+    },
+    "duration": {
+      "hour": "H",
+      "minute": "M",
+      "second": "S"
+    },
+    "identity": {
+      "admin": "Administrador",
+      "banned": "Bloqueado"
+    },
+    "libraryCategory": {
+      "live": {
+        "desc": "Transmissão M3U8",
+        "name": "TV ao vivo"
+      },
+      "mix": {
+        "desc": "Filmes e TV",
+        "name": "Mídia Mista"
+      },
+      "movie": {
+        "desc": "Todos os gêneros de filmes",
+        "name": "Filmes"
+      },
+      "others": {
+        "desc": "Pessoal, cursos",
+        "name": "Outros Vídeos"
+      },
+      "tv": {
+        "desc": "Dramas, variedade",
+        "name": "Séries"
+      }
+    },
+    "menu": {
+      "addSubtitleByMark": "Adicionar arquivo de legendas do NAS",
+      "addSubtitleBySearch": "Pesquise Legendas",
+      "addSubtitleByUpload": "Adicionar arquivo de legendas do computador",
+      "continuePlay": "Retomar",
+      "deleteFile": "Excluir arquivo",
+      "deleteItem": "Excluir",
+      "deleteVideoItem": "Excluir vídeo",
+      "editLibraryPoster": "Editar capa",
+      "editMetadata": "Editar metadados",
+      "libraryFileView": "Ver por Pasta",
+      "librarySettings": "Configuração da Biblioteca",
+      "listViewList": "Lista",
+      "listViewPosterHorizontal": "Poster Horizontal",
+      "listViewPosterVertical": "Poster Vertical",
+      "listViewPosterWall": "Parede Poster",
+      "manageEpisodes": "Gerencie Episódios",
+      "manageVersions": "Gerenciar versões",
+      "reAddToLibrary": "Re-add para Biblioteca",
+      "refresh": "Atualizar",
+      "refreshMetadata": "Atualizar metadados",
+      "removeContinue": "Retirem-se de continuar assistindo",
+      "rescrapItem": "Identifique Manual",
+      "restartPlay": "Toque desde o começo",
+      "scanFile": "Arquivo de digitalização",
+      "scanLibrary": "Pesquisando Biblioteca",
+      "unscrapItem": "Remover identificação"
+    },
+    "other": {
+      "empty": "Sem conteúdo",
+      "none": "Nenhum",
+      "overview": "Visão geral",
+      "stayTuned": "Fique sintonizado"
+    },
+    "person": {
+      "asJob": "Como {job}",
+      "asRole": "Como {role}",
+      "job": {
+        "actor": "Ator",
+        "director": "Diretor",
+        "producer": "Produtor",
+        "screenplay": "Roteirista",
+        "writer": "Roteirista"
+      }
+    },
+    "resourceType": {
+      "directory": "Directório",
+      "episode": "Episódio",
+      "liveChannel": "Canal ao vivo",
+      "movie": "Filmes",
+      "other": "Outros",
+      "person": "Pessoa",
+      "season": "Temporada",
+      "tv": "Séries",
+      "video": "Vídeo"
+    },
+    "storage": {
+      "available": "{size} disponíveis",
+      "defaultLocation": "Localização padrão",
+      "displayName": "Volume {storId}",
+      "exception": "Exceção de Volume",
+      "state": {
+        "broken": "Quebrado",
+        "degraded": "Degradado"
+      }
+    },
+    "symbol": {
+      "dot": "·",
+      "titleLeft": "\"",
+      "titleRight": "\""
+    },
+    "unknown": {
+      "default": "Desconhecido",
+      "version": "Versão desconhecida"
+    },
+    "validation": {
+      "confirmPassword": {
+        "empty": "Por favor, digite a senha de confirmação",
+        "notMatch": "As palavras-passe não coincidem"
+      },
+      "libraryName": {
+        "empty": "Digite o nome da biblioteca",
+        "length": "O nome da biblioteca não deve exceder 32 caracteres.",
+        "pattern": "O nome da biblioteca pode conter dígitos, letras, caracteres chineses, \"-\", e \"_\", até 32 caracteres"
+      },
+      "password": {
+        "empty": "Por favor, digite a senha",
+        "label": "Senha",
+        "length": "A senha deve conter pelo menos 6 caracteres.",
+        "maxLength": "A senha não deve exceder 127 caracteres",
+        "pattern": "A senha pode conter dígitos, letras e pontuação.",
+        "placeholder": "Digite a senha"
+      },
+      "serverName": {
+        "empty": "Por favor, digite o nome do servidor",
+        "label": "Nome do servidor",
+        "length": "O nome do servidor não deve exceder 32 caracteres.",
+        "pattern": "Nomes de serviço devem conter apenas os seguintes caracteres: caracteres chineses, letras, números, sublinhados (_), e hífens (-)."
+      },
+      "userName": {
+        "empty": "Por favor, digite o nome de usuário",
+        "exist": "O nome de usuário já existe",
+        "label": "Nome de usuário",
+        "length": "O nome de usuário não deve exceder 32 caracteres",
+        "pattern": "O nome de usuário pode conter caracteres chineses, letras, dígitos, sublinhados e hífens.",
+        "placeholder": "Digite o nome de usuário"
+      }
+    }
+  },
+  "layout": {
+    "dataLayout": {
+      "clickToRetry": ", clique em <Text>Retry</Text>",
+      "createLibrary": "Criar Biblioteca",
+      "libraryNotExist": "Esta biblioteca não existe",
+      "loadFailed": "Falha ao carregar",
+      "noAccessLibrary": "Não há bibliotecas acessíveis, entre em contato com seu administrador.",
+      "noData": "Nenhum dado",
+      "noLibraryPermission": "Sem permissão para ver esta biblioteca",
+      "noLiveChannels": "Sem canais",
+      "noValidLicense": "Nenhuma licença válida está disponível no momento.",
+      "returnHome": "Voltar ao início"
+    },
+    "details": {
+      "castAndCrew": {
+        "biography": "Biografia do ator",
+        "showMore": "Mais",
+        "title": "Elenco e Equipe"
+      },
+      "fileInfo": {
+        "copyPathSuccess": "Caminho original copiado",
+        "createTime": "Data de Criação do Arquivo: ",
+        "location": "Localização do arquivo: ",
+        "openFolderTooltip": "Ver na Área de Pastas",
+        "shortLocation": "Posição:  ",
+        "shortUpdateTime": "Adicionado em: {time}",
+        "size": "Tamanho do arquivo: ",
+        "title": "Informações do Arquivo",
+        "updateTime": "Data adicionada: "
+      },
+      "interceptor": {
+        "folderNotFound": {
+          "content": "Esta pasta pode ter sido deletada.",
+          "title": "Pasta Não Encontrada"
+        },
+        "personNotFound": {
+          "content": "Essa pessoa pode ter sido deletada.",
+          "title": "Pessoa Não Encontrada"
+        },
+        "tvNotFound": {
+          "content": "Este programa de TV pode ter sido deletado da biblioteca de mídia.",
+          "title": "Programa de TV Não Encontrado"
+        },
+        "unknown": {
+          "content": "Operação exceção.",
+          "title": "Recurso não encontrado"
+        },
+        "videoNotFound": {
+          "content": "Este vídeo pode ter sido deletado da biblioteca de mídia.",
+          "title": "Vídeo Não Encontrado"
+        }
+      },
+      "link": {
+        "imdb": "IMDB",
+        "label": "Links:"
+      },
+      "movie": {
+        "biography": "Visão geral"
+      },
+      "playlist": {
+        "switchToButtonView": "Mude para a visão numérica",
+        "switchToCardView": "Mude para a Vista de Cartas",
+        "title": "Episódios"
+      },
+      "streamInfo": {
+        "title": "Informações de vídeo",
+        "viewAll": "Ver tudo"
+      },
+      "watchedProgress": {
+        "remaining": "{duration} restante",
+        "watchedDuration": "Assistido a {duration}"
+      }
+    },
+    "filePicker": {
+      "directoryTitle": "Selecione pasta de mídia",
+      "fileTitle": "Selecionar arquivo",
+      "location": {
+        "external": "Armazenamento externo",
+        "remote": "Montagem remota",
+        "storage": "Volume {storId}",
+        "videoLocation": "Localização do Vídeo"
+      },
+      "noPicker": {
+        "title": "Definir permissões de acesso de aplicativos de mídia"
+      }
+    },
+    "fileView": {
+      "dataUpdated": "Dados atualizados",
+      "fileCount": "{count, plural, =1 {1 item} other {# itens}}",
+      "fileCountWhenSearching": "{count, plural, =1 {1 item} other {# itens}} encontrado nesta página",
+      "library": "Biblioteca: {name}",
+      "location": "Localizado em: {location}",
+      "matched": "Identificado: {matched}",
+      "pageTitle": "Visualização por pastas",
+      "reAddFailed": "Não conseguiu readd para a biblioteca, por favor tente novamente",
+      "reAdding": "Restaurando o filme, por favor, verifique na biblioteca mais tarde.",
+      "removedFromLibrary": "Removido da Biblioteca",
+      "searchPlaceholder": "Nome do arquivo de busca"
+    },
+    "globalError": {
+      "loading": "Carregando...",
+      "message": "Por favor, verifique e tente de novo.",
+      "querying": "Consultando",
+      "refresh": "Tentar novamente"
+    },
+    "list": {
+      "continueWatching": "Continuar assistindo",
+      "favoriteTabs": {
+        "all": "Todos",
+        "episode": "Episódios",
+        "liveChannel": "TV ao vivo",
+        "movie": "Filmes",
+        "person": "Pessoa",
+        "tv": "Séries"
+      },
+      "filter": {
+        "all": "Todos",
+        "collapse": "Recolher",
+        "decade": {
+          "1970s": "Anos 70",
+          "1980s": "Anos 1980",
+          "1990s": "Anos 1990",
+          "2000s": "Anos 2000",
+          "2010s": "Anos 2010",
+          "2020s": "Anos 2020",
+          "Others": "Outros",
+          "Recent": "Recentes"
+        },
+        "filterButton": "Filtrar",
+        "noResult": "Nenhum resultado",
+        "recognitionStatus": {
+          "1": "Não identificado",
+          "2": "Identificado",
+          "3": "De NFO"
+        },
+        "resetButton": "Redefinir",
+        "tagMap": {
+          "audio_type": "Áudio",
+          "color_range": "Alcance Dinâmico",
+          "decade": "Ano de lançamento",
+          "genres": "Gênero",
+          "locate": "Região",
+          "recognition_status": "Identificado",
+          "resolution": "Resolução",
+          "type": "Categoria",
+          "watched": "Assistido"
+        },
+        "total": "{count, plural, =1 {1 item} other {# itens}}",
+        "type": {
+          "liveChannel": "TV ao vivo",
+          "movie": "Filmes",
+          "tv": "Séries"
+        },
+        "watched": {
+          "0": "Não assistido",
+          "1": "Assistido"
+        }
+      },
+      "sort": {
+        "sortField": {
+          "createTime": "Data adicionada",
+          "favoriteTime": "Data favorita",
+          "releaseDate": "Data de lançamento",
+          "title": "Título",
+          "voteAverage": "Classificação"
+        },
+        "sortType": {
+          "asc": "Ascendente",
+          "desc": "Descendente"
+        }
+      },
+      "temporaryFreezeReason": {
+        "byDelete": "Exclusão concluída",
+        "byManageVersions": "Atual não tem versão",
+        "byRefreshMetadata": "Atualizando metadados",
+        "byRescrap": "Buscar metadados novamente",
+        "byUnscrap": "Identificação removida",
+        "refreshToView": "Por favor, refresque para ver"
+      },
+      "viewType": {
+        "defaultLabel": "Layout"
+      }
+    },
+    "search": {
+      "noData": "Nenhum resultado encontrado",
+      "placeholder": "Procure por título ou ator",
+      "resourceType": {
+        "all": "Todos",
+        "liveChannel": "TV ao vivo",
+        "movie": "Filmes",
+        "other": "Outros",
+        "person": "Pessoa",
+        "tv": "Séries"
+      },
+      "searching": "Procurando"
+    },
+    "sidebar": {
+      "account": "Conta",
+      "allList": "Todos",
+      "appearance": "Aparência",
+      "category": "Categoria",
+      "favorite": "Favoritos",
+      "helpCenter": "Central de Ajuda",
+      "home": "Início",
+      "library": "Biblioteca",
+      "liveList": "TV ao vivo",
+      "mediaServer": "Servidor de mídia",
+      "movieList": "Filmes",
+      "otherList": "Outros",
+      "password": "Alterar senha",
+      "preference": "Preferências de reprodução",
+      "server": "Configurações",
+      "serverVersion": "(Versão de serviço {mediasrvVersion})",
+      "task": "Agendamento de tarefas",
+      "tvList": "Séries",
+      "users": "Usuários",
+      "version": "Versão {version}"
+    },
+    "subheading": {
+      "episode": {
+        "number": "E{number}",
+        "unknown": "Desconhecido Ep"
+      },
+      "liveChannel": "Viva",
+      "movie": {
+        "default": "Filmes"
+      },
+      "person": {
+        "works": "{count, plural, other {{count} Funciona} =1 {{count} Work}}"
+      },
+      "search": {
+        "credits": {
+          "actor": " · Elenco: {names}",
+          "director": " · Diretor: {names}",
+          "separator": ", "
+        },
+        "person": {
+          "works": "{count, plural, other {{count} Funciona} =1 {{count} Work}}"
+        },
+        "tv": {
+          "episodes": "{count, plural, other { Episódios de {count}} =1 { Episódio de \"{count}\"}}",
+          "seasons": "{count, plural, other { {count} Seasons} =1 { Temporada de {count}}}"
+        }
+      },
+      "season": {
+        "default": "Temporada",
+        "episodes": "{count, plural, one {{count} episódio} other {{count} episódios} =1 {{count} episódio}}",
+        "number": "S{number}",
+        "special": "Especial",
+        "unknown": "Temporada desconhecida"
+      },
+      "tv": {
+        "episodes": "{count, plural, other {{count} ep.} }",
+        "seasons": "{count, plural, other {{count} temp.} }"
+      }
+    },
+    "taskPanel": {
+      "cleanUseless": "Detalhes",
+      "fileExistCheck": "Verificação de integridade do arquivo em progresso",
+      "partialFiles": "(Arquivos parciais)",
+      "refreshMetadata": "Atualizar metadados",
+      "remainingFiles": "<Text>{count}</Text> restante",
+      "remoteFileMissing": "Arquivo remoto faltando {count}",
+      "remoteFileRemaining": "Restando {count}",
+      "removingTask": "Remova o filme",
+      "rescrapTask": "Identifique Manual",
+      "taskName": {
+        "globals": "Todas as bibliotecas de mídia",
+        "refreshPerson": "Informação da pessoa",
+        "scrapStreamTask": "Obter informações do arquivo de vídeo",
+        "subtitleDownload": "Tradução e Sincronia:",
+        "subtitleExtra": "Extrair legendas incorporadas",
+        "taskProgressThumb": "Gere a imagem prévia da barra de progresso",
+        "taskThumb": "Gere a capa da imagem de vídeo"
+      }
+    },
+    "userPanel": {
+      "appearance": "Aparência",
+      "helpCenter": "Central de Ajuda",
+      "logout": "Sair",
+      "password": "Alterar senha",
+      "preference": "Preferências de reprodução"
+    }
+  },
+  "modals": {
+    "addSubtitleBySearch": {
+      "add": "Adicionar",
+      "addSuccess": "Legenda adicionada",
+      "download": "Tradução e Sincronia:",
+      "downloadCount": "Downloads: {count}",
+      "downloadFailed": "O download falhou, por favor tente novamente",
+      "downloadSimilarSubtitle": "Baixar para Outros Episódios",
+      "downloadSimilarSubtitleFailed": "Não foi possível criar a tarefa de download de legendas, por favor tente novamente",
+      "downloadSimilarSubtitleSuccess": "Tradução e Sincronia:",
+      "downloadSuccess": "Baixe o sucesso",
+      "downloaded": "Transferido",
+      "downloading": "Baixando",
+      "empty": "Nenhuma legenda relacionada encontrada",
+      "invalidSubtitle": "Legenda inválida",
+      "loading": "Carregando...",
+      "noData": "Nenhuma legenda encontrada",
+      "noDataTips": "Sem conteúdo",
+      "removeSubtitle": "Remova a legenda {label}",
+      "removeTips": "Tem certeza que quer deletar o <Text>{label}</Text> Subtítulo externo?",
+      "sortByRelevance": "Ordenar por relevância",
+      "title": "Adicionar Legendas"
+    },
+    "cleanUseless": {
+      "confirm": "Confirmar exclusão e remoção",
+      "keep": "Mantenha-se na biblioteca",
+      "kept": "Filme mantido, reconecte a montagem e escaneie a biblioteca para restaurar a reprodução",
+      "matched": "Identificado: {matched}",
+      "removing": "Removendo o filme, por favor refresque a página mais tarde",
+      "title": "Arquivos remotos faltando.",
+      "warningInfo": {
+        "baseLabel": "{deleted} desaparecido, {remaining} restante",
+        "desc1": "Os seguintes arquivos estão faltando no diretório de montagem remota.",
+        "desc2": "Se os arquivos foram apagados, selecione \"Confirmar a remoção\", o conteúdo e os dados relacionados serão removidos permanentemente e não poderão ser restaurados.",
+        "desc3": "2. Se o arquivo está faltando devido a uma montagem remota desconectada, selecione \"Mantenha-se na Biblioteca\" para restaurar a reprodução após reconectar.",
+        "limitLabel": "{baseLabel} (mostrando apenas os primeiros arquivos {limit})"
+      }
+    },
+    "confirmDelete": {
+      "associatedVideoFiles": "{count, plural, other {Arquivos de vídeo # associados} =1 {Associado a 1 arquivo de vídeo}}",
+      "deleteAssociatedVideoFiles": "Apague os arquivos de vídeo associados",
+      "deleteFile": "Excluir arquivo permanentemente",
+      "removeAndDeleteFile": "Remover e Excluir Arquivos",
+      "removeOnly": "Remova apenas",
+      "removeTips": "Depois de remover da biblioteca, os arquivos de vídeo selecionados não serão mais digitalizados e adicionados à biblioteca atual.",
+      "versionCount": "{count, plural, other {{title} tem versões #} =1 {{title} tem 1 versão}}"
+    },
+    "createMediaLibrary": {
+      "advancedSettings": {
+        "title": "Configurações avançadas"
+      },
+      "autoScrapSubtitle": {
+        "desc": "Baixe automaticamente as legendas da internet para arquivos de mídia sem legendas incorporadas.",
+        "title": "Transferências automáticas de legendas"
+      },
+      "category": {
+        "canNotModifyCategory": "Não é possível modificar a categoria da biblioteca",
+        "otherCategoryTips": "A biblioteca \"Outros Vídeos\" não vai baixar metadados da internet.",
+        "title": "Categoria de Conteúdo "
+      },
+      "confirmCreate": "Confirmar Criação",
+      "confirmEdit": "Confirmar alterações",
+      "createFailed": "Não foi possível criar a biblioteca, por favor tente novamente",
+      "createMediaLibraryTitle": "Criar Biblioteca",
+      "createSuccess": "Biblioteca criada",
+      "editFailed": "Não foi possível editar a biblioteca, por favor tente novamente",
+      "editMediaLibraryTitle": "Editar configurações da biblioteca",
+      "editSuccess": "Biblioteca editada com sucesso",
+      "failedByScanning": "Biblioteca está sendo escaneada, não pode editar no momento, por favor, tente novamente mais tarde",
+      "fileFilter": {
+        "excludeLessThan": "Excluir arquivos de vídeo menores que",
+        "fileSize": "MB",
+        "rangeTip": "Por favor, digite um número entre {min} e {max}",
+        "title": "Filtro de Arquivos"
+      },
+      "folderSettings": {
+        "addPathButton": "Clique para adicionar a pasta de mídia",
+        "directPlayTips": {
+          "desc1": "Inclui diretório de armazenamento em nuvem, [Clud Storage Priority Direct Link Playback] está ativado",
+          "desc2": "Inclui diretório de armazenamento na nuvem, é recomendável ativar [Linha de reprodução de armazenamento em nuvem]",
+          "title": "Prioridade ao armazenamento em nuvem: Reproduções de links diretos",
+          "viewWarning": "Configurações"
+        },
+        "noAccessibleFolder": "Algumas pastas não podem ser acessadas.",
+        "remotePathTips": {
+          "desc1": "Montagens remotas, especialmente unidades de nuvem, podem ser desconectadas ou estranguladas.",
+          "desc2": "Os arquivos perdidos não são removidos da biblioteca, confirmem primeiro, e depois removam os itens para evitar a exclusão acidental.",
+          "desc3": "As varreduras da WebDAV usam pouca concorrência para evitar restrições no drive da nuvem.",
+          "desc4": "Para arquivos WebDAV, detalhes de vídeo (duração, codec, etc.) são carregados apenas na página de detalhes ou durante a reprodução.",
+          "desc5": "As tarefas de \"Extrair legendas incorporadas\" não se aplicam aos arquivos WebDAV.",
+          "includeRemotePath": "Inclui diretório remoto montado",
+          "title": "Notas remotas de montagem",
+          "viewWarning": "Ver Notas"
+        },
+        "title": "Pasta de mídia",
+        "usageTips": "Por favor, vá para NAS [Configurações do sistema - Apps - Fygo TV] para definir as pastas que a Fygo TV pode acessar.",
+        "viewOperationGuide": "Ver guia"
+      },
+      "libraryAlreadyExists": "A biblioteca já existe",
+      "libraryName": {
+        "title": "Nome da Biblioteca"
+      },
+      "liveSettings": {
+        "importType": {
+          "canNotModifySourceType": "Não é possível modificar o tipo de fonte ao vivo",
+          "desc": "Escolha como importar a fonte ao vivo.",
+          "paste": "Colar conteúdo",
+          "title": "Tipo de fonte ao vivo",
+          "upload": "Carregar arquivo",
+          "url": "Importação de URL"
+        },
+        "refreshInterval": {
+          "desc": "Reservado para refrescar automaticamente a lista de canais M3U mais tarde.",
+          "options": {
+            "hourly": "Por hora",
+            "never": "Nunca",
+            "sixHours": "A cada 6 horas",
+            "threeHours": "A cada 3 horas",
+            "twelveHours": "A cada 12 horas"
+          },
+          "title": "Refresque o intervalo"
+        },
+        "sourceContent": {
+          "contentTooLarge": "O conteúdo é muito grande, até {maxSize} MB é suportado.",
+          "invalidContent": "Por favor, digite conteúdo de fonte ao vivo válido",
+          "placeholder": "#1 tvg-name=\"2GB.au@SD\" tvg-logo=\"logo.png\" group-title=\"News\", 2GB Sydney\nhttp://...",
+          "singleLineTooLong": "Uma única linha é muito longa.",
+          "title": "Colar conteúdo de fonte ao vivo",
+          "tooManyLines": "O conteúdo tem muitas linhas, até as linhas {maxLines} são suportadas."
+        },
+        "sourceFile": {
+          "clear": "Limpar arquivo de fonte ao vivo",
+          "contentTooLarge": "O conteúdo é muito grande, até {maxSize} MB é suportado.",
+          "draggingTips": "Arraste um arquivo txt/m3u para carregar",
+          "dropTips": "Arraste um arquivo aqui, só arquivos txt/m3u são suportados.",
+          "invalidFormat": "Apenas formatos txt, m3u, m3u8 são suportados",
+          "title": "Arquivo de código fonte ao vivo",
+          "uploadFromLocal": "Carregar localmente",
+          "uploadFromNas": "Carregar do NAS"
+        },
+        "sourceName": {
+          "desc": "O formato M3U é recomendado",
+          "empty": "Por favor, digite um nome de fonte ao vivo",
+          "placeholder": "Exemplo: Sports Live Stream Fonte",
+          "title": "Nome da Fonte ao Vivo"
+        },
+        "sourceUrl": {
+          "desc": "O formato M3U é recomendado",
+          "empty": "Por favor, insira um URL de fonte ao vivo",
+          "placeholder": "https://example.com/playlist.m3u",
+          "title": "URL de código vivo"
+        }
+      },
+      "metaAdult": {
+        "desc": "Permitir conteúdo adulto ao pesquisar e baixar metadados de bancos de dados públicos de terceiros.",
+        "title": "Permitir conteúdo adulto em metadados"
+      },
+      "metaLang": {
+        "desc": "Priorize o download de metadados em linguagem preferida, como informações da mídia, informações de elenco, cartazes, etc.",
+        "title": "Idioma de download dos metadados"
+      },
+      "preferLocalNfo": {
+        "desc": "Use os metadados e imagens locais primeiro, só pegue os metadados perdidos online.",
+        "title": "Preferir NFO local e imagens"
+      },
+      "queryFailed": "Não foi possível consultar os detalhes da biblioteca, por favor tente novamente.",
+      "queryNotFound": "Biblioteca não existe, por favor, refresque a página e tente novamente.",
+      "subtitleLang": {
+        "title": "Tradução e Sincronia:"
+      },
+      "viewType": {
+        "flatten": "Aplaudam todos os vídeos",
+        "folder": "Mantenha a Hierarquia da Pasta",
+        "title": "Listar método de organização"
+      }
+    },
+    "cropper": {
+      "aspectRatio": {
+        "freedom": "Liberdade",
+        "title": "Proporção de tela"
+      },
+      "title": "Recortar imagem"
+    },
+    "deleteMediaLibrary": {
+      "content": "Esta operação só remove a biblioteca do servidor de mídia.",
+      "deleteFailed": "A biblioteca de exclusão falhou, por favor tente novamente",
+      "deleteSuccess": "Biblioteca deletada",
+      "title": "A exclusão da biblioteca é irreversível."
+    },
+    "deleteSubtitle": {
+      "fail": "A exclusão falhou, por favor tente novamente",
+      "success": "Excluído com sucesso",
+      "successWithSwitch": "Arquivo de legendas excluído.",
+      "title": "Excluir legenda externa"
+    },
+    "deleteUser": {
+      "content": "Após a exclusão, esse usuário não poderá mais acessar a Fygo TV.",
+      "deleteFailed": "Excluir usuário falhou, por favor tente novamente",
+      "deleteSuccess": "Excluir o sucesso do usuário",
+      "title": "Excluir usuário"
+    },
+    "editMediaLibraryPoster": {
+      "posterType": {
+        "multiple": "Predefinição",
+        "single": "Personalizado"
+      },
+      "title": "Editar capa da biblioteca"
+    },
+    "editMetadata": {
+      "actions": {
+        "removeImage": "Limpar",
+        "reset": "Reiniciar para o padrão",
+        "searchImage": "Pesquisar",
+        "uploadImage": "Carregar do computador"
+      },
+      "add": "Adicionar",
+      "field": {
+        "backdrops": {
+          "label": "Fundo"
+        },
+        "castAndCrew": {
+          "label": "Elenco e Equipe",
+          "placeholder": "Por favor, selecione elenco e tripulação"
+        },
+        "contentRating": {
+          "label": "Classificação de Conteúdo",
+          "placeholder": "Procure ou adicione classificação de conteúdo"
+        },
+        "country": {
+          "label": "Região",
+          "placeholder": "Selecionar região"
+        },
+        "firstAirDate": {
+          "label": "Primeira Data de Ar",
+          "placeholder": "Por favor, selecione o primeiro airdate"
+        },
+        "genres": {
+          "createGuide": "Adicionar Gênero:",
+          "label": "Gênero",
+          "placeholder": "Procure ou adicione gênero"
+        },
+        "lastAirDate": {
+          "label": "Última Data de Ar",
+          "placeholder": "Por favor, selecione a última data aérea"
+        },
+        "logos": {
+          "label": "Logotipo"
+        },
+        "overview": {
+          "label": "Visão geral",
+          "placeholder": "Digite a visão geral"
+        },
+        "personName": {
+          "label": "Nome",
+          "placeholder": "Digite um nome"
+        },
+        "posters": {
+          "label": "Cubra"
+        },
+        "profile": {
+          "label": "Perfil"
+        },
+        "rating": {
+          "label": "Classificação",
+          "placeholder": "Digite classificação"
+        },
+        "releaseDate": {
+          "label": "Data de lançamento",
+          "labelAlias": "Data do ar",
+          "placeholder": "Selecione a data de lançamento",
+          "placeholderAlias": "Por favor, selecione a data de transmissão"
+        },
+        "title": {
+          "label": "Título",
+          "placeholder": "Digite o título"
+        }
+      },
+      "lockAllMetadata": "Bloquear todos os metadados",
+      "title": "Editar metadados",
+      "validation": {
+        "lastAirDateNotEarlierThanFirst": "O último encontro aéreo não pode ser mais cedo do que o primeiro.",
+        "maxLength": "Não pode exceder os caracteres {maxLength}",
+        "notLaterThanToday": "Encontro não pode ser mais tarde do que hoje",
+        "rating": {
+          "decimalPlaces": "A avaliação só pode ter casas decimais {decimalPlaces}",
+          "max": "A avaliação não pode exceder {max}",
+          "min": "A classificação não pode ser menor que {min}"
+        },
+        "required": "Não pode estar vazio",
+        "screenshotGenerateFailed": "A geração de imagem falhou"
+      }
+    },
+    "editNewUserPermission": {
+      "accessibleMediaLibrary": "Acesso à Biblioteca",
+      "content": "Usado para definir o intervalo de bibliotecas que outros usuários do NAS podem acessar quando eles primeiro se registrarem e se conectarem à Fygo TV. A seguinte é a configuração padrão, e a permissão de cada usuário pode ser personalizada e modificada com base nisso.",
+      "editFailed": "A operação falhou",
+      "editSuccess": "Alterações salvas",
+      "permissionSettings": {
+        "adminDefault": "Administre o acesso padrão a todas as bibliotecas",
+        "all": "Permitir acesso a todas as bibliotecas",
+        "allTips": "Inclui futuras bibliotecas adicionadas",
+        "none": "Sem acesso a qualquer biblioteca",
+        "part": "Permitir o acesso apenas a bibliotecas selecionadas"
+      },
+      "title": "Permissão padrão para novo usuário"
+    },
+    "editUser": {
+      "confirmPassword": "Confirmar senha",
+      "createUserSuccess": "Criar sucesso do usuário",
+      "editUserTitle": "Editar configurações do usuário",
+      "newPasswordTips": "Depois de definir uma nova senha, o usuário precisará entrar novamente.",
+      "newUserTitle": "Novo usuário"
+    },
+    "manageEpisodes": {
+      "actionResults": {
+        "deleteFailed": "A exclusão falhou, por favor tente novamente",
+        "deleteSuccess": "Excluído com sucesso",
+        "rescrapFailed": "A partida falhou, por favor tente novamente",
+        "rescrapSuccess": "Combinando em progresso, por favor, refresque a página mais tarde."
+      },
+      "confirmDelete": {
+        "titlePrefix": "{markedForDeletionCount, plural, other {Excluir}}",
+        "titleSuffix": "{markedForDeletionCount, plural, other { - Arquivos #} =1 { - Um arquivo}}"
+      },
+      "episodeNumberTips": "Para temporada especial, digite \"0\"",
+      "episodeSettings": {
+        "episode": "Episódio",
+        "revert": "Reverter",
+        "season": "Temporada"
+      },
+      "noData": "Sem episódios",
+      "noMarkedForDeletion": "Sem episódios marcados para exclusão",
+      "seasonTitle": "{tvTitle} {seasonNoTitle}",
+      "tabs": {
+        "allFiles": "Todos os arquivos",
+        "markedForDeletion": "Marcado para exclusão",
+        "multipleVersions": "Várias versões",
+        "unknownEpisode": "Episódio Desconhecido"
+      }
+    },
+    "managePerson": {
+      "addPersonTitle": "Adicionar elenco e tripulação",
+      "createPersonTag": "Novo",
+      "createPersonTips": "Adicionar elenco e equipe: {name}",
+      "editPersonTitle": "Editar elenco e tripulação",
+      "field": {
+        "job": {
+          "label": "Trabalho",
+          "placeholder": "Por favor, selecione o trabalho"
+        },
+        "name": {
+          "label": "Nome",
+          "placeholder": "Buscar ou criar pessoa"
+        },
+        "role": {
+          "label": "Papel",
+          "placeholder": "Digite o papel"
+        }
+      }
+    },
+    "manageVersions": {
+      "rescrapButton": "Identifique-se como outro título",
+      "unscrapButton": "Não identificar",
+      "versionCount": "{count, plural, =1 {1 versão} other {Versões #}}"
+    },
+    "refreshMetadata": {
+      "confirm": "Confirmar atualização",
+      "media": {
+        "content": "Esta ação atualizará os metadados dos vídeos selecionados, incluindo metadados de mídia, cartazes e legendas, o mesmo conteúdo só será atualizado uma vez em 10 minutos."
+      },
+      "person": {
+        "content": "Esta operação irá atualizar os metadados da pessoa selecionada, incluindo: informações pessoais, cartazes, etc. O mesmo conteúdo será executado apenas uma vez em 10 minutos."
+      },
+      "refreshSuccess": "Atualizando metadados, por favor, refresque a página mais tarde",
+      "selectRefreshMethod": {
+        "complementMissing": "Apenas metadados desaparecidos",
+        "replaceAll": "Substitua todos os metadados",
+        "title": "Selecione o método de atualização:"
+      }
+    },
+    "scrapVideo": {
+      "episodeNumber": "Número do Episódio",
+      "episodeNumberPlaceholder": "Opcional",
+      "filePathInfo": {
+        "collapse": "Recolher",
+        "title": "Localização do Arquivo",
+        "viewAll": "Total de itens do {count}"
+      },
+      "nameDisplay": {
+        "title": "Identificação"
+      },
+      "notAllowZero": "{label} não é permitido ser 0",
+      "scrapFailed": "A partida falhou, por favor tente novamente",
+      "scrapSuccess": "Combinar sucesso, por favor atualizar a página mais tarde para ver as últimas informações",
+      "searchBox": {
+        "placeholder": {
+          "imdbId": "Digite ID IMDb",
+          "title": "Digite o título",
+          "tmdbId": "Digite o ID do TMDB"
+        },
+        "search": "Pesquisar",
+        "seasonCount": "{count, plural, =1 {1 Temporada} other {# Seasons}}",
+        "title": "Procure por título"
+      },
+      "searchSource": {
+        "imdbId": "ID do IMDb",
+        "title": "Título",
+        "tmdbId": "ID do TMDB"
+      },
+      "seasonNumber": "Número da temporada",
+      "seasonNumberPlaceholder": "Opcional",
+      "seasonNumberPlaceholderSuffix": " Deixe em branco para a 1a temporada",
+      "specialEpisodeTips": "(Enter \"0\" para Especial)",
+      "title": "Identifique Manual"
+    },
+    "searchImage": {
+      "guide": "Selecione a imagem para {usage}:",
+      "imageLoadFailed": "O carregamento da imagem falhou, por favor selecione outra imagem",
+      "noData": "Nenhum resultado encontrado",
+      "selectRequired": "Por favor, selecione a imagem",
+      "title": "Procurar imagem",
+      "usage": {
+        "backdrop": "Fundo",
+        "logo": "Logotipo",
+        "poster": "Pôster",
+        "profile": "Pessoa"
+      }
+    },
+    "selectSeasons": {
+      "score": "{score}",
+      "totalSeasons": " {count, plural, =1 {1 Temporada} other {# Seasons}}"
+    },
+    "sortMediaLibrary": {
+      "confirm": "Confirmar alterações",
+      "currentNoLibrary": "Nenhuma biblioteca no momento",
+      "sort": "Ordenar",
+      "sortFailed": "A ordenação falhou",
+      "sortSuccess": "Ordenando o sucesso",
+      "sorting": "Modificando",
+      "title": "Modificar a Biblioteca Ordenar"
+    },
+    "thoroughDeleteFile": {
+      "confirm": "Excluir arquivo permanentemente",
+      "content": "Tem certeza que quer excluir o arquivo selecionado?",
+      "fail": "A exclusão falhou, por favor tente novamente",
+      "success": "Excluído com sucesso",
+      "title": "Excluir arquivo permanentemente"
+    },
+    "unbanUser": {
+      "content": "Tem a certeza de que pretende desbloquear este utilizador?",
+      "fail": "Unban falhou, por favor tente novamente",
+      "success": "Desbloqueado com sucesso",
+      "title": "Usuário Unban",
+      "unbanning": "Desembaraçar..."
+    },
+    "unscrap": {
+      "confirm": "Confirmar remoção",
+      "content": "Não identificar este arquivo irá revertê-lo para uma exibição baseada em arquivos sob a categoria \"Outros\", a identificação automática irá parar, mas você pode identificá-lo manualmente a qualquer hora.",
+      "fail": "Não foi possível remover a identificação.",
+      "success": "Identificação removida",
+      "title": "Remover identificação",
+      "unscraping": "Removendo a identificação..."
+    }
+  },
+  "player": {
+    "advancedSettings": {
+      "forceH264": {
+        "desc": "Tente habilitar quando a reprodução tiver áudio, mas sem imagem.",
+        "disabledReason": "O vídeo atual já usa H.264.",
+        "title": "Converta HEVC em H.264"
+      },
+      "sdrColor": {
+        "desc": "Ativar quando a imagem parecer fraca; funciona em dispositivos sem suporte HDR.",
+        "disabledReason": "O vídeo atual já usa SDR.",
+        "title": "Forçar mapeamento de tom para SDR"
+      },
+      "title": "Configurações avançadas"
+    },
+    "audioOnly": {
+      "title": "Este canal só suporta streaming ao vivo"
+    },
+    "audioSettings": {
+      "changeFailed": "A troca falhou",
+      "changing": "Mudando de áudio...",
+      "changingTips": "Mudando para: {language} {codec_name}",
+      "notSupportAudioTips": "A reprodução de links diretos na web não suporta a troca de áudio."
+    },
+    "commonSettings": {
+      "advanced": "Avançado",
+      "autoplay": "AutoPlay Próximo",
+      "title": "Configurações"
+    },
+    "error": {
+      "applicationError": {
+        "decode": "Navegador decodificar erro",
+        "decoder": "Erro de decodificação",
+        "downloadFailed": "Erro de download de vídeo",
+        "emeHijack": "Conflito de mídia criptografado",
+        "format": "Erro de formato",
+        "mediaErrAborted": "Reprodução da mídia interrompida",
+        "mediaErrCodecNotSupported": "Codec não suportado",
+        "mediaErrDecode": "Erro de decodificação da mídia",
+        "mediaErrNetwork": "Erro de rede",
+        "mediaErrSrcNotSupported": "Fonte de mídia não suportada",
+        "mediaErrUrlEmpty": "O URL da mídia está vazio",
+        "mse": "Fluxo anexar erro",
+        "mseAddSb": "MSE adicionar erro SourceBuffer",
+        "mseAppendBuffer": "MSE adiciona erro de buffer",
+        "mseChangeType": "Erro de mudança de tipo MSE",
+        "mseFull": "MSE buffer cheio",
+        "mseHijack": "Conflito de fluxo de mídia",
+        "mseOther": "MSE outro erro",
+        "network": "Erro de rede",
+        "notSupported": "Navegador não suporta este formato de vídeo",
+        "parse": "Erro de análise",
+        "runtime": "Erro de sintaxe",
+        "timeout": "Tempo de reprodução"
+      },
+      "errorGuardDetails": {
+        "bitmapError": "Transcodificação de hardware não disponível, não pode reproduzir legendas gráficas",
+        "closeSubtitle": "Feche a reprodução de legendas",
+        "directLinkError": {
+          "fallbackReason": "A conexão de montagem de armazenamento em nuvem desconectada, controle de risco de armazenamento em nuvem desencadeada, armazenamento em nuvem restringe operações não-membro, navegador não suporta este tipo de arquivo.",
+          "m3u8Error": "A análise de arquivos transcodificados da nuvem falhou, por favor, tente mudar para a reprodução original.",
+          "maybe": "É possível",
+          "msgPrefix": "{cloudStorageLabel} erro de reprodução de link direto, razões {maybe}:",
+          "otherQualitiesTips": "Tente mudar para outras resoluções.",
+          "proxyErrorTips": "{cloudStorageLabel} Erro de reprodução de proxy do NAS, possíveis razões: conexão de armazenamento na nuvem desconectada, controle de risco acionado, restringe operações não-membros.{apiErrorCode})"
+        },
+        "goBack": "Voltar",
+        "gpuEncodeError": {
+          "enableGpuFailed": "A ativação do GPU{gpuPrefer} falhou",
+          "resolutionNotSupport": {
+            "play": "Transcodificação de hardware falhou, jogar outra resolução?",
+            "reason": "A GPU atual não suporta codificação {codecName} {resolution}, {suffix}",
+            "resetQuality": "Não conseguiu mudar de resolução"
+          }
+        },
+        "live": {
+          "channelNotFound": "O canal não existe",
+          "formatNotSupported": "Este formato de canal não é suportado",
+          "lineAudioOnly": "A linha selecionada para este canal só suporta transmissão ao vivo de áudio",
+          "lineUnavailable": "A linha selecionada para este canal não pode ser tocada",
+          "permissionDenied": "Sem permissão para assistir este canal",
+          "sourceUnavailable": "Este canal está temporariamente indisponível",
+          "switchLine": "Mudar de Linha"
+        },
+        "liveSourceUnavailableForum": {
+          "reason": "Este canal está temporariamente indisponível",
+          "toLearnMore": "<Text>Visitar o </Text><OfficialForum></OfficialForum><Text> para mais opções.</Text>"
+        },
+        "navToEnableCPU": {
+          "reason": "A GPU não pode decodificar este formato de vídeo.",
+          "toEnable": "<Text>{reason}Vá para</Text><EnableGPU></EnableGPU><Text>para ativar \"Auto switch to CPU decodificação\"</Text>"
+        },
+        "navToSetCachePath": {
+          "contactAdmin": "Por favor, contate o administrador para verificar as configurações do servidor",
+          "reason": "Erro de localização temporária do cache do arquivo de reprodução",
+          "toCheck": "<Text>Por favor, vá para</Text><ServerSettings></ServerSettings><Text>para verificar e tentar novamente</Text>"
+        },
+        "networkUnavailable": "Rede indisponível",
+        "notEnoughSpace": {
+          "actionTips": "Por favor, verifique e tente novamente.",
+          "reason": "Capacidade insuficiente na reprodução do arquivo temporário salvar o local."
+        },
+        "officialHelpLinkLabel": "Centro de Ajuda",
+        "playOtherResolution": "Jogue outra qualidade",
+        "playRemux": "Tocar original",
+        "playRemuxForDirectLink": "Tocar original",
+        "retry": "Tentar novamente",
+        "serverSettingsLinkLabel": "[Configurações do servidor]"
+      },
+      "errorGuardLabel": {
+        "noStrmPermission": "Você não tem permissão para jogar links neste arquivo STRM.",
+        "subtitleNotFound": "Arquivo de legendas não encontrado, possivelmente excluído ou movido",
+        "unknown": "Desculpe, a reprodução falhou",
+        "videoNotFound": "Arquivo de vídeo não encontrado, possivelmente excluído ou movido"
+      },
+      "nonFatalTips": {
+        "audioTranscodingFail": {
+          "content": "A transcodificação de áudio selecionada falhou, por favor mude para outro áudio.",
+          "title": "A transcodificação de áudio falhou"
+        },
+        "subtitleTranscodingFail": {
+          "content": "A transcodificação da legenda selecionada falhou, por favor mude para outra legenda",
+          "title": "A transcodificação da legenda falhou"
+        }
+      },
+      "playbackErrorTips": {
+        "file": {
+          "content": "<Text>{fileName}</Text> Não conseguiu jogar. {reason}.",
+          "title": "A reprodução falhou"
+        },
+        "subtitle": {
+          "getContentFailed": "Não consegui o conteúdo das legendas, por favor, tente mudar para outra legenda.",
+          "title": "A troca de legendas falhou"
+        },
+        "video": {
+          "content": "A transcodificação de vídeo selecionada falhou, por favor mude para outro vídeo.",
+          "title": "A reprodução falhou"
+        }
+      }
+    },
+    "fastForward": {
+      "autoJumpToLastWatchPosition": "Pulou para sua última posição automaticamente.",
+      "fastForward10Seconds": "Adiante 10s",
+      "nextVideo": "Próximo Vídeo",
+      "restartPlay": "Reiniciar",
+      "rewind10Seconds": "Rebobine 10s"
+    },
+    "fullscreen": {
+      "enterFullscreen": "Tela cheia",
+      "exitFullscreen": "Saia da tela cheia"
+    },
+    "header": {
+      "live": "Viva",
+      "playDetails": "Detalhes da reprodução"
+    },
+    "live": {
+      "line": {
+        "label": "Linha {index}",
+        "title": "Linha"
+      }
+    },
+    "netdisk": {
+      "playMode": {
+        "direct": {
+          "description": "Mais rápido e amigável aos dados.",
+          "label": "Reproduções da Cloud Drive"
+        },
+        "proxy": {
+          "description": "Troque quando cores ou áudio parecerem anormais.",
+          "label": "Reprodução por proxy do NAS"
+        }
+      },
+      "playModeSelector": {
+        "desc1": "Você está tocando um arquivo de armazenamento na nuvem, velocidade e qualidade dependem das regras do provedor.",
+        "desc2": "Mude o modo de reprodução se encontrar problemas.",
+        "recommend": "Recomendado",
+        "switchSuccess": "Mudou o modo de reprodução para {label}.",
+        "title": "Modo de reprodução",
+        "unsupported": "A reprodução de links diretos não é suportada na web para esse provedor."
+      }
+    },
+    "netdiskResolution": {
+      "noSoundTips": "Nenhum áudio na qualidade original ligação direta",
+      "noSoundTipsContent": "Devido às limitações do navegador, a reprodução direta da qualidade original pode resultar em nenhum som.",
+      "notSupportTips": "A reprodução de links diretos não é suportada na web para esta resolução.",
+      "recommendTips": "Risco de estrangulamento mais baixo, escolha isso primeiro.",
+      "title": "Qualidade do vídeo"
+    },
+    "pip": {
+      "title": "Foto em Figura"
+    },
+    "play": {
+      "pause": "Pausar",
+      "play": "Reproduzir",
+      "replay": "Reiniciar"
+    },
+    "playbackRate": {
+      "default": "Velocidade",
+      "switchTo": "Mudando para a velocidade {rate}X"
+    },
+    "playlist": {
+      "autoSkipEndingTips": "Saltando fora e tocando o próximo episódio em {count}s",
+      "autoSkipEndingTipsLast": "Saltando fora em {count}s",
+      "autoSkipOpening": "Introduzido",
+      "autoplay": {
+        "nextVideo": "{prefix} próximo vídeo",
+        "prefix": "A seguir: "
+      },
+      "cancelSkip": "Cancele o salto",
+      "noData": "A lista de reprodução está vazia",
+      "playEnd": {
+        "backToHome": "Voltar ao início",
+        "replay": "Reiniciar"
+      },
+      "total": "{count, plural, other {# itens} =1 {1 item}}",
+      "watched": "Assistido"
+    },
+    "resolution": {
+      "auto": "Automático",
+      "changeFailed": "Não conseguiu mudar a resolução{suffixMsg}",
+      "changeResolutionTips": "Mudando resolução para: {tips}",
+      "custom": "Personalizado",
+      "customTitle": "Qualidade Personalizada",
+      "extraRemuxLabel": "(Remux)",
+      "ignore": "Ignorar",
+      "poorNetworkTips": "A rede está instável <AutoText>{auto}</AutoText> ou <IgnoreText>{ignore}</IgnoreText>.",
+      "remux": "Original",
+      "title": "Qualidade do vídeo"
+    },
+    "seek": {
+      "back": "Rebobine",
+      "forward": "Avante",
+      "seekTo": "{direction} para: {time}"
+    },
+    "skipSettings": {
+      "durationLabel": "Duração de {typeLabel}",
+      "ending": {
+        "setToEnding": "Definir os {playingTimeDisplay} restantes como encerramento",
+        "title": "Encerramento"
+      },
+      "limit": {
+        "end": "Fim",
+        "exceedAll": "A abertura e o encerramento excedem a duração do vídeo",
+        "exceedDuration": "Excede a duração do vídeo",
+        "exceedEnding": "O encerramento não pode ultrapassar {max}",
+        "exceedOpening": "A abertura não pode ultrapassar {max}",
+        "max": "10 min",
+        "start": "Iniciar"
+      },
+      "opening": {
+        "setToOpening": "Definir {playingTimeDisplay} como abertura",
+        "title": "Abertura"
+      },
+      "reset": "Redefinir",
+      "saveSuccess": "Configurações salvas",
+      "scopeOfEffect": "Aplica-se a \"{tvTitle}\" {season}",
+      "status": {
+        "all": "Definido",
+        "ending": "Encerramento definido",
+        "none": "Não definido",
+        "opening": "Abertura definida"
+      },
+      "title": "Pular abertura e encerramento"
+    },
+    "strm": {
+      "changePlayModeTips": "Transmitindo diretamente o arquivo STRM"
+    },
+    "subtitleSettings": {
+      "adjust": "Ajustar",
+      "directLinkTips": {
+        "content": "Devido às restrições do provedor de nuvem, transcodificação direta não pode carregar legendas incorporadas.",
+        "title": "Legendas incorporadas não disponíveis em jogo direto"
+      },
+      "disabledAdjustReason": {
+        "subtitleDisabled": "As legendas estão desligadas.",
+        "subtitleFormatNotSupported": "Este formato de legendas não suporta ajustes."
+      },
+      "fontSize": {
+        "assNotSupportFontSizeTips": "Legendas de ASS não suportam mudar o tamanho da fonte.",
+        "label": "Tamanho da Fonte",
+        "max": "Maior",
+        "min": "Menor"
+      },
+      "notSupportBuiltInSubtitleTips": "A reprodução de links diretos não suporta a troca de legendas.",
+      "notSupportSubtitleTips": "A reprodução de links diretos da Web não suporta esse subtítulo.",
+      "offset": {
+        "advance": "Avançar {seconds}S",
+        "advanceLabel": "+{seconds}S",
+        "delay": "Atrasar {seconds}S",
+        "delayLabel": "-{seconds}S",
+        "label": "Deslocar",
+        "second": "S",
+        "vttNotSupportOffsetTips": "Deslocamentos não são suportados para segmentos de VTT."
+      },
+      "position": {
+        "assNotSupportPositionTips": "Legendas de ASS não suportam ajustes de posição.",
+        "bottom": "Fundo",
+        "label": "Posição",
+        "top": "Topo"
+      },
+      "reset": "Redefinir",
+      "switchSubtitle": {
+        "switchFailedByGpuBusy": "A GPU está ocupada, trocando de legendas falhou",
+        "switchFailedByNotFound": "Arquivo de legendas excluído.",
+        "switchTo": "A legenda está mudando para: {target}",
+        "switching": "Mudando de legenda"
+      },
+      "title": "Ajustar a legenda"
+    },
+    "transcodeDecodeMethod": {
+      "nvdec": "NVDEC decodificação",
+      "qsv": "Decodificação QSV",
+      "rkmpp": "Decodificação RKMPP",
+      "soft": "Decodificação de Software",
+      "v4l2_m2m": "V4L2 M2M decodificação",
+      "vaapi": "Decodificação de VAAPI",
+      "vulkan": "Decodificação Vulkan"
+    },
+    "transcodeEncodeMethod": {
+      "nvenc": "Codificação NVENC",
+      "qsv": "Codificação QSV",
+      "qsvLow": "QSV codificação de baixa tensão",
+      "rkmpp": "Código RKMPP",
+      "soft": "Codificação de Software",
+      "v4l2_m2m": "V4L2 M2M codificação",
+      "vaapi": "Codificação da VAAPI",
+      "vulkan": "Codificação Vulkan"
+    },
+    "transcodingReason": {
+      "1": "Qualidade de vídeo por configurações",
+      "2": "Legenda:",
+      "3": "Convertendo legendas para segmentos VTT",
+      "4": "Conversão de Formato de Vídeo",
+      "5": "Conversão de Formato de Áudio",
+      "6": "Mapeamento de tons"
+    },
+    "videoDetails": {
+      "bufferingTime": "Duração do buffer",
+      "corruptedFrames": "Frames corrompidos",
+      "decodeMethod": "Método de decodificação",
+      "directLinkPlay": "Reproduções da Cloud Drive",
+      "directPlay": "Reproduzir Link direto",
+      "droppedFrames": "Frames largados",
+      "enableGPU": "GPU em uso",
+      "encodeMethod": "Método de codificação",
+      "mediaSourceInfo": "Informação da Fonte da Mídia",
+      "playType": "Tipo de reprodução",
+      "playbackInfo": "Informações sobre a reprodução",
+      "separator": "; ",
+      "strmDirectLinkPlay": "Fluxo direto de STRM",
+      "symbol": ": ",
+      "transcodedPlay": "Reproduções Transcodificadas",
+      "transcodingRate": "Taxa de Transcodificação de Quadros",
+      "transcodingReason": "Transcodificar a Razão"
+    },
+    "videoFillSetting": {
+      "default": "Predefinição",
+      "title": "Proporção de tela"
+    },
+    "volume": {
+      "currentVolume": "Volume atual: {volume}%"
+    }
+  },
+  "settings": {
+    "account": {
+      "confirmPassword": "Confirmar senha",
+      "confirmPasswordPlaceholder": "Digite a senha novamente",
+      "newPassword": "Nova Senha",
+      "newPasswordPlaceholder": "Digite a senha",
+      "pageTitle": "Conta - mude de senha",
+      "saveChanges": "Salvar mudanças",
+      "saveSuccess": "Alterações salvas"
+    },
+    "appearance": {
+      "localeSettings": {
+        "title": "Idioma da interface"
+      },
+      "pageTitle": "Conta - Aparência",
+      "posterSettings": {
+        "resolution": "Resolução",
+        "score": "Classificação",
+        "title": "Estilo dos cartões",
+        "watched": "Assistido"
+      },
+      "themeSettings": {
+        "dark": "Escuro",
+        "light": "Claro",
+        "system": "Seguir o sistema",
+        "title": "Modo de tema"
+      }
+    },
+    "library": {
+      "actions": "Ações",
+      "addMediaLibrary": "Nova Biblioteca",
+      "category": "Categoria",
+      "deleteMediaLibrary": "Excluir a Biblioteca",
+      "editMediaLibrary": "Editar Biblioteca",
+      "lastUpdateTime": "Última atualização",
+      "maxMediaLibraryCount": "Você só pode adicionar bibliotecas de mídia {count}",
+      "mediaLibrary": "Biblioteca",
+      "mediaLibraryFolder": "Pasta de mídia",
+      "mediaLibraryFolderViewAll": "Você pode ver a lista completa de pastas na interface de modificação da biblioteca",
+      "mediaLibraryFolderViewAllTips": "e outros {count}",
+      "mediaLibraryScanning": "A biblioteca está sendo escaneada, não pode criar tarefas de digitalização duplicadas.",
+      "noData": "Nenhum dado",
+      "pageTitle": "Servidor de mídia - Biblioteca",
+      "pleaseCreateMediaLibrary": "Por favor, crie uma biblioteca primeiro",
+      "status": {
+        "createScanTaskFailed": "Criar tarefa de digitalização falhou, por favor tente novamente",
+        "createScanTaskSuccess": "Tarefa de digitalização criada",
+        "defaultTips": "Pesquisando Biblioteca",
+        "scanningFileTips": "Há tarefas de digitalização em andamento sob a biblioteca.",
+        "scanningLibraryTips": "A biblioteca atual está sendo escaneada, não pode criar tarefas de digitalização duplicadas."
+      }
+    },
+    "preference": {
+      "audioLanguage": {
+        "desc": "Prefiro usar áudio na língua preferida, e mudar para outras línguas durante a reprodução.",
+        "title": "Linguagem de Áudio Preferida"
+      },
+      "pageTitle": "Conta - Preferências de reprodução",
+      "subtitleLanguage": {
+        "desc": "Prefiro baixar e usar legendas na língua preferida, e mudar para outras línguas durante a reprodução.",
+        "title": "Linguagem de legendas preferida"
+      }
+    },
+    "server": {
+      "adminOnly": "Apenas administradores",
+      "allUsers": "Todos os usuários",
+      "allowDirectLinkPlayUsers": "Usuários permitidos reprodução direta",
+      "allowDirectLinkPlayUsersDesc": "Por favor, evite a reprodução frequente de vários endereços IP para evitar o controle de risco de armazenamento em nuvem.",
+      "cacheLocation": "Reproduzir localização de cache temporária",
+      "cacheLocationDesc": "Especifique o local de armazenamento dos arquivos temporários gerados durante a reprodução, o desempenho do disco rígido do local selecionado afetará a fluência da reprodução.",
+      "directLinkPlay": "Priorize a reprodução direta do armazenamento na nuvem ",
+      "directLinkPlayDesc": "Ao reproduzir arquivos de armazenamento na nuvem, priorizar links diretos para reprodução online pode melhorar significativamente a velocidade de reprodução.",
+      "directLinkPlaySettingsTitle": "Reproduzir Link direto",
+      "enableGPUAcceleratedTranscoding": "Ativar GPU Acelerada Transcodificação",
+      "gpuNotSupportDecodeFormat": "Mude automaticamente para a decodificação da CPU quando a GPU não suporta formatos de filmes decodificados.",
+      "gpuNotSupportDecodeFormatDesc": "Recomendado para permitir, particularmente para GPUs de baixo nível, evitar falhas de transcodificação.",
+      "metaDataSaveLocation": "Localização de armazenamento de metadados da mídia",
+      "metaDataSaveLocationDesc": "Especifique o local de armazenamento para metadados de mídia e imagens geradas por raspagem.",
+      "monitorMediaFileUpdate": "Monitoramento de arquivos de mídia em tempo real",
+      "monitorMediaFileUpdateDesc": "Atualizar automaticamente a biblioteca de mídia quando os arquivos de mídia são adicionados ou alterados.",
+      "pageTitle": "Servidor de mídia - Configurações",
+      "pleaseSelectLocation": "Por favor, selecione {location}",
+      "pleaseSelectPreferredGPU": "Por favor, selecione a GPU preferida",
+      "pleaseSelectPreferredLanguage": "Por favor, selecione o idioma preferido",
+      "pleaseSelectUser": "Por favor, selecione usuário",
+      "preferredGPU": "GPU preferida",
+      "preferredLanguage": "Linguagem Preferida",
+      "preferredLanguageDesc": "Como a opção padrão para configurações relacionadas à linguagem, como a linguagem de legendas, pode ser modificada separadamente na configuração de cada biblioteca.",
+      "rebuild": "Reconstruir",
+      "rebuildIndex": "Reconstruir o Índice de Busca",
+      "rebuildIndexDesc": "Recria o índice de busca para corrigir anomalias de busca causadas por eventos extremos como perda de energia.",
+      "rebuilding": "Reconstruindo",
+      "resetToDefaultLocation": "Reiniciar para o local padrão",
+      "systemDiagnosis": "Diagnóstico do Sistema"
+    },
+    "task": {
+      "duration": {
+        "dynamic": "Duração {duration}",
+        "lessThan1Minute": "Menos de 1 minuto"
+      },
+      "lastRunStartTime": "Última corrida em {time}",
+      "libraryTask": {
+        "desc": "Verifique a adição e exclusão de arquivos de mídia."
+      },
+      "pageTitle": "Servidor de mídia - Agenda de tarefas",
+      "scheduledTask": {
+        "desc": "Executar tarefas automaticamente à meia-noite para melhorar a experiência de usar a TV Fygo.",
+        "offFailed": "Não foi possível fechar",
+        "offSuccess": "Fechado",
+        "onFailed": "Não conseguiu abrir",
+        "onSuccess": "Abrido",
+        "title": "Execute Tarefa na Agenda"
+      },
+      "subtitleTask": {
+        "desc": "Extraia legendas gráficas de arquivos de alta definição e legendas de efeito especial.",
+        "title": "Extrair legendas incorporadas"
+      }
+    },
+    "users": {
+      "accessibleMediaLibrary": "Acesso à Biblioteca",
+      "actions": "Ações",
+      "addUser": "Novo Usuário",
+      "all": "Todos",
+      "bannedTips": "Será temporariamente banido devido a múltiplos erros de entrada de senha. {time}.",
+      "defaultPermission": "Permissão padrão do usuário novo",
+      "deleteUser": "Excluir usuário",
+      "editUser": "Editar usuário",
+      "lastLoginTime": "Último Acesso",
+      "nasAccountLogin": "Login da Conta NAS",
+      "noData": "Nenhum",
+      "noLoginRecord": "Sem registro de acesso",
+      "pageTitle": "Servidor de mídia - Usuários",
+      "username": "Nome de usuário"
+    }
+  },
+  "stream": {
+    "audio": {
+      "audioSpecs": {
+        "dolbyAtmos": "Dolby Atmos",
+        "dolbySurround": "Dolby Surround",
+        "dts": "DTS",
+        "dtsHD": "DTS-HD",
+        "others": "Outros",
+        "stereo": "Estéreo",
+        "tooltip": "Especificações de áudio atuais: {value}"
+      },
+      "audioWithLanguage": "{langLabel} Áudio",
+      "channels": "Canais de Áudio",
+      "channelsShotName": "Canais",
+      "encoder": "Codec de áudio",
+      "name": "Áudio",
+      "noAudioTips": "Sem áudio"
+    },
+    "details": {
+      "defaultSuffix": "Predefinição",
+      "fields": {
+        "aspectRatio": "Proporção de tela",
+        "bitDepth": "Profundidade Um pouco",
+        "bitrate": "Taxa de bits",
+        "channels": "Canais",
+        "codec": "Codec",
+        "colorPrimaries": "Primários de cores",
+        "colorSpace": "Espaço de cor",
+        "colorTransfer": "Transferência de Cores",
+        "default": "Predefinição",
+        "encoder": "Codec",
+        "external": "Externas",
+        "forced": "Forçado",
+        "frameRate": "Taxa de fotogramas",
+        "interlaced": "Entrelaçado",
+        "language": "Idioma",
+        "layout": "Disposição dos canais",
+        "level": "Nível",
+        "pixelFormat": "Formato de píxel",
+        "profile": "Perfil",
+        "range": "Alcance Dinâmico",
+        "rangeShotName": "Alcance Dinâmico",
+        "refs": "Frames de referência",
+        "resolution": "Resolução",
+        "sampleRate": "Taxa de amostragem",
+        "wrapper": "Contêineres"
+      },
+      "title": "Detalhes da Mídia de Arquivos"
+    },
+    "file": {
+      "fileSize": "Tamanho do Arquivo"
+    },
+    "pollingTips": "Informações de vídeo a analisar...",
+    "subtitle": {
+      "externalName": "Subtítulo Externo",
+      "externalSuffix": "Externas",
+      "hiddenSubtitle": "Legendas Fora",
+      "name": "Legendas",
+      "noSubtitleTips": "Sem legendas",
+      "notSupportedExternalSubtitleFormatTips": "Este formato de legenda externa não é suportado.",
+      "subtitleWithLanguage": "{langLabel} Legenda"
+    },
+    "video": {
+      "name": "Vídeo",
+      "videoColorRange": {
+        "dolby": "Dolby",
+        "dolbyVision": "Dolby Vision",
+        "hdr10": "HDR10",
+        "hlg": "HLG",
+        "others": "Outro",
+        "sdr": "SDR",
+        "tooltip": "Tipo de vídeo atual: {value}"
+      },
+      "videoResolution": {
+        "1080p": "1080P",
+        "480p": "480P",
+        "4k": "4K",
+        "720p": "720P",
+        "8k": "8K",
+        "others": "Outros",
+        "tooltip": "Qualidade atual do vídeo: {value}"
+      }
+    }
+  },
+  "ui": {
+    "select": {
+      "createGuide": "Criar",
+      "customGroupLabel": "Personalizado",
+      "defaultGroupLabel": "Predefinição"
+    }
+  }
+}

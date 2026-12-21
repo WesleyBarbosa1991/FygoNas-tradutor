@@ -48,7 +48,7 @@ DESKTOP_APPS = {
     "trim.file-manager":"fileManager",
     "trim.file-manager.setting":"fileManagerSetting",
     "trim.log-center":"logCenter", "trim.media":"mediaCenter",
-    "trim.photos":"photos", "trim.file-manager.trash":"recycleBin",
+    "trim.photos":"photos", "trim.photos.main":"photos", "trim.file-manager.trash":"recycleBin",
     "trim.resource-manager":"resourceManager", "trim.setting":"setting",
     "trim.snapshots":"snapshots", "trim_core":"system", "trim.vm":"vm",
 }
@@ -385,6 +385,843 @@ def catalog_rewrite(target, wire, encoding):
         return None
 
 
+# Docker uses its own i18next/Tolgee configuration and independent locale tree.
+# Keep its patch optional: a new or missing Docker build must not suspend the
+# translated FygoOS desktop. The original Docker assets remain untouched.
+DOCKER_INDEX = "apps/docker/assets/index-BCkU14oN.js"
+DOCKER_EN = "apps/docker/locales/en-US/translation.json"
+DOCKER_PT = "/apps/docker/locales/pt-BR/translation.json"
+DOCKER_HASHES = {
+    DOCKER_INDEX: "9b517f50de316384615fb4fa2f2e06e1067b69def3ff3d13c82a6a496f815dd4",
+    DOCKER_EN: "c10af4efb15c0bc6d160b2a53db10ae76c36f11e2355424a89ba5964bd145f03",
+}
+
+
+def docker_digest(data):
+    import hashlib
+    return hashlib.sha256(data).hexdigest()
+
+
+def docker_signature(path):
+    stat = path.stat()
+    return (stat.st_ino, stat.st_size, stat.st_mtime_ns)
+
+
+def docker_originals_ok(root, signatures):
+    for relative, previous in signatures.items():
+        path = root / relative
+        try:
+            current = docker_signature(path)
+            if current != previous:
+                if docker_digest(path.read_bytes()) != DOCKER_HASHES[relative]:
+                    return False
+                signatures[relative] = current
+        except OSError:
+            return False
+    return True
+
+
+def docker_validate_translation(original, translated):
+    if isinstance(original, dict):
+        if not isinstance(translated, dict) or original.keys() != translated.keys():
+            raise ValueError("Chaves do dicionário Docker incompatíveis.")
+        return sum(docker_validate_translation(original[key], translated[key]) for key in original)
+    if not isinstance(translated, str) or not translated.strip():
+        raise ValueError("Texto Docker vazio ou inválido.")
+    placeholders = r"\{[^{}]+\}"
+    if sorted(re.findall(placeholders, original)) != sorted(re.findall(placeholders, translated)):
+        raise ValueError("Parâmetros do dicionário Docker incompatíveis.")
+    return 1
+
+
+def build_docker_patch(root):
+    try:
+        files = {}
+        signatures = {}
+        for relative, digest in DOCKER_HASHES.items():
+            path = root / relative
+            signatures[relative] = docker_signature(path)
+            data = path.read_bytes()
+            if docker_digest(data) != digest or docker_signature(path) != signatures[relative]:
+                raise ValueError("Build Docker diferente da versão de referência.")
+            files[relative] = data
+
+        count = docker_validate_translation(json.loads(files[DOCKER_EN]), DOCKER_TRANSLATION)
+        js = files[DOCKER_INDEX].decode("utf-8")
+        common = json.dumps(DOCKER_COMMON, ensure_ascii=True, separators=(",", ":"))
+        replacements = [
+            ('e.de_DE="de-DE",e))(ai||{})', 'e.de_DE="de-DE",e.pt_BR="pt-BR",e))(ai||{})'),
+            ('const dh=["zh-CN","en-US","ja-JP","de-DE"]',
+             'const dh=["zh-CN","en-US","ja-JP","de-DE","pt-BR"]'),
+            ('ze.registerMessages("de-DE",ry);',
+             'ze.registerMessages("de-DE",ry);ze.registerMessages("pt-BR",' + common + ');'),
+            ('hh={lookupCookie:"language",caches:["cookie"]}',
+             'hh={lookupCookie:"language",lookupLocalStorage:"fygo-ptbr-language",'
+             'order:["localStorage","querystring","cookie","sessionStorage","navigator","htmlTag"],'
+             'caches:["localStorage","cookie"],cookieMinutes:1440*365}'),
+            ('yt.on("initialized",()=>{fh()});',
+             'yt.on("initialized",()=>{fh();ze.setLocale(yt.language==="pt-BR"?"pt-BR":pi)});'
+             'yt.on("languageChanged",e=>ze.setLocale(e==="pt-BR"?"pt-BR":pi));'),
+            ('const yy={[ai.zh_CN]', DOCKER_WIDGETS + 'const yy={[ai.zh_CN]'),
+            ('[ai.en_US]:{...gy,...gh}},by=', '[ai.en_US]:{...gy,...gh},[ai.pt_BR]:__fygoDockerWidgets},by='),
+            ('children:K2(r).mode',
+             'children:yt.language==="pt-BR"&&K2(r).mode==="Basic"?"Básico":K2(r).mode'),
+        ]
+        for old, new in replacements:
+            if js.count(old) != 1:
+                raise ValueError("Âncora da tradução Docker não reconhecida.")
+            js = js.replace(old, new, 1)
+        resources = {
+            "/" + DOCKER_INDEX: (js.encode("utf-8"), "text/javascript; charset=utf-8"),
+            DOCKER_PT: (json.dumps(DOCKER_TRANSLATION, ensure_ascii=False).encode("utf-8"),
+                        "application/json; charset=utf-8"),
+        }
+        say(f"Docker: {count} textos PT-BR e componentes de interface habilitados.")
+        return resources, signatures
+    except (OSError, ValueError, UnicodeError) as error:
+        say(f"Docker: tradução indisponível ({error}).")
+        return {}, {}
+
+
+
+DOCKER_TRANSLATION = {
+  "action": {
+    "acceleratorSetting": "Configurações de aceleração",
+    "add": "Adicionar",
+    "addAccelerator": "Adicionar acelerador",
+    "addContainer": "Adicionar contêiner",
+    "addDownloadLink": "Adicionar por URL",
+    "addFromNasFile": "Adicionar a partir de um arquivo do NAS",
+    "addFromUrl": "Adicionar por URL",
+    "addImage": "Adicionar imagem",
+    "addNetwork": "Adicionar rede",
+    "addPath": "Adicionar caminho",
+    "addPort": "Adicionar porta",
+    "addProject": "Adicionar projeto",
+    "addVariable": "Adicionar variável",
+    "build": "Compilar",
+    "cancel": "Cancelar",
+    "cancelDownload": "Cancelar download",
+    "cancelUpdate": "Cancelar atualização",
+    "clear": "Limpar",
+    "confirm": "Confirmar informações",
+    "connect": "Conectar",
+    "copy": "Copiar",
+    "copyContainer": "Copiar contêiner",
+    "createContainer": "Criar contêiner",
+    "createProject": "Criar projeto",
+    "delete": "Excluir",
+    "deleteImage": "Excluir imagem",
+    "deleteNetwork": "Excluir rede",
+    "deleteUnusedImages": "Excluir imagens não utilizadas",
+    "details": "Detalhes",
+    "disconnect": "Desconectar",
+    "dontSave": "Não salvar",
+    "downloadImage": "Baixar imagem",
+    "edit": "Editar",
+    "exportContainer": "Exportar contêiner",
+    "exportImage": "Exportar imagem",
+    "importContainerConfig": "Importar configuração de contêiner",
+    "jump": "Ir para",
+    "manageContainers": "Gerenciar contêineres",
+    "more": "Mais",
+    "next": "Avançar",
+    "ok": "Confirmar",
+    "overview": "Visão geral das informações",
+    "prev": "Voltar",
+    "proxySetting": "Configurações de proxy",
+    "quickAccess": "Acesso rápido",
+    "refresh": "Atualizar",
+    "reset": "Redefinir",
+    "restart": "Reiniciar",
+    "retry": "Tentar novamente",
+    "run": "Executar",
+    "runLogs": "Logs de execução",
+    "save": "Salvar",
+    "saveAndRestartDocker": "Salvar e reiniciar o Docker",
+    "search": "Pesquisar",
+    "selectPath": "Selecionar caminho",
+    "selectStorage": "Selecionar volume",
+    "selectTag": "Selecionar tag",
+    "setting": "Configurações",
+    "start": "Iniciar",
+    "stop": "Parar",
+    "stopBuilding": "Interromper compilação",
+    "terminal": "Terminal",
+    "terminalWindow": "Terminal",
+    "update": "Atualizar",
+    "viewLogs": "Ver logs"
+  },
+  "capabilities": {
+    "comment": "Capacidades que podem ser adicionadas"
+  },
+  "comments": {
+    "addEnv": "Adicionar variável de ambiente",
+    "addNetwork": "Adicionar rede",
+    "addStorage": "Adicionar armazenamento",
+    "advancedSettings": "Configurações avançadas",
+    "basicSettings": "Configurações básicas",
+    "capabilityConfig": "Capacidade",
+    "commandConfig": "Comando",
+    "copyContainer": "A operação de cópia do contêiner não define o estado",
+    "createAfterStart": "Iniciar após a criação",
+    "deleteEnv": "Excluir variável de ambiente",
+    "deleteNetwork": "Excluir rede",
+    "deleteStorage": "Excluir armazenamento",
+    "enableResourceLimit": "Habilitar ou não os limites de recursos",
+    "envConfig": "Variável de ambiente",
+    "networkConfig": "Rede",
+    "networkNoConvert": "A rede não é convertida para letras minúsculas",
+    "portConfig": "Configurações de portas",
+    "selectedNetwork": "Rede selecionada",
+    "setCommand": "Definir comando",
+    "setEnv": "Definir variável de ambiente",
+    "setNetwork": "Definir rede",
+    "setStorage": "Definir armazenamento",
+    "storageConfig": "Local do armazenamento",
+    "unitConvert": "Conversão de unidades"
+  },
+  "common": {
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "containerUnit": " contêineres",
+    "containers": "contêineres",
+    "cpu": "CPU",
+    "createTime": "Data de criação",
+    "imageUnit": " imagens",
+    "loadFailed": "Falha ao carregar",
+    "loading": "Carregando",
+    "memory": "Memória",
+    "more": "Mais",
+    "network": "Rede",
+    "networkError": "Erro de rede. Verifique a conexão e tente novamente",
+    "no": "Não",
+    "noCompose": "Nenhum projeto Compose",
+    "noContainers": "Nenhum contêiner",
+    "noData": "Nenhum dado",
+    "noImages": "Nenhuma imagem",
+    "noLogs": "Nenhum log",
+    "noProjects": "Nenhum projeto em execução",
+    "noSearchResults": "Nenhum resultado encontrado",
+    "noStatus": "Nenhum status",
+    "readOnly": "Somente leitura",
+    "readWrite": "Leitura e escrita",
+    "reopen": "Reabrir",
+    "search": "Pesquisar",
+    "startTime": "Data de início",
+    "total": "Itens: {count}",
+    "totalContainers": "Contêineres: {count}",
+    "totalImages": "Imagens: {count}",
+    "underDevelopment": "Recurso em desenvolvimento...",
+    "unknown": "Desconhecido",
+    "update": "Atualizar",
+    "yes": "Sim"
+  },
+  "compose": {
+    "addProject": "Adicionar projeto",
+    "buildFailed": "Falha na compilação",
+    "building": "Compilando",
+    "clearConfirm": "Os dados do projeto serão apagados. Após a limpeza, todos os contêineres retornarão ao estado inicial. Deseja continuar?",
+    "clearing": "Limpando",
+    "containers": "Contêineres",
+    "createProject": "Criar projeto",
+    "createdTime": "Data de criação",
+    "deleteConfirm": "O projeto será excluído e todos os seus dados serão perdidos. Deseja continuar?",
+    "deleting": "Excluindo",
+    "logs": "Logs",
+    "notBuilt": "Não compilado",
+    "partialRunning": "Em execução parcial",
+    "path": "Caminho",
+    "pathCopied": "Copiado com sucesso",
+    "restarting": "Reiniciando",
+    "running": "Em execução",
+    "showLogs": "Exibir logs",
+    "starting": "Iniciando",
+    "stopBuilding": "Interromper compilação",
+    "stopped": "Parado",
+    "stopping": "Parando"
+  },
+  "disable": "Desabilitar",
+  "enable": "Habilitar",
+  "error": {
+    "checkYamlFileFailed": "Falha ao verificar o arquivo YAML",
+    "cmd": {
+      "containersJson": "Erro ao consultar a lista de contêineres",
+      "imagesJson": "Erro ao consultar a lista de imagens",
+      "network": "Erro ao consultar o status da rede",
+      "rename": "Erro ao renomear",
+      "reset": "Erro ao redefinir o contêiner",
+      "stop": "Erro ao parar o contêiner"
+    },
+    "codes": {
+      "0x03200000": "Erro no processamento do Docker. Verifique se o serviço está funcionando",
+      "0x03200002": "Erro na execução do comando",
+      "0x03200003": "Erro de parâmetro",
+      "0x03200004": "Erro ao processar o arquivo",
+      "0x03200005": "Erro ao excluir a imagem. Há contêineres usando-a ou ela não existe mais",
+      "0x03200006": "O nome do contêiner já existe",
+      "0x03200007": "O intervalo de IP da rede está sobreposto. Ajuste a sub-rede e o gateway",
+      "0x03200008": "A configuração de rede já existe",
+      "0x03200009": "O endereço da fonte de aceleração é inválido",
+      "0x0320000a": "Conflito de porta. Altere a configuração de rede",
+      "0x0320000b": "Falha ao obter a lista de tags da imagem. Tente novamente mais tarde",
+      "0x0320000c": "Falha ao obter a lista de imagens. Verifique a rede e tente novamente",
+      "0x0320000d": "A imagem não existe e não pode ser modificada",
+      "0x0320000e": "O contêiner não existe ou foi alterado",
+      "0x0320000f": "O contêiner está sendo processado por outra tarefa. Tente novamente mais tarde",
+      "0x03200010": "A imagem especificada já está na versão mais recente. Tente novamente mais tarde",
+      "0x03200011": "A imagem especificada já está sendo atualizada. Não é possível repetir a operação",
+      "0x03200012": "A imagem especificada já está sendo baixada. Não é possível repetir a operação",
+      "0x03200013": "Falha ao baixar a imagem. Tente novamente mais tarde",
+      "0x03200014": "Falha ao atualizar o contêiner. Tente novamente mais tarde",
+      "0x03200015": "O contêiner está reiniciando. Tente novamente mais tarde",
+      "0x03200016": "A imagem já existe. Não é necessário baixá-la novamente",
+      "0x03200017": "Falha na conexão. Verifique se o contêiner está em execução",
+      "0x03200022": "A interface de rede principal já está sendo utilizada por uma bridge OVS",
+      "0x03200023": "Caminho de exportação ou nome de arquivo inválido para a imagem",
+      "0x03200024": "Sem permissão de gravação no diretório de exportação da imagem",
+      "0x03200025": "Espaço insuficiente para exportar a imagem ou limite de tamanho do arquivo excedido",
+      "0x03200026": "Arquivo de importação inválido ou incompatível com o formato TAR de imagem Docker",
+      "0x03200027": "O endereço IP já está em uso. Altere as configurações de rede do contêiner e tente novamente",
+      "0x03200100": "Erro ao invocar o comando Compose",
+      "0x03200101": "Erro no resultado da execução do Compose",
+      "0x03200102": "O arquivo de configuração não existe",
+      "0x03200103": "O projeto não existe",
+      "0x03200104": "O nome do projeto já existe",
+      "0x03200105": "O diretório já está em uso",
+      "0x03200106": "O diretório não existe",
+      "0x03200107": "O diretório pai já contém um projeto Compose",
+      "0x03210000": "Sistema ocupado, não foi possível responder à operação atual"
+    },
+    "composeManagedUpgrade": "Este contêiner é gerenciado por um projeto Compose. Recrie-o pelo projeto correspondente",
+    "connectorNotInitialized": "Conector não inicializado",
+    "containerQueryFailed": "Falha ao consultar o contêiner",
+    "downloadFailed": "Falha no download",
+    "downloadImageFailed": "Falha ao baixar a imagem",
+    "getImageVersionFailed": "Falha ao obter a versão da imagem",
+    "hostPortNotFound": "Porta do host não encontrada",
+    "networkParentUsedByOvs": "Esta interface de rede já está sendo usada pela bridge OVS {bridge}. Selecione essa bridge OVS ou outra disponível",
+    "osConnectorNotAvailable": "Conector do sistema indisponível",
+    "params": {
+      "command": "Comando de execução do contêiner",
+      "container": "Nome do contêiner",
+      "containerId": "ID do contêiner",
+      "fromImage": "Imagem de origem a especificar no download",
+      "fromSrc": "URL de origem a especificar no download",
+      "gateway": "Gateway",
+      "image": "Imagem",
+      "imageId": "ID da imagem",
+      "ipRange": "Intervalo de IP",
+      "ipv4": "Endereço IPv4",
+      "ipv6": "Endereço IPv6",
+      "mount": "Local de armazenamento do contêiner",
+      "name": "Nome",
+      "network": "Rede",
+      "networkId": "ID da rede",
+      "repo": "Endereço da imagem",
+      "subNet": "Sub-rede",
+      "tag": "Tag da imagem"
+    },
+    "updateFailed": "Falha na atualização",
+    "updateImageFailed": "Falha ao atualizar a imagem",
+    "userCancelledSelection": "Seleção de pasta cancelada pelo usuário"
+  },
+  "form": {
+    "account": "Conta",
+    "accountPlaceholder": "Opcional",
+    "addCapability": "Adicionar capacidade",
+    "bridgeDriver": "Bridge",
+    "bridgeMode": "Bridge",
+    "capability": "Capacidade",
+    "checkYml": "Verifique a sintaxe do YAML",
+    "command": "Digitar comando",
+    "containerName": "Nome do contêiner",
+    "containerNameMax": "O nome do contêiner não pode exceder 64 caracteres",
+    "containerNameMin": "O nome do contêiner deve ter pelo menos 2 caracteres",
+    "containerNameRule": "O nome do contêiner aceita somente letras, números, sublinhados, pontos e hífens",
+    "containerPort": "Porta do contêiner",
+    "createDockerCompose": "Criar docker-compose.yml",
+    "customInput": "Entrada personalizada",
+    "defaultAllocation": "Alocação padrão",
+    "enableIPv6": "Habilitar IPv6",
+    "enterFolderPath": "Digite o caminho da pasta:",
+    "environmentVariable": "Variável de ambiente",
+    "example": "Ex.: /volume1/docker",
+    "gateway": "Gateway",
+    "gatewayMustBeInSubnet": "O gateway deve estar dentro do intervalo da sub-rede",
+    "highestPrivilege": "Privilégio máximo",
+    "image": "Imagem",
+    "imageName": "Nome da imagem",
+    "imageTag": "Tag da imagem",
+    "inputContainerName": "Digite o nome do contêiner",
+    "inputGateway": "Digite o gateway",
+    "inputImage": "Digite a imagem",
+    "inputImageName": "Digite o nome da imagem",
+    "inputImageTag": "Digite a tag da imagem",
+    "inputImageUrl": "Digite a URL da página do Hub ou do repositório, ou o nome da imagem",
+    "inputIpRange": "Digite o intervalo de IP",
+    "inputIpv6Gateway": "Digite o gateway IPv6",
+    "inputIpv6Subnet": "Digite a sub-rede IPv6",
+    "inputNetworkName": "Digite o nome da rede",
+    "inputProjectName": "Digite o nome do projeto",
+    "inputRemark": "Digite uma observação",
+    "inputSubnet": "Digite a sub-rede",
+    "inputUrl": "Digite a URL",
+    "inputYml": "Defina o arquivo de configuração YAML",
+    "invalidCidr": "Endereço de rede CIDR inválido. Use o formato CIDR, como 172.17.0.0/16",
+    "invalidDomainOrIp": "Domínio ou endereço IP inválido",
+    "invalidIpv4": "Endereço de rede IPv4 inválido. Ex.: 127.17.0.0",
+    "invalidIpv6": "Endereço de rede IPv6 inválido. Ex.: fd00::1",
+    "invalidIpv6Cidr": "Endereço de rede CIDR IPv6 inválido. Use o formato CIDR, como fd00::/64",
+    "ipRange": "Intervalo de IP",
+    "ipRangeMustBeInSubnet": "O conjunto de endereços IP deve estar contido no intervalo da sub-rede",
+    "ipv6Gateway": "Gateway IPv6",
+    "ipv6Subnet": "Sub-rede IPv6",
+    "ipvlanDriver": "IPvlan",
+    "l2Mode": "Modo L2",
+    "l3Mode": "Modo L3",
+    "localPort": "Porta do host",
+    "macvlanDriver": "Macvlan",
+    "mountPath": "Caminho de montagem no contêiner",
+    "nasPath": "Caminho de montagem no host",
+    "network": "Rede",
+    "networkConnection": "Conexão de rede",
+    "networkDriver": "Driver de rede",
+    "networkIpRangeOverlap": "O intervalo de IP da rede está sobreposto. Ajuste a sub-rede e o gateway",
+    "networkMode": "Modo de rede",
+    "networkName": "Nome da rede",
+    "networkNameMaxLength": "O nome da rede não pode exceder 100 caracteres",
+    "noProxyDomains": "Domínios sem proxy",
+    "noProxyPlaceholder": "Opcional, um por linha",
+    "none": "Nenhum",
+    "ovsParentUsed": "Esta conexão OVS já está sendo usada pela rede {driver} \"{network}\"",
+    "passthruMode": "Passthru",
+    "password": "Senha",
+    "passwordPlaceholder": "Opcional",
+    "path": "Caminho",
+    "pleaseSelect": "Selecione",
+    "port": "Porta",
+    "privateMode": "Privado",
+    "projectName": "Nome do projeto",
+    "projectNameRule": "Somente letras minúsculas \"a-z\", números \"0-9\", hífens \"-\" e sublinhados \"_\" são permitidos. O nome não pode começar com hífen ou sublinhado",
+    "proxyServer": "O endereço do servidor proxy é obrigatório",
+    "remark": "Observação",
+    "removeCapability": "Remover capacidade",
+    "selectNetworkMode": "Selecione o modo de rede",
+    "selectOvsNetworkConnection": "Selecione uma conexão de rede OVS associada",
+    "selectPath": "Selecione o caminho",
+    "selectPermission": "Permissão",
+    "selectProtocol": "Protocolo",
+    "serverAddress": "O endereço do servidor deve começar com http ou https",
+    "serverPlaceholder": "Ex.: http://proxy.example.com:3128",
+    "source": "Origem",
+    "sourceMode": "Origem",
+    "startCommand": "Comando de inicialização",
+    "storage": "Armazenamento",
+    "subnet": "Sub-rede",
+    "tagMaxLength": "A tag não pode exceder 128 caracteres",
+    "tagRule": "A tag aceita somente letras, números, pontos (.), sublinhados (_), hífens (-), dois-pontos (:) e sinais de adição (+)",
+    "uploadDockerCompose": "Enviar docker-compose.yml",
+    "url": "URL",
+    "urlFormatError": "Formato de URL incorreto. Digite um endereço válido de registro Docker",
+    "username": "Usuário",
+    "value": "Valor",
+    "variableName": "Nome da variável",
+    "vepaMode": "VEPA"
+  },
+  "header": {
+    "containerManagement": "Contêineres",
+    "dockerService": "Serviço Docker",
+    "imageManagement": "Gerenciamento de imagens",
+    "imageRegistry": "Registro de imagens",
+    "localImages": "Imagens locais",
+    "networkManagement": "Redes",
+    "projectManagement": "Gerenciamento de projetos",
+    "summary": "Visão geral"
+  },
+  "imageInfo": {
+    "createdTime": "Data de criação",
+    "size": "Tamanho",
+    "tag": "Tag"
+  },
+  "imageStatus": {
+    "accountError": "Falha na autenticação",
+    "downloading": "Baixando ou atualizando",
+    "fail": "Falhou",
+    "hasNewVersion": "Nova versão disponível",
+    "noUpdates": "Nenhuma atualização encontrada",
+    "unused": "Não utilizada",
+    "used": "Em uso"
+  },
+  "imageUpgrade": {
+    "configChanged": "A configuração atual difere da configuração original do contêiner. O contêiner foi mantido",
+    "configUnverified": "Não foi possível verificar a configuração original do projeto. O contêiner foi mantido",
+    "environmentUnavailable": "O arquivo de ambiente original está ausente ou ilegível. O contêiner foi mantido",
+    "fileUnavailable": "O arquivo Compose original está ausente ou ilegível. O contêiner foi mantido",
+    "imageMismatch": "O projeto referencia uma imagem diferente. O contêiner foi mantido",
+    "partialDescription": "Os contêineres abaixo não foram atualizados por completo. Resolva os problemas informados, depois verifique a configuração e o estado do contêiner no projeto Compose correspondente antes de recompilar.",
+    "partialTitle": "Imagem baixada. Alguns contêineres não foram atualizados",
+    "recreateFailed": "A recriação não foi concluída. Alguns recursos podem ter sido alterados. Verifique o estado e os logs do projeto.",
+    "stateChanged": "O estado do contêiner ou o número de réplicas mudou. A recriação automática foi interrompida.",
+    "unchanged": "A imagem já está atualizada"
+  },
+  "loading": {
+    "creating": "Criando contêiner",
+    "gettingLogs": "Obtendo logs",
+    "imageDataLoading": "Carregando dados da imagem",
+    "loading": "Carregando",
+    "removing": "Removendo",
+    "resetting": "Redefinindo",
+    "restarting": "Reiniciando contêiner",
+    "setting": "Configurando",
+    "starting": "Iniciando contêiner",
+    "stopping": "Parando contêiner",
+    "stoppingDockerService": "Parando o serviço Docker",
+    "switching": "Alterando"
+  },
+  "message": {
+    "addFailed": "Falha ao adicionar",
+    "addSuccess": "Adicionado com sucesso",
+    "cancelFailed": "Falha ao cancelar",
+    "cancelSuccess": "Cancelado com sucesso",
+    "checkConfig": "Verifique a configuração",
+    "commandError": "Erro na execução do comando",
+    "configEditNotice": "Observação: as alterações no arquivo de configuração exigem uma nova compilação para surtir efeito",
+    "configReadOnly": "Observação: a configuração é somente leitura enquanto o projeto está em execução",
+    "containerCreatedStartFailed": "O contêiner foi criado, mas falhou ao iniciar. Consulte os logs de execução para obter detalhes",
+    "containerIdRequired": "Informe o ID do contêiner",
+    "containerUpgrading": "O contêiner está sendo atualizado. Tente novamente mais tarde",
+    "copySuccess": "Copiado com sucesso",
+    "createFailed": "Falha ao criar",
+    "createSuccess": "Criado com sucesso",
+    "deleteFailed": "Falha ao excluir",
+    "deleteSuccess": "Excluído com sucesso",
+    "downloadTaskCreated": "Tarefa de download criada com sucesso",
+    "enableDockerService": "Habilite o serviço Docker",
+    "enableFailed": "Falha ao habilitar",
+    "envVariableError": "Verifique se as variáveis de ambiente estão corretas",
+    "executionFailed": "Falha na execução",
+    "exportContainerFailed": "Falha ao exportar contêiner",
+    "exportContainerSuccess": "Contêiner {name} exportado com sucesso",
+    "exportImageFailed": "Falha ao exportar imagem",
+    "exportImageSuccess": "Imagem {name} exportada com sucesso",
+    "exportingContainer": "Exportando contêiner {name} ...",
+    "exportingImage": "Exportando {name} ...",
+    "hasNewVersion": "Há uma nova versão",
+    "imageAlreadyLatest": "A imagem já está atualizada. Nenhuma atualização é necessária.",
+    "imageDownloadSuccess": "Imagem baixada com sucesso",
+    "imageUpdateSuccess": "Imagem atualizada com sucesso",
+    "importImageFailed": "Falha ao importar imagem",
+    "importImageSuccess": "Imagem {name} importada com sucesso",
+    "importedBasicNameAndImageValidationError": "Resolva o conflito de nome do contêiner importado e o problema da imagem não encontrada antes de continuar",
+    "importedBasicValidationError": "Resolva o conflito de nome do contêiner importado antes de continuar",
+    "importedImageValidationError": "Resolva o problema da imagem importada não encontrada antes de continuar",
+    "importedPortAndStaticIpValidationError": "Resolva os conflitos de porta do host e endereço IPv4 estático importados antes de continuar",
+    "importedPortValidationError": "Resolva o conflito de porta do host importada antes de continuar",
+    "importedStaticIpValidationError": "Resolva o conflito de endereço IPv4 estático importado antes de continuar",
+    "importingImage": "Importando {name}",
+    "inputCommand": "Digite um comando",
+    "mountPathError": "Verifique se os caminhos de montagem estão corretos",
+    "networkRequiredError": "Selecione pelo menos uma rede",
+    "operationFailed": "Falha na operação",
+    "operationSuccess": "Operação concluída com sucesso",
+    "paramError": "Erro de parâmetro",
+    "portConflict": "Conflito na porta ({port}). Altere a configuração de rede",
+    "portSettingError": "Verifique se as configurações de portas estão corretas",
+    "projectNotBuilt": "Projeto não compilado",
+    "refreshSuccess": "Atualizado com sucesso",
+    "remarkDuplicate": "Observação duplicada",
+    "resetSuccess": "Redefinido com sucesso",
+    "restartSuccess": "Reiniciado com sucesso",
+    "saveFailed": "Falha ao salvar",
+    "saveSuccess": "Salvo com sucesso",
+    "settingFailed": "Falha ao configurar",
+    "settingSuccess": "Configurado com sucesso",
+    "startFailed": "Falha ao iniciar",
+    "startSuccess": "Iniciado com sucesso",
+    "stopFailed": "Falha ao parar",
+    "stopSuccess": "Parado com sucesso",
+    "switchFailed": "Falha ao alterar",
+    "switchSuccess": "Alterado com sucesso",
+    "unknownError": "Erro desconhecido",
+    "unrecognizedContainerConfig": "Não foi possível reconhecer esta configuração de contêiner",
+    "updateSuccess": "Atualizado com sucesso",
+    "uploadCancelled": "Cancelar tarefa",
+    "uploadCapacityInsufficient": "Capacidade insuficiente",
+    "uploadFailed": "Falha no envio",
+    "uploadNoPermission": "Sem permissão no volume",
+    "uploadQuotaExceeded": "Limite de cota excedido",
+    "uploadStorageInsufficient": "Capacidade insuficiente no volume",
+    "uploadTimeout": "Tempo limite da solicitação excedido",
+    "urlDuplicate": "URL duplicada"
+  },
+  "modal": {
+    "acceleratorSetting": "Configurações de aceleração",
+    "addAccelerator": "Adicionar acelerador",
+    "addFromUrl": "Adicionar por URL",
+    "addImageFailed": "Falha ao adicionar imagem",
+    "addNetwork": "Adicionar rede",
+    "cancelText": "Cancelar",
+    "closeContainerFirst": "Pare os contêineres a seguir antes de atualizar:",
+    "configType": "Configuração",
+    "containers": "Contêineres",
+    "createProject": "Criar projeto",
+    "deleteContainer": "Excluir {name}",
+    "deleteContainerContent": "O contêiner será excluído e todos os dados nele serão perdidos. Deseja continuar?",
+    "deleteContainerFirst": "Exclua os contêineres a seguir antes de excluir:",
+    "deleteFailed": "Falha ao excluir",
+    "deleteImage": "Excluir imagem",
+    "deleteImageConfirm": "Deseja excluir a imagem {name}?",
+    "deleteImageFailed": "Falha ao excluir imagem",
+    "deleteNetwork": "Excluir rede",
+    "deleteSuccess": "Excluído com sucesso",
+    "deleteUnusedImagesConfirmTitle": "Excluir todas as imagens que não estão em uso? Esta ação não pode ser desfeita.",
+    "disable": "Desabilitar",
+    "dragToReorder": "Arraste para reordenar e alterar a prioridade dos aceleradores",
+    "enable": "Habilitar",
+    "enableProxy": "Habilitar proxy",
+    "enterExportContainerName": "Digite o nome para exportação do contêiner",
+    "enterExportImageName": "Digite o nome para exportação da imagem",
+    "existingFileContent": "Deseja usar o arquivo de configuração docker-compose existente para criar este projeto?",
+    "existingFileTitle": "O caminho selecionado já contém um arquivo de configuração docker-compose",
+    "exportAction": "Exportar",
+    "exportContainerConfigDescription": "Exporta a configuração do contêiner, incluindo mapeamentos de portas, configurações de montagem e variáveis de ambiente. O arquivo tem cerca de 1 KB e pode ser importado ao criar um contêiner para agilizar a configuração.",
+    "exportContainerImageDescription": "Exporta todo o conteúdo do contêiner, exceto os dados montados externamente. Pode ser importado como imagem local para criar contêineres.",
+    "exportContainerWithName": "Exportar {name}",
+    "exportImage": "Exportar imagem",
+    "exportName": "Nome da exportação",
+    "exportNameInvalidCharacters": "O nome da exportação não pode conter caracteres especiais: / \\ ? * : \" < > |",
+    "exportNameMaxLength": "O nome da exportação não pode exceder {max} caracteres",
+    "exportTo": "Exportar para",
+    "exportType": "Tipo",
+    "hint": "Aviso",
+    "imageType": "Imagem",
+    "networkConfigWithName": "Configurar {name}",
+    "okText": "Confirmar",
+    "projectDetail": "Detalhes do projeto",
+    "proxyDescription": "O proxy será utilizado em operações com registros Docker, como o download de imagens.",
+    "proxySetting": "Configurações de proxy",
+    "selectContainerConfigFile": "Selecione o arquivo JSON de configuração do contêiner",
+    "selectExportDirectory": "Selecione o diretório de exportação",
+    "selectExportPath": "Selecionar caminho de exportação",
+    "selectImportImage": "Selecionar imagem para importar",
+    "selectOtherPath": "Selecionar outro caminho",
+    "selectTag": "Selecionar tag",
+    "server": "Servidor",
+    "setDockerPath": "Defina o caminho do Docker para garantir seu funcionamento.",
+    "settingsChanged": "As configurações foram alteradas. Deseja salvá-las?",
+    "startAfterCreate": "Iniciar imediatamente após criar o projeto",
+    "unsavedChanges": "Suas alterações ainda não foram salvas",
+    "updateFailed": "Falha na atualização",
+    "updateHint": "Aviso de atualização",
+    "updateImageDescription": "A atualização baixará a imagem mais recente e recriará todos os contêineres que a utilizam. Confirme:",
+    "updateImageStep1": "1. Todos os contêineres que usam a imagem foram parados.",
+    "updateImageStep2": "2. Os dados utilizados pelo contêiner original podem ser perdidos. Confirme que o local de armazenamento foi configurado corretamente.",
+    "updateImageStep3": "3. Use a fonte de aceleração correta. Algumas fontes podem impedir a atualização para a versão mais recente.",
+    "updateImageStep4": "4. O processo de atualização não pode ser pausado ou cancelado.",
+    "updateImageStep5": "Obs.: se a atualização falhar, você poderá atualizar manualmente. Deseja continuar?",
+    "upgrade": "Atualizar imagem",
+    "upgradeConfirm": "Deseja atualizar esta imagem? Isso baixará a versão mais recente e pode afetar contêineres em execução.",
+    "yamlConfig": "Configuração YAML"
+  },
+  "monitor": {
+    "cpuUsage": "Uso da CPU (%)",
+    "cpuUsageShort": "CPU",
+    "download": "Download: ",
+    "downloadSpeed": "Velocidade de download",
+    "memoryUsage": "Uso da memória (%)",
+    "memoryUsageShort": "RAM",
+    "networkStatus": "Status da rede em tempo real",
+    "project": "Compose",
+    "title": "Monitoramento de informações",
+    "upload": "Upload: ",
+    "uploadSpeed": "Velocidade de upload",
+    "usage": "Uso"
+  },
+  "network": {
+    "containers": "Contêineres",
+    "custom": "Personalizado",
+    "deleteNetworkConfirm": "Excluir rede",
+    "disable": "Desabilitar",
+    "disabled": "Não habilitado",
+    "driver": "Driver",
+    "enable": "Habilitar",
+    "enabled": "Habilitado",
+    "gateway": "Gateway",
+    "host": "Host",
+    "interface": "Interface de rede",
+    "interfaceNotFound": "A interface de rede não existe. Verifique",
+    "interfaceNotFoundWithName": "A interface de rede {name} não existe. Verifique",
+    "ipv4Column": "IPv4",
+    "ipv6": "IPv6",
+    "ipv6Column": "IPv6",
+    "ipv6Gateway": "Gateway IPv6:",
+    "ipv6Subnet": "Sub-rede IPv6:",
+    "mode": "Modo",
+    "networkHasContainers": "A rede {name} possui contêineres associados e não pode ser excluída",
+    "networkName": "Nome da rede",
+    "none": "Nenhum",
+    "operation": "Operação",
+    "relatedContainers": "Número de contêineres associados",
+    "selectNetwork": "Selecione a rede associada ao contêiner",
+    "subnet": "Sub-rede",
+    "subnetGateway": "Sub-rede {subnet}, gateway {gateway}"
+  },
+  "note": {
+    "editConfigNeedRebuild": "Observação: as alterações no arquivo de configuração exigem nova compilação para surtir efeito",
+    "readOnlyWhenRunning": "Observação: a configuração é somente leitura enquanto o projeto está em execução"
+  },
+  "page": {
+    "containerLogs": "Logs do contêiner"
+  },
+  "placeholder": {
+    "search": "Pesquisar"
+  },
+  "project": {
+    "projectStatus": "Projetos: {all} | Em execução: {running} | Com problemas: {error}"
+  },
+  "resource": {
+    "cpu": "CPU: ",
+    "memory": "Memória: "
+  },
+  "search": {
+    "keyword": "Palavra-chave da pesquisa"
+  },
+  "service": {
+    "clear": "Limpar",
+    "closeServiceOnly": "Parar somente o serviço",
+    "dockerService": "Serviço Docker",
+    "dockerServiceDesc": "Iniciar e parar o Docker Engine",
+    "stopDockerServiceContent": "Foram detectados contêineres em execução. Deseja parar esses contêineres também?",
+    "stopDockerServiceTitle": "Parar o serviço Docker?",
+    "storageWarning": "Após trocar o espaço de armazenamento, contêineres, imagens e outros serviços do volume original {oldPath} ficarão indisponíveis. Deseja continuar?"
+  },
+  "settings": {
+    "auto": "Automático",
+    "autoStart": "Iniciar automaticamente com o sistema",
+    "basicSettings": "Configurações básicas",
+    "capabilityConfig": "Configuração de capacidades",
+    "capabilityDescription": "Configure as capacidades do contêiner. Consulte ",
+    "capabilityMoreInfo": " para obter mais informações sobre cada capacidade.",
+    "cpuWeight": "Peso da CPU",
+    "envDescription": "Você pode adicionar variáveis de ambiente para aplicar ao contêiner",
+    "gpuSupport": "Habilitar suporte a GPU",
+    "gpuSupportDescription": "Permite ao contêiner usar a GPU do host. GPUs NVIDIA e AMD exigem que o Container Toolkit correspondente seja instalado primeiro pela Loja de aplicativos.",
+    "high": "(Alto)",
+    "low": "(Baixo)",
+    "medium": "(Médio)",
+    "memoryLimit": "Limite de memória",
+    "mountDescription": "Mapear o volume do contêiner para pastas do NAS",
+    "noStoragePath": "Nenhum caminho de armazenamento definido",
+    "portMapping": "Digite portas disponíveis no campo de porta local para mapeá-las às portas do contêiner. As portas listadas aqui são as portas externas do contêiner.",
+    "resourceLimit": "Limite de recursos",
+    "storageLocation": "Local do armazenamento",
+    "thisArticle": "Este artigo",
+    "useHighPrivilege": "Executar o contêiner com privilégios elevados"
+  },
+  "status": {
+    "abnormal": "Com problemas",
+    "allServicesHealthy": "Todos os serviços em execução estão saudáveis",
+    "container": {
+      "created": "Criado",
+      "dead": "Inativo",
+      "error": "Contêiner encerrado com erro",
+      "exited": "Encerrado",
+      "paused": "Pausado",
+      "removing": "Removendo",
+      "restarting": "Reiniciando",
+      "running": "Em execução",
+      "starting": "Iniciando contêiner",
+      "stopping": "Parando contêiner",
+      "upgrading": "Atualizando contêiner"
+    },
+    "containerTag": {
+      "error": "Erro"
+    },
+    "disabled": "Desabilitado",
+    "error": "Erro",
+    "healthy": "Saudável",
+    "idle": "Ocioso",
+    "noContainerRunning": "Nenhum contêiner em execução",
+    "pausing": "Pausando",
+    "removing": "Removendo",
+    "restarting": "Reiniciando",
+    "running": "Em execução",
+    "serviceNotStarted": "Serviço não iniciado",
+    "someServicesAbnormal": "Alguns serviços apresentam problemas",
+    "stopped": "Parado",
+    "unused": "Não utilizado"
+  },
+  "storage": {
+    "dockerAppWarning": "Verifique se há aplicativos com o logotipo do Docker instalados na Loja de aplicativos. Nesse caso, não é recomendado alterar o local de armazenamento do Docker, pois esses aplicativos ficarão indisponíveis. Se for necessário mudar o local, recomenda-se desinstalar primeiro os aplicativos Docker pela Loja de aplicativos, alterar o local e reinstalá-los.",
+    "folderLocation": "Local do armazenamento",
+    "pleaseNote": "Observação:",
+    "selectFolderLocation": "Selecione o local da pasta",
+    "selectStorageSpace": "Selecionar volume",
+    "storageSpace": "Volume {id}"
+  },
+  "summary": {
+    "containerStatus": "Contêineres: {all} ({status})",
+    "containerStatusItem": "{label}: {count}",
+    "imageStatus": "Imagens: {all} ({imgStatus})",
+    "imageStatusItem": "{label}: {count}"
+  },
+  "terminal": {
+    "commandLabel": "Comando:",
+    "description": "Serviço de terminal, atualmente disponível apenas por conexão na rede local",
+    "environment": "Ambiente:",
+    "waitingConnection": "Aguardando conexão"
+  },
+  "types": {
+    "readOnly": "Somente leitura",
+    "readWrite": "Leitura e escrita"
+  },
+  "validation": {
+    "addressWithinSubnet": "O endereço deve estar na sub-rede {subnet} e não pode ser igual ao gateway",
+    "containerNameMax": "O nome do contêiner não pode exceder 64 caracteres",
+    "containerNameMin": "O nome do contêiner deve ter pelo menos 2 caracteres",
+    "containerNameRule": "O nome do contêiner aceita somente letras, números, sublinhados, pontos e hífens",
+    "duplicateGatewayIpv4Address": "O endereço IPv4 não pode ser igual ao gateway",
+    "duplicateGatewayIpv6Address": "O endereço IPv6 não pode ser igual ao gateway",
+    "importedContainerNameConflict": "O nome do contêiner já existe",
+    "importedHostPortConflict": "A porta do host já está em uso",
+    "importedImageNotExist": "A imagem não existe. Selecione outra imagem",
+    "importedStaticIpConflict": "O endereço IPv4 estático precisa ser atualizado",
+    "inputContainerName": "Digite o nome do contêiner",
+    "inputImage": "Digite a imagem",
+    "inputIpv4Address": "Digite o endereço IPv4 do contêiner",
+    "inputIpv6Address": "Digite o endereço IPv6 do contêiner",
+    "invalidIpv4Address": "Digite um endereço IPv4 válido",
+    "invalidIpv6Address": "Digite um endereço IPv6 válido",
+    "pathMustStartWithSlash": "O caminho deve começar com /"
+  }
+}
+
+DOCKER_WIDGETS = r'''const __fygoDockerWidgets={...gy,...gh,code:"pt-BR",currency:"BRL",
+DirectoryPath:{removePath:"Remover este caminho",addPath:"Caminho do arquivo"},
+Empty:{noData:"Nenhum dado",noFile:"Nenhum arquivo",noHardDisk:"Nenhum disco rígido",noDevice:"Nenhum dispositivo",noSearchResult:"Nenhum resultado",noStorage:"Nenhum espaço de armazenamento",loadFailed:"Falha ao carregar",noAdvice:"Nenhuma notificação",noSsdCache:"Nenhum cache SSD",noPermission:"Sem permissão"},
+OfflineTips:{NetworkError:{tips:"Erro de rede. Verifique e tente novamente",btnLabel:"Atualizar"},ApiError:{tips:"Erro do servidor. Tente novamente mais tarde",btnLabel:"Tentar novamente"}},
+PickFolderDialog:{title:"Selecionar arquivo",newFolder:"Nova pasta",createFolderInCurrentNode:"Criar pasta no local atual",creationButtonDisabledReason:"O local atual não permite criar pastas",select:"Selecionar",cancel:"Cancelar",pleaseSelectFirst:"Selecione primeiro",cancelSelection:"Cancelar seleção",pleaseSelectFirstDefault:"Selecione primeiro",emptyState:"Vazio"},
+NewFolder:{title:"Nova pasta",name:"Nome da pasta",createFolderPlaceholder:"Nova pasta",confirm:"Confirmar",cancel:"Cancelar"},
+StorageSelector:{folderPositionLabel:"Local da pasta",placeholder:"Selecione",noStorageLabel:"Nenhum volume",storageLabel:"Volume",createStorageLabel:"Crie um espaço de armazenamento",disabledReason:"O volume atual apresenta problemas e não pode ser utilizado",readOnly:"Somente leitura",broken:"Danificado",removed:"Removido",notReady:"Indisponível",getOverQuotaLabel:e=>`Cota excedida: ${e}`,getAvailableLabel:e=>`${e} disponível`},
+StepWidgets:{cancel:{title:"Sair do processo",children:"Cancelar"},confirm:{title:"Confirmar",children:"Confirmar"},prevStep:{title:"Voltar à etapa anterior",children:"Voltar"},nextStep:{title:"Ir para a próxima etapa",children:"Avançar"}},
+AdminConfirm:{form:{username:{label:"Administrador",placeholder:"Digite o usuário administrador"},password:{label:"Senha",placeholder:"Digite a senha"},confirmPhrase:{label:"Frase de confirmação",getPlaceholder:e=>`Digite "${e}"`}},buttons:{cancel:"Cancelar",confirm:"Confirmar"}},
+PasswordStrength:{weak:"Fraca",medium:"Média",strong:"Forte",cause:{weak:["1. A senha deve ter pelo menos 6 caracteres","2. A senha deve conter pelo menos dois tipos entre letras maiúsculas, minúsculas, números e símbolos"],medium:["1. A senha deve conter letras maiúsculas, minúsculas, números e símbolos"]}},
+Pagination:{pageSize:"Itens por página: ${pageSize}",total:"Total de páginas: ${total}",jumpTo:"Ir para",page:" página"},Modal:{confirm:"Confirmar",cancel:"Cancelar"},Tabs:{more:"Mais"},
+TimePicker:{...gh.TimePicker,placeholder:{time:"Selecionar hora",timeRange:"Selecionar intervalo de horas"},begin:"Hora inicial",end:"Hora final"},
+DatePicker:{...gh.DatePicker,placeholder:{date:"Selecionar data",dateTime:"Selecionar data e hora",dateRange:["Data inicial","Data final"],dateTimeRange:["Início","Fim"],monthRange:["Mês inicial","Mês final"]},presets:"Predefinições",footer:{confirm:"Confirmar",cancel:"Cancelar"},selectDate:"Selecionar data",selectTime:"Selecionar hora",year:"ano",month:"mês",day:"dia",monthText:"${month} de ${year}",months:{1:"Jan",2:"Fev",3:"Mar",4:"Abr",5:"Mai",6:"Jun",7:"Jul",8:"Ago",9:"Set",10:"Out",11:"Nov",12:"Dez"},fullMonths:{1:"Janeiro",2:"Fevereiro",3:"Março",4:"Abril",5:"Maio",6:"Junho",7:"Julho",8:"Agosto",9:"Setembro",10:"Outubro",11:"Novembro",12:"Dezembro"},weeks:{Mon:"Seg",Tue:"Ter",Wed:"Qua",Thu:"Qui",Fri:"Sex",Sat:"Sáb",Sun:"Dom"},localeFormatToken:{FORMAT_SWITCH_DATE:"dd/MM/yyyy"}},
+Popconfirm:{confirm:"Confirmar",cancel:"Cancelar"},Navigation:{collapseText:"Recolher barra lateral",expandText:"Expandir barra lateral"},Table:{emptyText:"Nenhum resultado",pageText:"Exibindo ${currentStart} a ${currentEnd} de ${total}",descend:"Clique para ordenar de forma decrescente",ascend:"Clique para ordenar de forma crescente",cancelSort:"Cancelar ordenação"},Select:{emptyText:"Nenhum resultado",createText:"Criar"},Tree:{emptyText:"Nenhum resultado",searchPlaceholder:"Pesquisar"},Cascader:{emptyText:"Nenhum resultado"},List:{emptyText:"Nenhum resultado"},
+Calendar:{...gh.Calendar,allDay:"Dia inteiro",remaining:"Mais ${remained}"},Upload:{mainText:"Clique para enviar ou arraste o arquivo para cá",illegalTips:"Este tipo de arquivo não é compatível",legalTips:"Solte para iniciar o envio",retry:"Tentar novamente",replace:"Substituir arquivo",clear:"Limpar",selectedFiles:"Arquivos selecionados",illegalSize:"Tamanho de arquivo inválido",fail:"Falha no envio"},TreeSelect:{searchPlaceholder:"Pesquisar"},Typography:{copy:"Copiar",copied:"Copiado",expand:"Expandir",collapse:"Recolher"},Transfer:{emptyLeft:"Nenhum dado",emptySearch:"Nenhum resultado",emptyRight:"Nenhum conteúdo, selecione à esquerda",placeholder:"Pesquisar",clear:"Limpar",selectAll:"Selecionar tudo",clearSelectAll:"Desmarcar tudo",total:"Total de itens: ${total}",selected:"Itens selecionados: ${total}"},Form:{optional:"(opcional)"},Image:{preview:"Visualizar",loading:"Carregando",loadError:"Falha ao carregar",prevTip:"Anterior",nextTip:"Próximo",zoomInTip:"Ampliar",zoomOutTip:"Reduzir",rotateTip:"Girar",downloadTip:"Baixar",adaptiveTip:"Ajustar à página",originTip:"Tamanho original"},
+Chat:{deleteConfirm:"Deseja excluir esta sessão?",clearContext:"Contexto limpo",copySuccess:"Copiado com sucesso.",stop:"Parar",copy:"Copiar",copied:"Copiado",dropAreaText:"Solte o arquivo aqui"},UserGuide:{skip:"Pular",next:"Avançar",prev:"Voltar",finish:"Concluir"},JsonViewer:{search:"Pesquisar",replace:"Substituir",replaceAll:"Substituir tudo"},VideoPlayer:{rateChange:"Alterar velocidade para ${rate}",qualityChange:"Alterar qualidade para ${quality}",routeChange:"Alterar rota para ${route}",mirror:"Espelhar",cancelMirror:"Cancelar espelhamento",loading:"Carregando...",stall:"Falha ao carregar",noResource:"Nenhum recurso",videoError:"Erro ao carregar vídeo"},AIChatDialogue:{delete:"Excluir",deleteConfirm:"Deseja excluir esta mensagem?",deleteContent:"Esta mensagem será excluída permanentemente e não poderá ser recuperada.",copySuccess:"Copiado com sucesso.",loading:"Carregando...",reasoning:{completed:"Raciocínio concluído",thinking:"Pensando..."},annotationText:"informações"},Feedback:{submit:"Enviar",cancel:"Cancelar"},AIChatInput:{template:"Modelo",configure:"Configurar",selected:"${count} itens selecionados"}};'''
+
+DOCKER_COMMON = {
+  "common": {"unknown": "Desconhecido", "placeholder": "--"},
+  "date": {"today": "Hoje", "tomorrow": "Amanhã", "yesterday": "Ontem", "day": "Dia", "hour": "Hora", "minute": "Minuto", "second": "Segundo", "days": "Dias", "hours": "Horas", "minutes": "Minutos", "seconds": "Segundos"},
+  "file": {"pleaseEnterFileName": "Digite o nome do arquivo", "pleaseEnterFolderName": "Digite o nome da pasta", "fileNameTooLong": "O nome do arquivo excede o limite", "folderNameTooLong": "O nome da pasta excede o limite", "folderSpecialCharacters": "O nome da pasta contém caracteres especiais inválidos", "fileSpecialCharacters": "O nome do arquivo contém caracteres especiais inválidos", "invalidFolderName": "A pasta não pode ser .@#local", "invalidFileName": "O arquivo não pode ser .@#local", "folder": "Pasta"},
+  "pathFormatter": {"storage": "Volume {id}", "myFiles": "Meus arquivos", "noUsername": "Usuário {uid}", "userFiles": "Arquivos de {username}", "teamFiles": "Arquivos da equipe", "appShare": "Arquivos de aplicativos", "myShare": "Meus compartilhamentos", "linkShare": "Compartilhamento por link", "otherShare": "Compartilhados comigo", "otherShareFiles": "Compartilhamentos de {username}", "externalStorage": "Armazenamento externo", "remoteMount": "Montagem remota", "recycleBin": "Lixeira"},
+  "timeFormat": {"dayHour": "{day} dias {hour} horas", "hourMinute": "{hour} horas {minute} minutos", "minuteOnly": "{minute} minutos", "secondOnly": "{second} segundos"}
+}
+
 class App:
     def __init__(self,args):
         self.root=Path(args.root).resolve()
@@ -400,6 +1237,17 @@ class App:
         for rel in patch:
             st=(self.root/rel).stat()
             self.original_signatures[rel]=(st.st_ino,st.st_size,st.st_mtime_ns)
+        self.docker_static, self.docker_signatures = build_docker_patch(self.root)
+        self.extra_apps = None
+        base = Path(__file__).resolve().parent
+        module_path = base / "fygo-extra-apps.py"
+        locale_path = base / "apps-ptbr.zip"
+        if module_path.is_file() != locale_path.is_file():
+            raise RuntimeError("Pacote de aplicativos PT-BR incompleto.")
+        if module_path.is_file():
+            extra = get_installer(module_path)
+            self.extra_apps = extra.ExtraApps(getattr(args, "apps_root", "/var/apps"), locale_path,
+                                               self.installer, DOCKER_COMMON, DOCKER_WIDGETS, say)
         self.up_host=args.upstream_host
         self.up_port=args.upstream_port
         self.external=args.public_host or f"{args.bind}:{args.port}"
@@ -409,6 +1257,9 @@ class App:
         self.timeout=args.timeout
         self.read_only_error=False
         say("Loja de aplicativos: tradução de categorias, 8 nomes e 14 descrições oficiais habilitada.")
+    def docker_ok(self):
+        return docker_originals_ok(self.root, self.docker_signatures)
+
     def originals_ok(self):
         for rel,expected in self.original_signatures.items():
             try:
@@ -651,10 +1502,27 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 say("ATENCAO: versao dos assets mudou. Proxy suspenso; original continua funcionando.")
                 self.app.read_only_error=True
             self.reply(503,b"Versao do FygoOS alterada. Verifique o pacote de traducao.\n");return
+        if p=="/__fygo_ptbr_apps" and self.command in ("GET", "HEAD"):
+            status = {"Docker": {"active": bool(self.app.docker_static) and self.app.docker_ok(),
+                                 "strings": 640 if self.app.docker_static else 0,
+                                 "resources": sorted(self.app.docker_static)}}
+            if self.app.extra_apps is not None:
+                status.update(self.app.extra_apps.status())
+            self.reply(200, json.dumps(status, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
+            return
         if self.command in ("GET","HEAD") and p in self.app.static:
             content,kind=self.app.static[p]
             self.reply(200,content,kind)
             return
+        if self.command in ("GET", "HEAD") and p in self.app.docker_static and self.app.docker_ok():
+            content, kind = self.app.docker_static[p]
+            self.reply(200, content, kind)
+            return
+        if self.command in ("GET", "HEAD") and self.app.extra_apps is not None:
+            resource = self.app.extra_apps.get(p)
+            if resource is not None:
+                self.reply(200, *resource)
+                return
         if self.headers.get("Upgrade","").lower()=="websocket" and "upgrade" in tokens(self.headers):
             self.websocket()
             return
@@ -669,6 +1537,7 @@ def main():
     a.add_argument("--root",default="/usr/trim/www")
     a.add_argument("--installer",default=str(base/"fygo-pt-br-v2.py"))
     a.add_argument("--locale",default=str(base/"pt-BR-corrigido.zip"))
+    a.add_argument("--apps-root",default="/var/apps",help="Raiz dos aplicativos instalados no NAS")
     a.add_argument("--bind",default="127.0.0.1",help="IPv4 privado do NAS (informe explicitamente para acesso pela LAN)")
     a.add_argument("--port",default=5680,type=int)
     a.add_argument("--public-host",help="Host:porta externo, quando diferente do bind")
@@ -685,7 +1554,8 @@ def main():
     server.app=App(args)
     say(f"Proxy PT-BR: http://{server.app.external}/")
     say(f"Upstream original: http://{args.upstream_host}:{args.upstream_port}/")
-    say(f"Servindo {len(server.app.static)} arquivos modificados, sem gravar no FygoOS.")
+    extra_count = len(server.app.extra_apps.static) if server.app.extra_apps is not None else 0
+    say(f"Servindo {len(server.app.static) + len(server.app.docker_static) + extra_count} arquivos modificados, sem gravar no FygoOS.")
     say("Mantenha esta sessão aberta. Ctrl+C encerra o proxy.")
     try:server.serve_forever()
     except KeyboardInterrupt:pass

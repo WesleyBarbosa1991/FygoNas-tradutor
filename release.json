@@ -1,17 +1,25 @@
 {
   "schema_version": 1,
   "project": "fygonas-tradutor",
-  "translation_version": "4.0.0-beta.2",
-  "installer_version": "1.1.0-experimental",
+  "translation_version": "4.0.0-beta.3",
+  "installer_version": "1.2.0-experimental",
   "locale": "pt-BR",
   "components": {
     "validator": "fygo-pt-br-v2.py",
     "proxy": "fygo-proxy-ptbr-v4.py",
-    "translations": "pt-BR/"
+    "translations": "pt-BR/",
+    "extra_apps": "fygo-extra-apps.py",
+    "extra_locales": "app-locales/"
   },
   "supported_frontend": {
     "index": "assets/index-BRdeLagq.js",
     "account": "assets/MyAccount-rf8AwaEs.js",
     "json_count": 16
+  },
+  "optional_app_frontends": {
+    "docker": {"json_count": 1, "strings": 640},
+    "trim.media": {"json_count": 2, "strings": 1086},
+    "trim.photos": {"json_count": 1, "strings": 1417},
+    "trim.seek": {"json_count": 3, "strings": 3913}
   }
 }
