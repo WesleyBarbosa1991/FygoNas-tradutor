@@ -1,0 +1,469 @@
+{
+  "actions": {
+    "selectPath": {
+      "ok": "OK",
+      "title": "Salvar em"
+    },
+    "toast": {
+      "actionFailed": "Falha na operação. Tente novamente.",
+      "addedDownloadTask": "Tarefa de download adicionada",
+      "addedTasks": "Tarefas de download adicionadas: {count}",
+      "addedTasksWithFailures": "Tarefas adicionadas: {success}, com falha: {failed}",
+      "createBtTaskFailed": "Falha ao criar tarefa BitTorrent",
+      "errorItem": ", {error} {count}",
+      "exportFailed": "Falha na exportação. Tente novamente.",
+      "pauseFailed": "Falha ao pausar. Tente novamente.",
+      "skippedDuplicate": "Tarefas duplicadas ignoradas"
+    }
+  },
+  "app": {
+    "download": "Downloads"
+  },
+  "common": {
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "delete": "Excluir"
+  },
+  "components": {
+    "editableElement": {
+      "clear": "Limpar",
+      "errors": {
+        "emptyInput": "Digite um link",
+        "invalidLinks": "Links inválidos encontrados"
+      }
+    },
+    "errorBoundary": {
+      "description": "Ocorreu um erro",
+      "retry": "Tentar novamente"
+    },
+    "fileResolver": {
+      "dropHint": "Arraste arquivos torrent para cá",
+      "toast": {
+        "noTorrent": "Nenhum arquivo torrent encontrado"
+      }
+    },
+    "locationPath": {
+      "names": {
+        "externalStorage": "Armazenamento externo",
+        "myFiles": "Meus arquivos",
+        "othersShare": "Compartilhados comigo",
+        "remoteStorage": "Armazenamento externo",
+        "sharedSuffix": "Compartilhado"
+      },
+      "prompts": {
+        "selectStorageLocation": "Selecione um caminho de armazenamento",
+        "storageLocation": "Salvar em"
+      },
+      "space": {
+        "available": "disponível",
+        "insufficientDiskSpace": "Sem espaço disponível"
+      },
+      "title": {
+        "clickToSwitchPath": "Clique para alterar o caminho"
+      }
+    }
+  },
+  "contextMenu": {
+    "copyLink": "Copiar link de download",
+    "delete": "Excluir",
+    "exportTorrent": "Exportar torrent",
+    "forceStart": "Forçar início",
+    "inDevelopment": "Em desenvolvimento",
+    "messages": {
+      "copyFailed": "Falha ao copiar",
+      "copySuccess": "Link de download copiado para a área de transferência"
+    },
+    "openFolder": "Abrir local do arquivo",
+    "pause": "Pausar",
+    "pin": "Fixar",
+    "refresh": "Atualizar",
+    "retry": "Tentar novamente",
+    "start": "Iniciar",
+    "unpin": "Desafixar"
+  },
+  "date": {
+    "format": {
+      "daysHours": "{days, plural, other {{days}d {hours}h}}",
+      "hoursMinutes": "{hours, plural, other {{hours}h {minutes}min}}",
+      "minutes": "{minutes, plural, other {{minutes}min}}",
+      "seconds": "{seconds, plural, other {{seconds}s}}"
+    }
+  },
+  "errorCodes": {
+    "0": "Erro",
+    "0x03000000": "Sem erros",
+    "0x03000001": "Método não implementado",
+    "0x03000002": "Permissão negada",
+    "0x03000003": "Usuário não encontrado",
+    "0x03000004": "Arquivo não encontrado",
+    "0x03000005": "Tarefa não encontrada",
+    "0x03000006": "Parâmetro inválido",
+    "0x03000007": "Falha na operação do banco de dados",
+    "0x03000008": "Tipo de tarefa inválido",
+    "0x03000009": "Erro do sistema",
+    "0x0300000a": "O diretório monitorado não existe",
+    "0x0300000b": "A tarefa já existe",
+    "0x0300000c": "Erro",
+    "0x0300000d": "Erro do qBittorrent",
+    "0x0300000e": "URI inválida",
+    "0x0300000f": "O usuário não é administrador",
+    "0x03000010": "Memória insuficiente",
+    "0x03000011": "Caractere inválido",
+    "0x03000012": "O tracker não existe",
+    "0x03000013": "O diretório de destino está vazio",
+    "0x03000014": "Arquivo torrent inválido",
+    "0x03000015": "O arquivo torrent não existe",
+    "0x03000016": "A fila de tarefas está cheia. Tente novamente mais tarde",
+    "0x03000017": "Erro",
+    "0x03000018": "Destino ausente",
+    "0x03000019": "Capacidade insuficiente",
+    "0x03000023": "Falha no download",
+    "0x03000024": "Falha ao obter o ID do NAS",
+    "0x03000025": "Falha ao criar diretório",
+    "0x03000026": "Link expirado ou tempo limite excedido",
+    "0x03000027": "Falha ao consultar a lista de diretórios",
+    "0x03000028": "Falha ao abrir ou criar o arquivo de download"
+  },
+  "file": {
+    "external": "Armazenamento externo",
+    "myFile": "Meus arquivos",
+    "otherShare": "Compartilhados comigo",
+    "storageName": "Volume {id}",
+    "team": "Pasta de equipe",
+    "trash": "Lixeira",
+    "userFiles": "Arquivos de {username}",
+    "userShareFiles": "Compartilhados por {username}"
+  },
+  "header": {
+    "addDownloadLink": "Adicionar link de download",
+    "addFnShareLink": "Adicionar link de compartilhamento Fygo",
+    "addNasTorrentFile": "Adicionar torrent do NAS",
+    "addTask": "Criar tarefa",
+    "delete": "Excluir",
+    "downloadLimit": "Configurações de download",
+    "downloadSettings": "Configurações de download",
+    "forceStart": "Forçar início",
+    "pause": "Pausar",
+    "selectPcTorrentFile": "Selecionar arquivo torrent do computador",
+    "start": "Iniciar"
+  },
+  "modals": {
+    "addTracker": {
+      "editorPlaceholder": "Digite as URLs dos trackers, uma por linha.",
+      "title": "Adicionar tracker"
+    },
+    "btResolver": {
+      "empty": "Nenhum dado",
+      "fetchingName": "Carregando informações do arquivo",
+      "fileTypes": {
+        "folder": "Pasta"
+      },
+      "filters": {
+        "audio": "Áudio",
+        "image": "Imagem",
+        "other": "Outros",
+        "selectAll": "Selecionar tudo",
+        "video": "Vídeo"
+      },
+      "loading": "Analisando torrent",
+      "summary": {
+        "middle": "arquivos, total",
+        "prefix": "Selecionados",
+        "selectedCount": "Selecionados: <0>{{selected}}</0> / Total: {{total}}",
+        "totalSize": "(<0>{{size}}</0>)"
+      },
+      "table": {
+        "columns": {
+          "name": "Nome",
+          "size": "Tamanho",
+          "type": "Tipo"
+        }
+      },
+      "title": "Criar tarefa de download"
+    },
+    "createFNLinkTask": {
+      "connecting": "Conectando...",
+      "enterPasswordTitle": "Digite a senha para acessar os arquivos",
+      "errors": {
+        "connectFailed": "Falha na conexão",
+        "invalidLink": "Link inválido",
+        "invalidShareLink": "Link de compartilhamento inválido",
+        "linkExceed": "Limite de acessos ao link atingido",
+        "linkExpired": "O link expirou",
+        "linkInvalid": "O link é inválido",
+        "passwordError": "Senha incorreta",
+        "shareOldVersion": "A versão do sistema de quem compartilhou é muito antiga. Solicite a atualização",
+        "tooFrequent": "Muitas tentativas de acesso. Tente novamente mais tarde"
+      },
+      "placeholders": {
+        "password": "Digite a senha",
+        "shareInput": "Adicione links de compartilhamento externo de outros Fygo NAS"
+      },
+      "title": "Adicionar link de compartilhamento Fygo"
+    },
+    "createLinkTask": {
+      "editorPlaceholder": "Digite links magnet, HTTP, HTTPS, FTP ou FTPS. Separe os links por quebras de linha.",
+      "title": "Adicionar links de download",
+      "toast": {
+        "addedSomeWithSkip": "Tarefas adicionadas: {success}. Duplicatas ignoradas",
+        "addedTasks": "Tarefas de download adicionadas: {count}",
+        "createFailed": "Falha ao criar tarefa",
+        "selectPath": "Selecione um caminho",
+        "skippedDuplicate": "Tarefas duplicadas ignoradas"
+      }
+    },
+    "createNasBtTask": {
+      "localTitle": "Arquivos torrent selecionados no computador",
+      "title": "Arquivos torrent selecionados no NAS",
+      "toast": {
+        "selectPath": "Selecione um caminho para salvar"
+      }
+    },
+    "deleteTask": {
+      "checkbox": "Excluir também os arquivos locais",
+      "content": "Tem certeza de que deseja excluir as tarefas selecionadas?",
+      "ok": "Excluir",
+      "title": "Excluir tarefa",
+      "toast": {
+        "failed": "Falha ao excluir",
+        "success": "Excluído"
+      }
+    },
+    "editTracker": {
+      "ok": "OK",
+      "placeholder": "Digite a URL do tracker",
+      "title": "Editar URL do tracker",
+      "validation": "Digite uma URL de tracker válida"
+    },
+    "fnShareTask": {
+      "actions": {
+        "cancel": "Cancelar",
+        "download": "Baixar"
+      },
+      "breadcrumbRoot": "Compartilhamento",
+      "empty": "Nenhum dado",
+      "loading": "Carregando...",
+      "table": {
+        "columns": {
+          "fileName": "Nome do arquivo",
+          "modifiedTime": "Data de modificação",
+          "size": "Tamanho",
+          "type": "Tipo"
+        },
+        "selectedCount": "Itens selecionados: {count}"
+      },
+      "title": "Ver arquivos compartilhados",
+      "toast": {
+        "downloadFailed": "Falha no download"
+      }
+    },
+    "tracker": {
+      "deleteConfirm": "Deseja excluir os trackers selecionados?",
+      "deleteTitle": "Excluir tracker"
+    }
+  },
+  "monitor": {
+    "taskDetails": "Detalhes da tarefa"
+  },
+  "resizable": {
+    "dragHint": "Arraste para cima ou para baixo"
+  },
+  "search": {
+    "placeholder": "Pesquisar tarefas"
+  },
+  "sidebar": {
+    "active": "Ativas",
+    "adminView": "Visão do administrador",
+    "all": "Todas",
+    "completed": "Concluídas",
+    "downloading": "Baixando",
+    "error": "Erro",
+    "idle": "Ociosas",
+    "pause": "Pausadas",
+    "seeding": "Semeando",
+    "settings": "Configurações"
+  },
+  "status": {
+    "checking": "Verificando",
+    "completed": "Concluído",
+    "connecting": "Conectando",
+    "downloading": "Baixando",
+    "forcedDownload": "Download forçado",
+    "forcedSeeding": "Semeadura forçada",
+    "missingFiles": "Arquivos ausentes",
+    "moving": "Movendo",
+    "parsing": "Analisando",
+    "paused": "Pausado",
+    "queued": "Na fila",
+    "removed": "Removido",
+    "seeding": "Semeando",
+    "unknown": "Desconhecido",
+    "unknownState": "Desconhecido",
+    "waiting": "Aguardando"
+  },
+  "table": {
+    "columns": {
+      "addedTime": "Data de adição",
+      "downloadProgress": "Progresso",
+      "downloadSpeed": "Velocidade de download",
+      "downloaded": "Baixado",
+      "fileSize": "Tamanho do arquivo",
+      "name": "Nome",
+      "peers": "Pares",
+      "remainingTime": "Tempo restante",
+      "seeds": "Semeadores",
+      "selectedSize": "Tamanho selecionado",
+      "shareRatio": "Taxa de compartilhamento",
+      "status": "Status",
+      "uploadSpeed": "Velocidade de upload",
+      "uploaded": "Enviado"
+    },
+    "moreFields": "Mais campos",
+    "noTasks": "Nenhuma tarefa"
+  },
+  "taskDetails": {
+    "ariaGeneral": {
+      "basicInfo": "Informações básicas",
+      "creationTime": "Data de criação",
+      "fileName": "Nome do arquivo",
+      "fileSize": "Tamanho do arquivo",
+      "storageLocation": "Local do armazenamento"
+    },
+    "fileTable": {
+      "availability": "Disponibilidade",
+      "downloadPriority": "Prioridade",
+      "downloadProgress": "Progresso",
+      "downloaded": "Baixado",
+      "fileName": "Nome",
+      "fileSize": "Tamanho",
+      "loadingText": "Carregando dados",
+      "noFileInfo": "Nenhuma informação do arquivo",
+      "noTaskSelected": "Nenhuma tarefa selecionada",
+      "priority": {
+        "high": "Alta",
+        "mixed": "Mista",
+        "normal": "Normal",
+        "notDownload": "Não baixar"
+      }
+    },
+    "general": {
+      "info": {
+        "addedOn": "Adicionado em",
+        "completedOn": "Concluído em",
+        "savePath": "Caminho de destino"
+      },
+      "noTaskSelected": "Nenhuma tarefa selecionada",
+      "sectionTitles": {
+        "information": "Informações",
+        "transfer": "Transferência"
+      },
+      "totalSize": "Tamanho total:",
+      "transmission": {
+        "activeTime": "Tempo ativo",
+        "connections": "Conexões",
+        "downloadSpeed": "Velocidade de download",
+        "downloaded": "Baixado",
+        "peers": "Pares",
+        "remainingTime": "Tempo restante",
+        "seedingTime": "Tempo de semeadura",
+        "seeds": "Semeadores",
+        "shareRatio": "Taxa de compartilhamento",
+        "uploadSpeed": "Velocidade de upload",
+        "uploaded": "Enviado"
+      },
+      "units": {
+        "average": "Média ",
+        "max": "Máx. ",
+        "thisSession": "{value} nesta sessão",
+        "total": "Total "
+      }
+    },
+    "peers": {
+      "client": "Cliente",
+      "connection": "Conexão",
+      "countryRegion": "País/região",
+      "downloadSpeed": "Velocidade de download",
+      "message": "Mensagem",
+      "noData": "Nenhum par",
+      "progress": "Progresso",
+      "uploadSpeed": "Velocidade de upload"
+    },
+    "shareFiles": {
+      "emptyStateRestart": "Os detalhes das tarefas de transferência não serão salvos após reiniciar o serviço",
+      "errors": {
+        "createDirectoryFailed": "Falha ao criar diretório. Espaço insuficiente ou falta de permissão",
+        "createFileFailed": "Falha ao criar arquivo. Espaço insuficiente ou falta de permissão",
+        "downloadFailedLinkOrNetwork": "Falha no download. Link expirado ou erro de rede",
+        "downloadFailedNoPermission": "Falha no download. Permissão negada",
+        "downloadFailedSizeMismatch": "Falha no download. Tamanho do arquivo divergente",
+        "downloadTimeout": "Tempo limite do download excedido. Adicione a tarefa novamente",
+        "fileNotExists": "O arquivo não existe",
+        "generalError": "Erro",
+        "getDeviceIdFailed": "Falha ao obter o ID do dispositivo",
+        "insufficientStorage": "Espaço insuficiente no diretório de destino",
+        "linkExpiredOrTimeout": "Link expirado ou tempo limite excedido",
+        "networkError": "Erro de rede",
+        "queryDirectoryFailed": "Falha ao consultar diretório",
+        "unknownError": "Erro desconhecido",
+        "writeFailed": "Falha na gravação. Espaço insuficiente ou falta de permissão"
+      },
+      "noData": "Nenhum dado",
+      "status": {
+        "complete": "Concluído",
+        "connecting": "Conectando",
+        "downloading": "Baixando",
+        "error": "Erro",
+        "paused": "Pausado",
+        "removed": "Removido",
+        "waiting": "Aguardando"
+      },
+      "table": {
+        "downloadProgress": "Progresso do download",
+        "downloaded": "Baixado",
+        "fileName": "Nome do arquivo",
+        "fileSize": "Tamanho do arquivo",
+        "status": "Status"
+      },
+      "viewInLocation": "Abrir na pasta"
+    },
+    "shareLinkGeneral": {
+      "addedOn": "Adicionado em",
+      "completionTime": "Concluído em",
+      "information": "Informações",
+      "savePath": "Caminho de destino"
+    },
+    "tabs": {
+      "files": "Arquivos",
+      "general": "Geral",
+      "peer": "Pares",
+      "tracker": "Trackers"
+    },
+    "title": "Detalhes da tarefa",
+    "tracker": {
+      "buttons": {
+        "add": "Adicionar",
+        "delete": "Excluir",
+        "edit": "Editar"
+      },
+      "connectionStatus": "Status",
+      "contextMenu": {
+        "add": "Adicionar",
+        "delete": "Excluir",
+        "edit": "Editar",
+        "inDevelopment": "Em desenvolvimento"
+      },
+      "downloaded": "Baixado",
+      "message": "Mensagem",
+      "noTracker": "Nenhum tracker",
+      "seeds": "Semeadores",
+      "status": {
+        "disabled": "Desabilitado",
+        "notContacted": "Sem contato",
+        "notWorking": "Inoperante",
+        "unknown": "Desconhecido",
+        "updating": "Atualizando",
+        "working": "Operando"
+      }
+    }
+  }
+}

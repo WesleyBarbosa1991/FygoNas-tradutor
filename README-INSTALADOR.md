@@ -1,8 +1,12 @@
-# Instalador automático FygoNAS PT-BR — v1.2.0 experimental
+# Instalador automático FygoNAS PT-BR — v1.2.1 experimental
 
-Este pacote complementa o repositório da tradução proxy v4 (pré-release 4.0.0-beta.3). Não contém o
+Este pacote complementa o repositório da tradução proxy v4 (pré-release 4.0.0-beta.4). Não contém o
 frontend original do FygoOS, dados do NAS, nome de conta particular ou IP do
 ambiente de desenvolvimento.
+
+## Atualização Beta 4
+
+Adiciona os dois dicionários do Downloads e valida seus 412 textos e o bundle original. Após os testes, publique os arquivos preservando `app-locales/` e crie a tag `v4.0.0-beta.4` no commit correspondente.
 
 ## Atualização Beta 3
 

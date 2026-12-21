@@ -4,7 +4,13 @@
 
 Projeto comunitário independente que disponibiliza o português brasileiro na interface web do FygoOS por meio de um proxy reverso em Python. O servidor web nativo, o firmware, os dados e os arquivos originais do sistema não precisam ser modificados.
 
-**Tradução:** v4.0.0-beta.3 · **Instalador:** v1.2.0 experimental
+**Tradução:** v4.0.0-beta.4 · **Instalador:** v1.2.1 experimental
+
+## Novidade da Beta 4
+
+O aplicativo Downloads agora dispõe de 412 entradas de interface revisadas em português brasileiro, incluindo tarefas, links de download, seleção de arquivos, configurações de transferências, pastas monitoradas e trackers. A tradução é carregada pelo proxy somente para a build compatível do aplicativo.
+
+Na segunda instalação FygoNAS, foram aprovados o modo `--check-only`, os recursos HTTP e a verificação visual da lista de tarefas e das quatro abas de configuração do Downloads. O Docker e a tradução principal permaneceram ativos.
 
 ## Novidades da Beta 3
 
@@ -96,7 +102,7 @@ Uma atualização **do próprio FygoOS** é diferente de uma atualização do tr
 | Entradas de texto processadas | 6.824 |
 | Entradas diferentes do inglês | 6.486 |
 | Identificadores de aplicativos nativos traduzidos (incluindo alias de Fotos) | 20 |
-| Entradas opcionais Docker, Fygo TV, Fotos e Fygo Seek | 7.056 |
+| Entradas dos aplicativos Docker, Downloads, Fygo TV, Fotos e Fygo Seek | 7.468 |
 | Recursos HTTP estáticos modificados em memória | 18 (16 JSON + 2 bundles JS) |
 | Rotas JSON de leitura da loja | 3 |
 | Nomes oficiais traduzidos na loja | 8 |

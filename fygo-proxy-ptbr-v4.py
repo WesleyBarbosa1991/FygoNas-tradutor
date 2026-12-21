@@ -1247,7 +1247,7 @@ class App:
         if module_path.is_file():
             extra = get_installer(module_path)
             self.extra_apps = extra.ExtraApps(getattr(args, "apps_root", "/var/apps"), locale_path,
-                                               self.installer, DOCKER_COMMON, DOCKER_WIDGETS, say)
+                                               self.installer, DOCKER_COMMON, DOCKER_WIDGETS, say, self.root)
         self.up_host=args.upstream_host
         self.up_port=args.upstream_port
         self.external=args.public_host or f"{args.bind}:{args.port}"

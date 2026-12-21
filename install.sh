@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# FygoNAS PT-BR — instalador interativo v1.2.0-experimental.
+# FygoNAS PT-BR — instalador interativo v1.2.1-experimental.
 # Executar como usuário SSH administrador (sem sudo bash).
 set -Eeuo pipefail
 umask 077
@@ -83,7 +83,7 @@ confirm() {
   [[ $answer == [sS] || $answer == [sS][iI][mM] ]]
 }
 
-say "FygoNAS PT-BR | Instalador v1.2.0-experimental"
+say "FygoNAS PT-BR | Instalador v1.2.1-experimental"
 say "O servidor web original será preservado. Use apenas em uma LAN confiável."
 
 # Ler opções explícitas ou pedir a configuração real, sem fixar IP ou usuário.
@@ -246,6 +246,7 @@ def file(rel,max_size=20*1024*1024):
 for n in names: file(n)
 manifest=src/"release.json"
 components={}
+optional_frontends={}
 if manifest.exists() or manifest.is_symlink():
     info=json.loads(file("release.json",1024*1024).read_text(encoding="utf-8"))
     if info.get("schema_version")!=1 or info.get("locale")!="pt-BR":
@@ -253,6 +254,7 @@ if manifest.exists() or manifest.is_symlink():
     if info.get("components",{}).get("validator")!=names[0] or info.get("components",{}).get("proxy")!=names[1]:
         fail("componentes declarados incompatíveis")
     components=info.get("components",{})
+    optional_frontends=info.get("optional_app_frontends",{})
     version=info.get("translation_version","")
     if not isinstance(version,str) or not re.fullmatch(r"[A-Za-z0-9._-]{1,80}",version):
         fail("versão declarada inválida")
@@ -261,6 +263,9 @@ extra_expected={"trim.media/media.json","trim.media/international.json","trim.ph
                 "trim.seek/app-web.json","trim.seek/app-web-international.json","trim.seek/app-web-mainland.json"}
 extra_module=src/"fygo-extra-apps.py"
 extra_folder=src/"app-locales"
+if ("trim.download-center" in optional_frontends or
+    (extra_folder/"trim.download-center").exists() or (extra_folder/"trim.download-center").is_symlink()):
+    extra_expected.update({"trim.download-center/download.json","trim.download-center/download-setting.json"})
 extra_enabled=bool(components.get("extra_apps") or components.get("extra_locales") or
                    extra_module.exists() or extra_module.is_symlink() or extra_folder.exists() or extra_folder.is_symlink())
 extra_data={}
@@ -274,7 +279,7 @@ if extra_enabled:
     for p in extra_folder.rglob("*"):
         if p.is_symlink(): fail("link simbólico na tradução de aplicativos")
         if p.is_file() and p.suffix==".json": actual.add(p.relative_to(extra_folder).as_posix())
-    if actual!=extra_expected: fail("estrutura de aplicativos diferente dos seis JSON esperados")
+    if actual!=extra_expected: fail("estrutura de aplicativos diferente dos JSON esperados")
     for rel in sorted(extra_expected):
         extra_data[rel]=file("app-locales/"+rel,5*1024*1024).read_bytes()
 folder=src/"pt-BR"; archive=src/"pt-BR-corrigido.zip"
@@ -345,7 +350,7 @@ if extra_enabled:
             z.writestr(info,raw)
     with zipfile.ZipFile(dst/"apps-ptbr.zip") as z:
         if z.testzip() is not None: fail("ZIP de aplicativos incompatível")
-    print("OK: seis JSON de Fygo TV, Fotos e Fygo Seek em apps-ptbr.zip.")
+    print(f"OK: {len(extra_data)} JSON de aplicativos em apps-ptbr.zip.")
 PY
 
 say "[3/7] Validando a build original e os patches adicionais"

@@ -1,0 +1,137 @@
+{
+  "hooks": {
+    "monitor": {
+      "deleteFailed": "Falha ao excluir",
+      "deleteSuccess": "Excluído"
+    },
+    "network": {
+      "updateFailed": "Falha na atualização"
+    },
+    "tracker": {
+      "addFailed": "Falha ao adicionar",
+      "addSuccess": "{count, plural, one {# tracker adicionado com sucesso{skipMessage}{limitMessage}} other {# trackers adicionados com sucesso{skipMessage}{limitMessage}}}",
+      "deleteFailed": "Falha ao excluir",
+      "deleteSuccess": "Excluído com sucesso",
+      "duplicateError": "O tracker já existe",
+      "limitMessage": ", limite de 500 atingido",
+      "skipMessage": "{count, plural, one {, # tracker duplicado ignorado} other {, # trackers duplicados ignorados}}"
+    },
+    "transfer": {
+      "initializingError": "Inicializando. Tente novamente mais tarde",
+      "settingFailed": "Falha ao salvar configurações"
+    }
+  },
+  "modals": {
+    "addMonitorFolder": {
+      "addFailed": "Falha ao adicionar",
+      "addSuccess": "Adicionado",
+      "cancel": "Cancelar",
+      "confirm": "Confirmar",
+      "duplicateError": "Esta pasta monitorada já existe",
+      "selectStorageLocationError": "Selecione um caminho de armazenamento",
+      "selectWatchLocationError": "Selecione um caminho para monitorar",
+      "storageLocation": "Caminho de destino",
+      "storageLocationPlaceholder": "Selecione um caminho para salvar",
+      "title": "Adicionar pasta monitorada",
+      "watchLocation": "Caminho monitorado",
+      "watchLocationPlaceholder": "Selecione o caminho para monitorar"
+    },
+    "editPort": {
+      "cancel": "Cancelar",
+      "confirm": "Confirmar",
+      "placeholder": "Digite o número da porta",
+      "portInUseError": "A porta já está em uso",
+      "randomPort": "Usar porta aleatória",
+      "rangeError": "A porta deve estar entre 1024 e 65535",
+      "specifiedPort": "Usar porta especificada",
+      "title": "Editar porta"
+    }
+  },
+  "monitor": {
+    "add": "Adicionar",
+    "delete": "Excluir",
+    "empty": "Nenhuma pasta monitorada",
+    "tableHeaders": {
+      "storageLocation": "Local do armazenamento",
+      "watchFolder": "Pasta monitorada"
+    },
+    "title": "Pasta monitorada"
+  },
+  "network": {
+    "port": {
+      "modify": "Modificar",
+      "randomEnabled": "Porta aleatória",
+      "specifiedEnabled": "Porta especificada",
+      "title": "Porta"
+    },
+    "privacy": {
+      "dht": "DHT",
+      "dhtDescription": "Tabela de hash distribuída",
+      "lsd": "LSD",
+      "lsdDescription": "Descoberta de serviços locais",
+      "pex": "PEX",
+      "pexDescription": "Troca de pares",
+      "tcpUtp": "Usar TCP e µTP",
+      "title": "Privacidade"
+    },
+    "title": "Conexão"
+  },
+  "tabs": {
+    "monitor": "Pasta monitorada",
+    "network": "Conexão",
+    "tracker": "Trackers globais",
+    "transfer": "Limite de tarefas"
+  },
+  "tracker": {
+    "add": "Adicionar",
+    "delete": "Excluir",
+    "deleteModalContent": "Deseja excluir os {count} itens selecionados?",
+    "deleteModalTitle": "Excluir tracker",
+    "empty": "Nenhum tracker global",
+    "selected": "Selecionados: {selected} de {total} ",
+    "title": "Trackers globais",
+    "total": "Itens: {count}"
+  },
+  "transfer": {
+    "autoStopSeeding": {
+      "placeholder": "Digite um valor de 0 a 10 (até 2 casas decimais)",
+      "rangeError": "Deve estar entre 0 e 10 (até 2 casas decimais)",
+      "shareRatio": "Quando a taxa de compartilhamento atingir",
+      "title": "Parar semeadura automaticamente"
+    },
+    "globalSpeed": {
+      "btDownloadSpeed": "Download BT (KB/s)",
+      "btUploadSpeed": "Upload BT (KB/s)",
+      "httpFtpDownloadSpeed": "Download HTTP/FTP (KB/s)",
+      "noLimit": "Ilimitado",
+      "rangeError": "Deve estar entre 0 e 999999",
+      "subtitle": "(Deixe em branco para não limitar)",
+      "title": "Limite global de velocidade"
+    },
+    "maxConcurrentTasks": {
+      "btDownload": "Download BT",
+      "btUpload": "Upload BT",
+      "httpFtpDownload": "Download HTTP/FTP",
+      "placeholder": "Digite um valor de 1 a 999999",
+      "rangeError": "Deve estar entre 1 e 999999",
+      "title": "Máximo de tarefas simultâneas"
+    },
+    "scheduledSpeedLimit": {
+      "downloadSpeed": "Velocidade de download (KB/s)",
+      "endTime": "Até",
+      "endTimeError": "O horário de término deve ser posterior ao de início",
+      "selectPlaceholder": "Selecione",
+      "startTime": "De",
+      "subtitle": " (Deixe em branco para não limitar)",
+      "time": "Dias",
+      "timeOptions": {
+        "daily": "Todos os dias",
+        "weekdays": "Dias úteis",
+        "weekend": "Fim de semana"
+      },
+      "title": "Limite de velocidade programado",
+      "uploadSpeed": "Velocidade de upload (KB/s)"
+    },
+    "title": "Limites de download e upload"
+  }
+}

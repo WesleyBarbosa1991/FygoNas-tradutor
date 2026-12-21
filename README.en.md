@@ -4,7 +4,13 @@
 
 An independent community project that adds Brazilian Portuguese to the FygoOS web interface through a Python-based reverse proxy. The native web server, firmware, data, and original system files do not need to be modified.
 
-**Translation:** v4.0.0-beta.3 · **Installer:** v1.2.0 experimental
+**Translation:** v4.0.0-beta.4 · **Installer:** v1.2.1 experimental
+
+## What's new in Beta 4
+
+The Downloads app now includes 412 reviewed Brazilian Portuguese interface entries, covering tasks, download links, file selection, transfer settings, monitored folders and trackers. The proxy enables the translation only for the compatible application build.
+
+On the second FygoNAS installation, the `--check-only` command, HTTP resources, and visual checks of the Downloads task list and all four settings tabs passed. Docker and the main translation remained active.
 
 ## What's new in Beta 3
 
@@ -96,7 +102,7 @@ An update of **FygoOS itself** is different from a translator update. A new buil
 | Text entries processed | 6,824 |
 | Entries differing from English | 6,486 |
 | Translated native application identifiers (including Photos alias) | 20 |
-| Optional Docker, Fygo TV, Photos and Fygo Seek entries | 7,056 |
+| Docker, Downloads, Fygo TV, Photos and Fygo Seek entries | 7,468 |
 | Static HTTP resources modified in memory | 18 (16 JSON + 2 JS bundles) |
 | Read-only store JSON routes | 3 |
 | Official store app display names translated | 8 |

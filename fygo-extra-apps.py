@@ -11,6 +11,12 @@ import zipfile
 from pathlib import Path
 
 SPECS = {
+    'trim.download-center': {
+        'label': 'Downloads', 'prefix': '/apps/download', 'builtin': 'apps/download',
+        'assets': {'rw4wIjYoJjojWMjX.js': '1f4036176b26a394e87fabef605695e1dfb4c4f5388306c9c069f1ff76b17412'},
+        'locales': {'download.json': 'eb90eb0845af397e46b522f14c5e6d0afac1ff2b89f6b08a6ea65eb4154b180e',
+                    'download-setting.json': '6bc0b3fd941d35a2977626fcfd9208ea17512cdd287e1d4a86fbcaa54c1dc644'},
+    },
     'trim.media': {
         'label': 'Fygo TV', 'prefix': '/v',
         'assets': {'14a77ac952fc83b785b65592c335e16d-DtJl9fjj.js': 'fdbf1bc37a874cf09916f3aa89d11b1569519e9e669c8b36b5e54c2a2ecee025'},
@@ -119,6 +125,27 @@ def patch_media(js, common):
     ])
 
 
+def patch_download(js, common, widgets):
+    return replace_many(js, [
+        ('e.de_DE="de-DE",e))(Jl||{})', 'e.de_DE="de-DE",e.pt_BR="pt-BR",e))(Jl||{})'),
+        ('BP=["en-US","ja-JP","de-DE","zh-CN"]', 'BP=["en-US","ja-JP","de-DE","zh-CN","pt-BR"]'),
+        ('Ct.registerMessages("de-DE",bz);Ct.setFallbackLocale(Ma)',
+         'Ct.registerMessages("de-DE",bz);Ct.registerMessages("pt-BR",{...xz,...'+as_js(common)+'});Ct.setFallbackLocale(Ma)'),
+        ('u_={lookupCookie:"language",caches:["cookie"]}',
+         'u_={lookupCookie:"language",lookupLocalStorage:"fygo-ptbr-language",'
+         'order:["localStorage","querystring","cookie","sessionStorage","navigator","htmlTag"],'
+         'caches:["localStorage","cookie"],cookieMinutes:1440*365}'),
+        ('$t.on("initialized",()=>{jP()});',
+         'const __fygoDownloadLanguage=e=>{Ct.setLocale(e==="pt-BR"?"pt-BR":Ma);'
+         'if(typeof document!=="undefined"&&e==="pt-BR"){document.documentElement.lang="pt-BR";'
+         'if(document.title==="Download")document.title="Downloads"}};'
+         '$t.on("initialized",()=>{jP();__fygoDownloadLanguage($t.language)});'
+         '$t.on("languageChanged",__fygoDownloadLanguage);'),
+        ('const oU={[Jl.zh_CN]', widget_code(widgets,'tU','N_')+'const oU={[Jl.zh_CN]'),
+        ('[Jl.en_US]:{...tU,...N_}},sU=', '[Jl.en_US]:{...tU,...N_},[Jl.pt_BR]:__fygoAppWidgets},sU='),
+    ])
+
+
 def patch_photos_i18n(js, common):
     return replace_many(js, [
         ('e.it_IT=`it-IT`,e}({}),Qi=', 'e.it_IT=`it-IT`,e.pt_BR=`pt-BR`,e}({}),Qi='),
@@ -171,6 +198,8 @@ def patch_seek(js, common, widgets):
 
 def patch_asset(app, filename, data, common, widgets):
     text = data.decode('utf-8')
+    if app == 'trim.download-center':
+        return patch_download(text, common, widgets).encode('utf-8')
     if app == 'trim.media':
         return patch_media(text, common).encode('utf-8')
     if app == 'trim.photos':
@@ -193,7 +222,7 @@ def read_verified(path, expected):
 
 
 class ExtraApps:
-    def __init__(self, app_root, archive, validator, common, widgets, log):
+    def __init__(self, app_root, archive, validator, common, widgets, log, desktop_root='/usr/trim/www'):
         self.static = {}
         self.owner = {}
         self.signatures = {}
@@ -212,7 +241,7 @@ class ExtraApps:
                 payload[member.filename] = validator.json_load(z.read(member))
         for app, spec in SPECS.items():
             try:
-                base = app_root/app/'target/static'
+                base = Path(desktop_root)/spec['builtin'] if 'builtin' in spec else app_root/app/'target/static'
                 signatures = {}
                 resources = {}
                 counts = collections.Counter()

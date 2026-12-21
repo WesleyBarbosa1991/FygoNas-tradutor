@@ -2,7 +2,11 @@
 
 [Instalação e README em português](README.md) | [English README](README.en.md)
 
-**Versão documentada:** tradução/proxy v4.0.0-beta.3; instalador v1.2.0 experimental  
+**Versão documentada:** tradução/proxy v4.0.0-beta.4; instalador v1.2.1 experimental  
+
+## Complemento técnico da Beta 4
+
+Downloads é um aplicativo integrado em `/usr/trim/www/apps/download`, com dois dicionários independentes. A tradução identifica a build por SHA-256, acrescenta `pt-BR` à lista de idiomas do aplicativo e fornece os dois JSON e o bundle modificado em memória. A preferência de idioma é compartilhada com a interface principal. O pacote `apps-ptbr.zip` passa a reunir oito dicionários e o endpoint de status inclui Downloads.
 
 ## Complemento técnico da Beta 3
 
